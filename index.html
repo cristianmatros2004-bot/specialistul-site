@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Specialistul.md – meșteri verificați</title>
 <meta name="robots" content="noindex, nofollow">
-<meta name="description" content="Versiune demo a platformei Specialistul.md: meșteri verificați pentru gospodăria dumneavoastră.">
+<meta name="description" content="Versiune demo a platformei Specialistul.md: meșteri verificați pentru gospodăria ta.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27%3E%3Crect width=%2724%27 height=%2724%27 rx=%276%27 fill=%27%23ffc629%27/%3E%3Cpath d=%27M5 12 12 6l7 6M7 11v7h10v-7%27 fill=%27none%27 stroke=%27%23112d4e%27 stroke-width=%272.2%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700;6..12,800;6..12,900&display=swap" rel="stylesheet">
@@ -225,18 +225,30 @@ h1,h2,.stmt p{font-family:Fraunces,Georgia,"Times New Roman",serif;font-weight:6
 .hero2 .frame::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,var(--navy) 46%,rgb(17 45 78/.5) 54%,rgb(17 45 78/0) 64%)}
 .hero2 .in{position:relative;z-index:2;padding:clamp(28px,5vw,60px);max-width:min(680px,57%)}
 .hero2 h1{color:#fff;font-size:clamp(2.2rem,4.2vw,3.25rem);line-height:1.06}
-.hero2 .sub{font-size:1.18rem;color:#dbe4ef;max-width:28em}
+.hero2 .sub{font-size:1.25rem;color:#dbe4ef;max-width:28em}.hero2 .sub b{color:var(--yel);font-weight:800}
 .ctas{display:flex;flex-wrap:wrap;gap:12px;margin:24px 0 34px}
 .btn.wl{background:transparent;color:#fff;box-shadow:inset 0 0 0 2px rgb(255 255 255/.75)}.btn.wl:hover{background:rgb(255 255 255/.12)}
 .hstats{display:flex;flex-wrap:nowrap;gap:14px 34px;list-style:none;margin:0;padding:22px 0 0;border-top:1px solid rgb(255 255 255/.22)}
 .hstats b{display:block;font-size:1.55rem;font-weight:900;line-height:1.1}.hstats span{font-size:.92rem;color:#c9d6e6}
 .svc{background:#f7f3ec;padding-block:clamp(44px,6vw,76px);margin-top:clamp(40px,6vw,70px)}
+.how2{padding-top:clamp(56px,7vw,90px)}
 .svc h2{text-align:center;font-size:clamp(1.9rem,3.6vw,2.6rem)}.svc .lead{text-align:center;color:var(--mute);max-width:34em;margin:0 auto}
 .gtabs{display:flex;justify-content:center;gap:4px;overflow-x:auto;border-bottom:1px solid #e2dccf;margin:24px 0 28px;scrollbar-width:none}
 .gtab{flex:none;display:flex;flex-direction:column;align-items:center;gap:6px;min-width:112px;padding:10px 12px 12px;background:none;border:0;border-bottom:3px solid transparent;margin-bottom:-1px;font-weight:800;color:var(--mute);font-size:.95rem}
 .gtab .i{width:28px;height:28px}.gtab:hover{color:var(--ink)}
 .gtab[aria-selected=true]{color:var(--navy);border-bottom-color:var(--navy)}
 .svc .cards{grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.gchips{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px;margin:20px 0 26px}.gl{color:var(--mute);font-size:.9rem;font-weight:700;margin-right:4px}
+.gchip{display:inline-flex;align-items:center;gap:6px;border:1px solid #d9d2c3;background:#fff;border-radius:999px;padding:6px 14px;min-height:40px;font-weight:700;font-size:.9rem;color:var(--mute)}.gchip .i{width:18px;height:18px}.gchip:hover{border-color:var(--navy);color:var(--ink)}
+.gchip[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}
+.moreb{display:flex;margin:26px auto 0}
+body{display:flex;flex-direction:column;min-height:100vh}main{flex:1 0 auto}
+#app.flow{background:#f7f3ec;padding:30px 0 60px}
+#app.flow .page{background:#fff;border-radius:24px;box-shadow:0 1px 3px rgb(17 45 78/.08),0 24px 48px -34px rgb(17 45 78/.4);padding:22px clamp(20px,4vw,44px) 26px;max-width:860px;width:calc(100% - 2*max(4vw,18px));margin:0 auto}
+#app.flow input.f,#app.flow select.f{max-width:none}
+.ftrust{display:flex;align-items:center;gap:10px;margin:24px 0 0;padding-top:16px;border-top:1px solid var(--line);color:var(--mute);font-size:.92rem}.ftrust .i{color:var(--ok);width:22px;height:22px}
+@media(max-width:620px){#app.flow{padding:12px 0 32px}#app.flow .page{width:calc(100% - 20px);border-radius:18px;padding:14px 16px 20px}}
+.lf{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:14px 0 4px;font-weight:800}.lf select{min-height:50px;border:2px solid #b8bfca;border-radius:12px;padding:6px 14px;font-size:1rem;background:#fff;max-width:100%}
 .svc .card{border:0;box-shadow:0 1px 3px rgb(17 45 78/.1)}.svc .card .tx{padding:14px 16px 16px}.svc .card b{font-size:1.08rem}
 .stmt{background:var(--navy);color:#fff;text-align:center;padding-block:clamp(60px,8vw,104px)}
 .stmt p{font-size:clamp(1.7rem,3.6vw,2.7rem);line-height:1.18;max-width:21em;margin:0 auto}.stmt p em{font-style:normal;color:var(--yel)}
@@ -250,7 +262,7 @@ h1,h2,.stmt p{font-family:Fraunces,Georgia,"Times New Roman",serif;font-weight:6
 @media(max-width:980px){.svc .cards{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:860px){.how2 .wrap{grid-template-columns:minmax(0,1fr)}.how2 .ph{aspect-ratio:16/10}}
 @media(max-width:980px){.hero2 .in{max-width:640px}.hero2 .frame>img{width:100%}.hero2 .frame::before{background:linear-gradient(90deg,rgb(11 31 56/.92) 0%,rgb(11 31 56/.7) 55%,rgb(11 31 56/.2) 100%)}.hstats{flex-wrap:wrap}}
-@media(max-width:620px){.hero2{padding:0}.hero2 .wrap{padding:0}.hero2 .frame{border-radius:0;min-height:640px}.hero2 .frame>img{object-position:62% center}.hero2 .frame::before{background:linear-gradient(0deg,rgb(11 31 56/.95) 42%,rgb(11 31 56/.25) 100%)}.hero2 .in{padding:24px 20px 28px}.ctas .btn{width:100%}.hstats{gap:12px 24px}.hstats li{flex:1 1 40%}.gtabs{justify-content:flex-start}.gtab{min-width:96px}.svc .cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.svc .card .tx{padding:10px 12px 12px}.svc .card b{font-size:1rem}}
+@media(max-width:620px){.hero2{padding:0}.hero2 .wrap{padding:0}.hero2 .frame{border-radius:0;min-height:640px}.hero2 .frame>img{object-position:62% center}.hero2 .frame::before{background:linear-gradient(0deg,rgb(11 31 56/.95) 42%,rgb(11 31 56/.25) 100%)}.hero2 .in{padding:24px 20px 28px}.ctas .btn{width:100%}.hstats{gap:12px 24px}.hstats li{flex:1 1 40%}.gchips{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;scrollbar-width:none;margin-inline:-20px;padding-inline:20px}.gchip{flex:none}.gl{flex:none}.moreb{width:100%}.svc .cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.svc .card .tx{padding:10px 12px 12px}.svc .card b{font-size:1rem}.hbtn{display:inline-flex;align-items:center;min-height:40px;padding:0 12px;font-size:.85rem;border-width:2px}.lng{padding:2px}.lng button{min-width:34px;min-height:36px;font-size:.85rem}.logo{font-size:1rem;gap:6px}.logo .mk{width:30px;height:30px}.logo .tld{display:none}header .wrap{gap:8px;padding-inline:14px}}
 #app.enter .hero2 .in>*{animation:rise .6s cubic-bezier(.2,.7,.2,1) both}#app.enter .hero2 .in>:nth-child(2){animation-delay:.08s}#app.enter .hero2 .in>:nth-child(3){animation-delay:.16s}#app.enter .hero2 .in>:nth-child(4){animation-delay:.24s}
 .demo{background:var(--yel);color:var(--navy);font-weight:900;letter-spacing:.3em;font-size:.78rem;text-align:center;padding:3px 0}
 .cards{grid-template-columns:repeat(6,minmax(0,1fr));gap:14px}.card b{font-size:1rem}.card .tx{padding:10px 12px 12px}
@@ -313,23 +325,23 @@ shield:'<path d="M12 3 4.5 6v5.5c0 4.5 3.2 8.2 7.5 9.5 4.3-1.3 7.5-5 7.5-9.5V6z"
 search:'<circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/>',pin:'<path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>',
 phone:'<path d="M5 3.5h3.5l1.8 4.5-2.3 1.4a11 11 0 0 0 6.6 6.6l1.4-2.3 4.5 1.8V19a2 2 0 0 1-2 2A16.5 16.5 0 0 1 3 5.5a2 2 0 0 1 2-2z"/>',
 lock:'<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',star:'<path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/>',
-left:'<path d="m15 5-7 7 7 7"/>',grid:'<rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/>',chat:'<path d="M4 5h16v11H9l-5 4z"/><path d="M8 9.5h8M8 12.5h5"/>',arrow:'<path d="M5 12h14M13 6l6 6-6 6"/>'
+left:'<path d="m15 5-7 7 7 7"/>',grid:'<rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/>',down:'<path d="m6 9 6 6 6-6"/>',chat:'<path d="M4 5h16v11H9l-5 4z"/><path d="M8 9.5h8M8 12.5h5"/>',arrow:'<path d="M5 12h14M13 6l6 6-6 6"/>'
 };
 const I=k=>`<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${P[k]||P.other}</svg>`;
 
 const T={
 ro:{nHow:'Cum funcționează',nPro:'Sunt meșter',fNote:'Prototip. Meșterii, telefoanele și prețurile sunt exemple.',
-h1:'Meșteri verificați pentru gospodăria dumneavoastră',sub:'Peste 500 de meșteri din toată Moldova. Alegeți meșterul potrivit pentru dumneavoastră.',trust:'Gratuit și fără cont. Durează un minut.',orList:'Vreți să alegeți singur?',edit:'Schimbă',
+h1:'Meșteri verificați pentru gospodăria ta',sub:'Nu mai căutați prin anunțuri și numere de telefon. <b>Toți meșterii verificați sunt aici, într-un singur loc.</b>',trust:'Gratuit și fără cont. Durează un minut.',orList:'Vreți să alegeți singur?',edit:'Schimbă',
 sPh:'Ce serviciu căutați?',aiPh:'Descrieți problema, de ex.: „curge apa la baie”',locPh:'Localitatea',locSel:'Alegeți localitatea',raG:'Sat sau comună (alegeți raionul)',raO:r=>`Alt sat din r. ${r}`,sBtn:'Găsește meșteri',sErr:'Scrieți ce problemă aveți sau alegeți un serviciu de mai jos.',
 aiTh:'Caut meșterii potriviți…',aiOk:(c,n,w)=>`Pentru asta vă trebuie: <b>${c}</b>. Avem ${n} de meșteri verificați. Cei mai potriviți pentru ${w}:`,aiNo:'Nu am înțeles exact ce meșter vă trebuie. Alegeți serviciul mai jos sau descrieți altfel problema.',aiAlt:'Poate căutați și:',aiReq:'Cer oferte de la toți',aiAll:n=>`Văd toți meșterii (${n})`,
-otherO:'Altele',otherL:'Descrieți pe scurt (nu este obligatoriu)',otherPh:'Scrieți ce lucrare aveți',selfH:'Preferați să alegeți singur meșterul?',selfP:n=>`Vedeți toți cei ${n} de meșteri, cu prețuri și păreri, și îi sunați direct.`,moreC:n=>`Toate cele ${n} de servicii`,
+otherO:'Altele',otherL:'Descrieți pe scurt (nu este obligatoriu)',otherPh:'Scrieți ce lucrare aveți',selfH:'Preferați să alegeți singur meșterul?',selfP:n=>`Vedeți toți cei ${n} de meșteri, cu prețuri și păreri, și îi sunați direct.`,moreC:n=>`Vezi toate cele ${n} de servicii`,
 chips:['Gratuit pentru clienți','Fără cont','Durează un minut'],
 sealB:'Meșteri verificați',sealS:'Peste 500 în toată Moldova',
-stats:[['500+','meșteri verificați'],['24','tipuri de servicii'],['4,8 ★','nota medie a clienților'],['1 cerere','oferte de la mai mulți meșteri']],
-popH:'Meșteri pentru orice lucrare',grp:{pop:'Populare',inst:'Instalații',reno:'Renovări',yard:'Curte și grădină',home:'Casă și altele',all:'Toate'},heroB:'Alegeți serviciul',stmt:'Nu mai căutați prin anunțuri și numere de telefon. <em>Toți meșterii verificați sunt aici</em>, într-un singur loc.',hst:[['4,8 ★','nota medie a clienților'],['500+','meșteri verificați'],['24','de servicii'],['0 lei','pentru clienți']],howCta:'Încep acum',popP:'Alegeți serviciul, cereți oferte de la toți meșterii potriviți și alegeți cea mai bună.',
-howH:'Cum funcționează',howL:[['Toți meșterii într-un singur loc','Peste 500 de meșteri și firme verificate din toată Moldova, pentru 24 de servicii.'],['Cereți oferte de la toți','Trimiteți o singură cerere. Meșterii potriviți din zona dumneavoastră vă trimit prețul lor.'],['Alegeți cea mai bună ofertă','Comparați prețurile, notele și părerile clienților și alegeți ce vi se potrivește.']],
+stats:[['500+','meșteri verificați'],['25','tipuri de servicii'],['4,8 ★','nota medie a clienților'],['1 cerere','oferte de la mai mulți meșteri']],
+popH:'Meșteri pentru orice lucrare',grp:{inst:'Instalații',reno:'Renovări',yard:'Curte și grădină',home:'Casă și altele',all:'Toate'},grpL:'Filtrați după categorie:',heroB:'Alegeți serviciul',stmt:'Nu mai căutați prin anunțuri și numere de telefon. <em>Toți meșterii verificați sunt aici</em>, într-un singur loc.',hst:[['500+','meșteri verificați'],['25','de servicii'],['0 lei','costuri pentru consumatori']],howCta:'Încep acum',popP:'Alegeți serviciul, cereți oferte de la toți meșterii potriviți și alegeți cea mai bună.',
+howH:'Cum funcționează',howL:[['Toți meșterii într-un singur loc','Peste 500 de meșteri și firme verificate din toată Moldova, pentru 25 de servicii.'],['Cereți oferte de la toți','Trimiteți o singură cerere. Meșterii potriviți din zona dumneavoastră vă trimit prețul lor.'],['Alegeți cea mai bună ofertă','Comparați prețurile, notele și părerile clienților și alegeți ce vi se potrivește.']],
 whyH:'De ce să ne alegeți',whyL:[['shield','Meșteri verificați','Verificăm actele și cerem poze cu lucrări făcute înainte ca meșterul să apară pe site.'],['lock','Numărul dumneavoastră e protejat','Îl văd doar meșterii care vă trimit o ofertă. Nu primiți reclame.'],['star','Păreri adevărate','Doar clienții care au lucrat cu meșterul pot lăsa o notă.']],
-winT:'Oferta de iarnă',winH:'Deszăpezire și revizia centralei',winP:'Abonament pentru toată iarna: meșterul vine singur după fiecare ninsoare.',winB:'Comand deszăpezire',
+winT:'Urgență',winH:'Ceva s-a stricat chiar acum?',winP:'Țeavă spartă, fără curent sau ușă blocată? Alegeți serviciul, iar cererea ajunge ca urgentă la meșterii disponibili azi în zona dumneavoastră.',winB:'Cer meșter urgent',
 proBH:'Sunteți meșter sau aveți o firmă?',proBP:'Primiți clienți din zona dumneavoastră direct pe telefon.',proBB:'Aflați mai multe',
 back:'Înapoi',from:'de la',lei:'lei',
 howQ:'Cum doriți să găsiți meșterul?',rec:'Recomandat',reqH:'Primiți mai multe oferte',reqP:'Răspundeți la 3 întrebări. Până la 3 meșteri verificați vă sună cu prețul lor, iar dumneavoastră alegeți.',reqB:'Încep',
@@ -339,30 +351,30 @@ q1:'Ce lucrare aveți?',q2:'Unde locuiți?',q3:'Când aveți nevoie?',q4:'La ce 
 whenO:['Urgent, azi','În câteva zile','Nu este grabă'],
 townL:'Altă localitate',townPh:'De ex.: Durlești',popT:'Cele mai căutate',chiG:'Chișinău și suburbii',cityG:'Orașe din Moldova',useT:'Folosiți',noT:'Nu am găsit. Verificați cum ați scris.',
 phHint:'Numărul îl văd doar meșterii care vă trimit o ofertă.',nameL:'Numele (nu este obligatoriu)',next:'Mai departe',send:'Trimit cererea',
-errPick:'Vă rugăm, alegeți un răspuns.',errPhone:'Numărul pare greșit. Exemplu: 069 123 456',errLoc:'Alegeți localitatea din listă.',
+ftrust:'Gratuit și fără cont. Numărul îl văd doar meșterii care vă trimit o ofertă.',errPick:'Vă rugăm, alegeți un răspuns.',errPhone:'Numărul pare greșit. Exemplu: 069 123 456',errLoc:'Alegeți localitatea din listă.',
 sumH:'Verificați cererea',sumP:'Dacă totul este corect, apăsați „Trimit cererea”.',
 sCat:'Serviciul',sWhat:'Lucrarea',sWhere:'Unde',sWhen:'Când',sPhone:'Telefon',
 doneH:'Cererea a fost trimisă',doneP:'Meșterii din zona dumneavoastră au primit cererea și vă trimit prețul lor. Comparați ofertele și alegeți cea mai bună.',doneP2:'Meșterii care au primit cererea',newReq:'Fac altă cerere',
 ver:'Meșter verificat',rev:'păreri',jobs:'lucrări',callB:'Sun',viber:'Viber',
 dlgCall:'Sunați la acest număr:',dlgViber:'Scrieți pe Viber la numărul:',dlgSub:'Spuneți că l-ați găsit pe Specialistul.md.',
-listN:n=>`${n} de meșteri verificați`,listP2:'Mai jos sunt cei mai bine notați. Sunați la 2–3 meșteri și comparați prețurile.',
+listN:n=>`${n} de meșteri verificați`,listP2:'Sunați direct la meșterul care vă place sau la 2–3 meșteri și comparați prețurile.',lfL:'Arată întâi meșterii din:',allMd:'Toată Moldova',
 offH:'Nu știți pe cine să alegeți?',offP:'Trimiteți o singură cerere și primiți oferte de la mai mulți meșteri.',offB:'Cer oferte de la toți',
 proH:'Primiți clienți din zona dumneavoastră',proP:'Clienții nu plătesc nimic. Meșterul plătește un abonament lunar și primește cereri direct pe telefon.',launch:'La lansare: primele 3 luni gratuite pentru primii 200 de meșteri.',
 plans:[['Start','0 lei','gratuit',['Profil pe site','3 cereri pe lună']],['Meșter PRO','249 lei','pe lună',['Cereri nelimitate','Semnul „Meșter verificat”','Primul în listă în zona sa']],['Firmă','690 lei','pe lună',['Până la 5 tipuri de servicii','3 conturi pentru echipă','Poze cu lucrările']],['Firmă Plus','1.490 lei','pe lună',['Primește întâi cererile mari','Promovare pe sezon','Om de legătură dedicat']]],
 popular:'Cel mai ales',planB:'Aleg acest plan',proSent:'Mulțumim! Vă sunăm ca să verificăm actele și să vă facem profilul. Întrebări:'
 },
 ru:{nHow:'Как это работает',nPro:'Я мастер',fNote:'Прототип. Мастера, телефоны и цены — примеры.',
-h1:'Проверенные мастера для вашего дома и двора',sub:'Более 500 мастеров по всей Молдове. Выберите подходящего мастера.',trust:'Бесплатно и без аккаунта. Займёт минуту.',orList:'Хотите выбрать сами?',edit:'Изменить',
+h1:'Проверенные мастера для вашего дома и двора',sub:'Не ищите по объявлениям и телефонам. <b>Все проверенные мастера здесь, в одном месте.</b>',trust:'Бесплатно и без аккаунта. Займёт минуту.',orList:'Хотите выбрать сами?',edit:'Изменить',
 sPh:'Какая услуга нужна?',aiPh:'Опишите проблему, напр.: «течёт вода в ванной»',locPh:'Населённый пункт',locSel:'Выберите населённый пункт',raG:'Село (выберите район)',raO:r=>`Другое село, р-н ${r}`,sBtn:'Найти мастеров',sErr:'Напишите, какая у вас проблема, или выберите услугу ниже.',
 aiTh:'Ищу подходящих мастеров…',aiOk:(c,n,w)=>`Вам нужен: <b>${c}</b>. У нас ${n} проверенных мастеров. Самые подходящие для ${w}:`,aiNo:'Не совсем понял, какой мастер нужен. Выберите услугу ниже или опишите проблему иначе.',aiAlt:'Возможно, вы ищете:',aiReq:'Получить предложения от всех',aiAll:n=>`Все мастера (${n})`,
-otherO:'Другое',otherL:'Коротко опишите (не обязательно)',otherPh:'Напишите, какая работа нужна',selfH:'Хотите выбрать мастера сами?',selfP:n=>`Смотрите всех ${n} мастеров с ценами и отзывами и звоните напрямую.`,moreC:n=>`Все ${n} услуги`,
+otherO:'Другое',otherL:'Коротко опишите (не обязательно)',otherPh:'Напишите, какая работа нужна',selfH:'Хотите выбрать мастера сами?',selfP:n=>`Смотрите всех ${n} мастеров с ценами и отзывами и звоните напрямую.`,moreC:n=>`Показать все ${n} услуг`,
 chips:['Бесплатно для клиентов','Без аккаунта','Займёт минуту'],
 sealB:'Проверенные мастера',sealS:'Более 500 по всей Молдове',
-stats:[['500+','проверенных мастеров'],['24','вида услуг'],['4,8 ★','средняя оценка клиентов'],['1 заявка','предложения от многих мастеров']],
-popH:'Мастера для любой работы',grp:{pop:'Популярные',inst:'Инженерия',reno:'Ремонт',yard:'Двор и сад',home:'Дом и прочее',all:'Все'},heroB:'Выбрать услугу',stmt:'Не ищите по объявлениям и телефонам. <em>Все проверенные мастера здесь</em>, в одном месте.',hst:[['4,8 ★','средняя оценка клиентов'],['500+','проверенных мастеров'],['24','вида услуг'],['0 лей','для клиентов']],howCta:'Начать',popP:'Выберите услугу, получите предложения от всех подходящих мастеров и выберите лучшее.',
-howH:'Как это работает',howL:[['Все мастера в одном месте','Более 500 проверенных мастеров и фирм по всей Молдове, 24 вида услуг.'],['Запросите предложения у всех','Отправьте одну заявку. Подходящие мастера из вашего района пришлют свою цену.'],['Выберите лучшее предложение','Сравните цены, оценки и отзывы клиентов и выберите то, что подходит.']],
+stats:[['500+','проверенных мастеров'],['25','видов услуг'],['4,8 ★','средняя оценка клиентов'],['1 заявка','предложения от многих мастеров']],
+popH:'Мастера для любой работы',grp:{inst:'Инженерия',reno:'Ремонт',yard:'Двор и сад',home:'Дом и прочее',all:'Все'},grpL:'Фильтр по категории:',heroB:'Выбрать услугу',stmt:'Не ищите по объявлениям и телефонам. <em>Все проверенные мастера здесь</em>, в одном месте.',hst:[['500+','проверенных мастеров'],['25','видов услуг'],['0 лей','расходов для клиентов']],howCta:'Начать',popP:'Выберите услугу, получите предложения от всех подходящих мастеров и выберите лучшее.',
+howH:'Как это работает',howL:[['Все мастера в одном месте','Более 500 проверенных мастеров и фирм по всей Молдове, 25 видов услуг.'],['Запросите предложения у всех','Отправьте одну заявку. Подходящие мастера из вашего района пришлют свою цену.'],['Выберите лучшее предложение','Сравните цены, оценки и отзывы клиентов и выберите то, что подходит.']],
 whyH:'Почему мы',whyL:[['shield','Проверенные мастера','Проверяем документы и фото работ, прежде чем мастер появится на сайте.'],['lock','Ваш номер защищён','Его видят только мастера, которые присылают предложение. Без рекламы.'],['star','Настоящие отзывы','Оценку может поставить только клиент, который работал с мастером.']],
-winT:'Зимнее предложение',winH:'Уборка снега и проверка котла',winP:'Абонемент на всю зиму: мастер приходит сам после каждого снегопада.',winB:'Заказать уборку снега',
+winT:'Срочно',winH:'Что-то сломалось прямо сейчас?',winP:'Прорвало трубу, нет света или заблокирована дверь? Выберите услугу, и заявка уйдёт как срочная мастерам, свободным сегодня в вашем районе.',winB:'Нужен мастер срочно',
 proBH:'Вы мастер или у вас фирма?',proBP:'Получайте клиентов из своего района прямо на телефон.',proBB:'Подробнее',
 back:'Назад',from:'от',lei:'лей',
 howQ:'Как вы хотите найти мастера?',rec:'Рекомендуем',reqH:'Получите несколько предложений',reqP:'Ответьте на 3 вопроса. До 3 проверенных мастеров позвонят со своей ценой, а вы выберете.',reqB:'Начать',
@@ -372,13 +384,13 @@ q1:'Какая работа нужна?',q2:'Где вы живёте?',q3:'Ко
 whenO:['Срочно, сегодня','В ближайшие дни','Не срочно'],
 townL:'Другой населённый пункт',townPh:'Напр.: Durlești',popT:'Чаще всего ищут',chiG:'Кишинёв и пригороды',cityG:'Города Молдовы',useT:'Использовать',noT:'Не нашли. Проверьте написание.',
 phHint:'Номер видят только мастера, которые присылают предложение.',nameL:'Имя (не обязательно)',next:'Дальше',send:'Отправить заявку',
-errPick:'Пожалуйста, выберите ответ.',errPhone:'Номер похож на неверный. Пример: 069 123 456',errLoc:'Выберите населённый пункт из списка.',
+ftrust:'Бесплатно и без аккаунта. Номер видят только мастера, которые присылают предложение.',errPick:'Пожалуйста, выберите ответ.',errPhone:'Номер похож на неверный. Пример: 069 123 456',errLoc:'Выберите населённый пункт из списка.',
 sumH:'Проверьте заявку',sumP:'Если всё верно, нажмите «Отправить заявку».',
 sCat:'Услуга',sWhat:'Работа',sWhere:'Где',sWhen:'Когда',sPhone:'Телефон',
 doneH:'Заявка отправлена',doneP:'Мастера из вашего района получили заявку и пришлют свою цену. Сравните предложения и выберите лучшее.',doneP2:'Мастера, получившие заявку',newReq:'Новая заявка',
 ver:'Проверенный мастер',rev:'отзывов',jobs:'работ',callB:'Позвонить',viber:'Viber',
 dlgCall:'Позвоните по этому номеру:',dlgViber:'Напишите в Viber на номер:',dlgSub:'Скажите, что нашли его на Specialistul.md.',
-listN:n=>`${n} проверенных мастеров`,listP2:'Ниже — мастера с лучшими оценками. Позвоните 2–3 мастерам и сравните цены.',
+listN:n=>`${n} проверенных мастеров`,listP2:'Позвоните мастеру, который вам понравился, или 2–3 мастерам и сравните цены.',lfL:'Сначала мастера из:',allMd:'Вся Молдова',
 offH:'Не знаете, кого выбрать?',offP:'Отправьте одну заявку и получите предложения от нескольких мастеров.',offB:'Получить предложения от всех',
 proH:'Получайте клиентов в своём районе',proP:'Клиенты ничего не платят. Мастер платит ежемесячную подписку и получает заявки прямо на телефон.',launch:'При запуске: первые 3 месяца бесплатно для первых 200 мастеров.',
 plans:[['Старт','0 лей','бесплатно',['Профиль на сайте','3 заявки в месяц']],['Мастер PRO','249 лей','в месяц',['Заявки без ограничений','Значок «Проверенный мастер»','Первым в своём районе']],['Фирма','690 лей','в месяц',['До 5 видов услуг','3 аккаунта для команды','Фото работ']],['Фирма Плюс','1 490 лей','в месяц',['Первой получает крупные заявки','Сезонное продвижение','Личный менеджер']]],
@@ -409,12 +421,13 @@ const cats=[
 {id:'cam',n:26,img:'camere',pos:'center',from:300,k:'camera cameră camere video supraveghere interfon interfonul alarma alarmă wifi internet камера камеры видеонаблюдение домофон сигнализация интернет',ro:'Camere video și interfon',ru:'Видеонаблюдение и домофон',q:{ro:['Camere video la casă','Interfon sau videointerfon','Alarmă','Internet și Wi-Fi în casă'],ru:['Камеры для дома','Домофон или видеодомофон','Сигнализация','Интернет и Wi-Fi в доме']}},
 {id:'lock',n:19,img:'lacatus',pos:'center',from:200,k:'lacatus lăcătuș yala yală yala lacat lacăt cheie cheia cheile blocat blocată incuietoare încuietoare deschis замок замка ключ ключи вскрытие заблокирована',ro:'Lăcătuș, uși blocate',ru:'Замки и вскрытие дверей',q:{ro:['Ușa s-a blocat','Schimbat yala','Am pierdut cheia','Montaj încuietoare nouă'],ru:['Дверь заблокирована','Замена замка','Потерян ключ','Установка нового замка']}},
 {id:'move',n:28,img:'mutari',pos:'center',from:400,k:'mutare mutari mutări mut transport hamali hamal camion evacuare gunoi переезд грузчики перевозка грузовик вывоз мусор',ro:'Mutări și transport',ru:'Переезды и перевозки',q:{ro:['Mutare apartament sau casă','Transport mobilă','Hamali','Evacuare gunoi de construcție'],ru:['Переезд квартиры или дома','Перевозка мебели','Грузчики','Вывоз строительного мусора']}},
+{id:'appl',n:37,img:'electrocasnice',pos:'center 60%',from:200,k:'electrocasnice electrocasnic masina mașina mașină spalat spălat spalare frigider frigiderul aragaz cuptor microunde boiler televizor стиральная машина холодильник плита духовка бытовая техника',ro:'Reparații electrocasnice',ru:'Ремонт бытовой техники',q:{ro:['Mașină de spălat','Frigider sau congelator','Aragaz sau cuptor','Boiler electric'],ru:['Стиральная машина','Холодильник или морозильник','Плита или духовка','Электрический бойлер']}},
 {id:'pest',n:18,img:'dezinsectie',pos:'center 30%',from:300,k:'dezinsectie dezinsecție deratizare gandaci gândaci soareci șoareci sobolani șobolani plosnite ploșnițe furnici capuse căpușe viespi tantari țânțari тараканы мыши крысы клопы муравьи клещи осы дезинсекция',ro:'Dezinsecție, deratizare',ru:'Дезинсекция, дератизация',q:{ro:['Gândaci sau ploșnițe','Șoareci sau șobolani','Căpușe și țânțari în curte','Viespi'],ru:['Тараканы или клопы','Мыши или крысы','Клещи и комары во дворе','Осы']}}
 ];
-const GR={pop:['plumb','boiler','elec','reno','roof','garden','clean','other'],inst:['plumb','boiler','elec','ac','sewer','solar','well','cam'],reno:['reno','floor','drywall','win','roof','mason','furn','other'],yard:['garden','snow','fence','paving','well','mason'],home:['clean','pest','move','lock','furn','other']};
-const GI={pop:'star',inst:'plumb',reno:'reno',yard:'garden',home:'clean',all:'grid'};
+const GR={pop:['plumb','boiler','elec','reno','roof','garden','clean','other'],inst:['plumb','boiler','elec','ac','sewer','solar','well','cam'],reno:['reno','floor','drywall','win','roof','mason','furn','other'],yard:['garden','snow','fence','paving','well','mason'],home:['clean','appl','pest','move','lock','furn','other']};
+const GI={all:'grid',inst:'plumb',reno:'reno',yard:'garden',home:'clean'};
 const cardH=c=>`<button class="card" type="button" data-cat="${c.id}"><span class="ph"><img src="img/${c.img}.jpg" alt="" loading="lazy" style="object-position:${c.pos}"></span><span class="tx"><b>${c[lang]}</b><small>${t('from')} ${c.from} ${t('lei')}</small></span></button>`;
-const gCards=g=>(g==='all'?cats:GR[g].map(id=>cats.find(c=>c.id===id))).map(cardH).join('');
+const gCards=g=>{const L=g==='all'?(S.allOpen?cats:cats.slice(0,8)):GR[g].map(id=>cats.find(c=>c.id===id));return `<div class="cards" id="cgrid">${L.map(cardH).join('')}</div>${g==='all'&&!S.allOpen?`<button class="btn ln moreb" type="button" data-more="1">${t('moreC')(cats.length)} ${I('down')}</button>`:''}`};
 const RA=['Anenii Noi','Basarabeasca','Briceni','Cahul','Cantemir','Călărași','Căușeni','Cimișlia','Criuleni','Dondușeni','Drochia','Dubăsari','Edineț','Fălești','Florești','Glodeni','Hîncești','Ialoveni','Leova','Nisporeni','Ocnița','Orhei','Rezina','Rîșcani','Sîngerei','Soroca','Strășeni','Șoldănești','Ștefan Vodă','Taraclia','Telenești','Ungheni','UTA Găgăuzia'];
 const TW={chi:['Chișinău','Chișinău – Botanica','Chișinău – Buiucani','Chișinău – Centru','Chișinău – Ciocana','Chișinău – Râșcani','Durlești','Codru','Stăuceni','Ghidighici','Vatra','Trușeni','Cricova','Grătiești','Băcioi','Bubuieci','Budești','Colonița','Tohatin','Sîngera','Vadul lui Vodă','Ciorescu','Condrița','Cruzești','Ialoveni','Dănceni','Cojușna','Strășeni','Anenii Noi','Criuleni'],
 city:['Bălți','Orhei','Cahul','Ungheni','Soroca','Comrat','Hîncești','Căușeni','Edineț','Florești','Drochia','Călărași','Sîngerei','Fălești','Nisporeni','Rîșcani','Glodeni','Ștefan Vodă','Cimișlia','Leova','Rezina','Telenești','Briceni','Ocnița','Dondușeni','Șoldănești','Basarabeasca','Taraclia','Ceadîr-Lunga','Vulcănești']};
@@ -475,6 +488,7 @@ const PR=[
 ['SecurVideo SRL',['cam'],4.8,58,330,'Chișinău și suburbii',300],['Adrian Țâu',['cam','elec'],4.6,24,66,'Bălți și împrejurimi',300],
 ['Lăcătuș Rapid SRL',['lock'],4.8,92,610,'Chișinău și suburbii',200],['Sergiu Lungu',['lock','win'],4.7,30,140,'Ialoveni, Sîngera, Băcioi',200],
 ['Mutări Ușoare SRL',['move'],4.7,84,520,'Toată Moldova',400],['Hamali Express SRL',['move'],4.6,46,300,'Chișinău și suburbii',350],
+['Frigo Service SRL',['appl'],4.8,77,460,'Chișinău și suburbii',200],['Andrei Cazacu',['appl','elec'],4.7,34,105,'Bălți și împrejurimi',180],
 ['DezinFix SRL',['pest'],4.7,51,290,'Chișinău și suburbii',300],['Sanitar Nord SRL',['pest'],4.6,23,110,'Bălți, Soroca',350]
 ];
 const COL=['#112d4e','#1d5fbf','#3b4a63','#14804a','#8a3b12','#5b3a8a'];
@@ -511,24 +525,23 @@ const proRow=p=>`<article class="pro">${avH(p,64)}<div><h3>${esc(p.n)}</h3>
 <div class="pa"><button class="btn nv" type="button" data-call="${p.ph}">${I('phone')}${t('callB')}</button><button class="btn ln" type="button" data-viber="${p.ph}">${t('viber')}</button></div></article>`;
 const opts=(key,list)=>`<div class="opts">${list.map((o,i)=>`<button class="opt" type="button" data-pick="${key}" data-val="${i}" aria-pressed="${S[key]===i}">${esc(o)}</button>`).join('')}</div>`;
 let lastPct=0;
-const step=(n,prev,body,to,extra='')=>`<div class="wrap page"><div class="ptop">${back(prev)}<p class="prog">${cat()[lang]} · ${t('step')(n,4)}</p></div><div class="bar"><i style="width:${lastPct}%" data-w="${n*25}"></i></div>${body}<p class="err" id="err" role="alert"></p><div class="nav"><button class="btn nv" type="button" data-next="${to}">${t('next')} ${I('arrow')}</button></div>${extra}</div>`;
+const step=(n,prev,body,to,extra='')=>`<div class="wrap page"><div class="ptop">${back(prev)}<p class="prog">${cat()[lang]} · ${t('step')(n,4)}</p></div><div class="bar"><i style="width:${lastPct}%" data-w="${n*25}"></i></div>${body}<p class="err" id="err" role="alert"></p><div class="nav"><button class="btn nv" type="button" data-next="${to}">${t('next')} ${I('arrow')}</button></div>${extra}<p class="ftrust">${I('shield')}${t('ftrust')}</p></div>`;
 const views={
-home:()=>{const g=S.grp||'pop';return `<section class="hero2"><div class="wrap"><div class="frame"><img src="img/hero.jpg" alt="" width="1400" height="933"><div class="in">
+home:()=>{const g=S.grp||'all';return `<section class="hero2"><div class="wrap"><div class="frame"><img src="img/hero.jpg" alt="" width="1400" height="933"><div class="in">
 <h1>${t('h1')}</h1><p class="sub">${t('sub')}</p>
 <div class="ctas"><button class="btn" type="button" data-scroll="cats">${t('heroB')} ${I('arrow')}</button><button class="btn wl" type="button" data-scroll="how">${t('howH')}</button></div>
 <ul class="hstats">${t('hst').map(x=>`<li><b>${x[0]}</b><span>${x[1]}</span></li>`).join('')}</ul></div></div></div></section>
 <section class="svc" id="cats"><div class="wrap"><h2>${t('popH')}</h2><p class="lead">${t('popP')}</p>
-<div class="gtabs" role="tablist">${Object.keys(GI).map(k=>`<button class="gtab" type="button" role="tab" data-grp="${k}" aria-selected="${g===k}">${I(GI[k])}${t('grp')[k]}</button>`).join('')}</div>
-<div class="cards" id="cgrid">${gCards(g)}</div></div></section>
-<section class="stmt"><div class="wrap"><p>${t('stmt')}</p></div></section>
-<section class="sec how2" id="how"><div class="wrap"><img class="ph" src="img/mesteri.jpg" alt="" loading="lazy"><div><h2>${t('howH')}</h2><ol class="hsteps">${t('howL').map((x,i)=>`<li><span class="n">${i+1}</span><div><h3>${x[0]}</h3><p>${x[1]}</p></div></li>`).join('')}</ol><button class="btn nv" type="button" data-scroll="cats">${t('howCta')} ${I('arrow')}</button></div></div></section>
-<section class="wsec"><div class="wrap"><div class="winter"><img src="img/iarna.jpg" alt="" loading="lazy"><div><span class="tag">${t('winT')}</span><h2>${t('winH')}</h2><p>${t('winP')}</p></div><button class="btn nv" type="button" data-cat="snow">${t('winB')}</button></div></div></section>
+<div class="gchips" role="group" aria-label="${t('grpL')}"><span class="gl">${t('grpL')}</span>${Object.keys(GI).map(k=>`<button class="gchip" type="button" data-grp="${k}" aria-pressed="${g===k}">${I(GI[k])}${t('grp')[k]}</button>`).join('')}</div>
+<div id="cwrap">${gCards(g)}</div></div></section>
+<section class="sec how2" id="how"><div class="wrap"><img class="ph" src="img/cum.jpg" alt="" loading="lazy" style="object-position:40% center"><div><h2>${t('howH')}</h2><ol class="hsteps">${t('howL').map((x,i)=>`<li><span class="n">${i+1}</span><div><h3>${x[0]}</h3><p>${x[1]}</p></div></li>`).join('')}</ol><button class="btn nv" type="button" data-scroll="cats">${t('howCta')} ${I('arrow')}</button></div></div></section>
+<section class="wsec"><div class="wrap"><div class="winter"><img src="img/canalizare.jpg" alt="" loading="lazy"><div><span class="tag">${t('winT')}</span><h2>${t('winH')}</h2><p>${t('winP')}</p></div><button class="btn nv" type="button" data-urgent="1">${t('winB')} ${I('arrow')}</button></div></div></section>
 <section class="sec" style="background:var(--alt)"><div class="wrap"><h2>${t('whyH')}</h2><ul class="whyl">${t('whyL').map(x=>`<li><span class="ic">${I(x[0])}</span><div><h3>${x[1]}</h3><p>${x[2]}</p></div></li>`).join('')}</ul></div></section>
 <section class="proband"><div class="wrap"><div><h2 style="color:#fff;margin-bottom:.2em">${t('proBH')}</h2><p>${t('proBP')}</p></div><button class="btn" type="button" data-go="pro">${t('proBB')}</button></div></section>`},
-q1:()=>{const c=cat(),L=c.q[lang].concat(t('otherO'));return step(1,'home',`<h1>${t('q1')}</h1>${opts('what',L).replace(/<\/div>$/,`<input class="f oth" id="whatTxt" aria-label="${t('otherL')}" placeholder="${t('otherPh')}" value="${esc(S.whatTxt||'')}"${S.what===L.length-1?'':' hidden'}></div>`)}`,'q2',`<div class="self"><div><b>${t('selfH')}</b><span>${t('selfP')(c.n)}</span></div><button class="btn ln" type="button" data-go="list">${t('listB')} ${I('arrow')}</button></div>`)},
+q1:()=>{const c=cat(),L=c.q[lang].concat(t('otherO'));return step(1,'list',`<h1>${t('q1')}</h1>${opts('what',L).replace(/<\/div>$/,`<input class="f oth" id="whatTxt" aria-label="${t('otherL')}" placeholder="${t('otherPh')}" value="${esc(S.whatTxt||'')}"${S.what===L.length-1?'':' hidden'}></div>`)}`,'q2')},
 q2:()=>step(2,'q1',`<h1>${t('q2')}</h1><p class="tg">${t('popT')}</p><div class="opts tlist">${POP.map(x=>`<button class="opt" type="button" data-town="${esc(x)}" aria-pressed="${S.town===x}">${esc(x)}</button>`).join('')}</div><label class="l" for="town">${t('townL')}</label><select class="f" id="town">${townOpts(S.town,true)}</select>`,'q3'),
 q3:()=>step(3,'q2',`<h1>${t('q3')}</h1>${opts('when',t('whenO'))}`,'q4'),
-q4:()=>step(4,'q3',`<h1>${t('q4')}</h1><p class="mute">${t('phHint')}</p>
+q4:()=>step(4,'q3',`<h1>${t('q4')}</h1>
 <label class="l" for="phone">${t('sPhone')}</label><input class="f" id="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="069 123 456" value="${esc(S.phone||'')}">
 <label class="l" for="name">${t('nameL')}</label><input class="f" id="name" autocomplete="given-name" value="${esc(S.name||'')}">`,'sum'),
 sum:()=>{const c=cat();const r=[[t('sCat'),c[lang],'home'],[t('sWhat'),S.what===c.q[lang].length?t('otherO')+(S.whatTxt?': '+S.whatTxt:''):c.q[lang][S.what],'q1'],[t('sWhere'),S.town,'q2'],[t('sWhen'),t('whenO')[S.when],'q3'],[t('sPhone'),S.phone+(S.name?' · '+S.name:''),'q4']];
@@ -537,9 +550,10 @@ return `<div class="wrap page">${back('q4')}<h1 style="margin-top:10px">${t('sum
 done:()=>`<div class="wrap page"><div class="okb"><span class="c">${I('check')}</span><div><h1>${t('doneH')}</h1><p>${t('doneP')}</p></div></div>
 <h2>${t('doneP2')}</h2><div class="pros">${catPros().slice(0,5).map(proRow).join('')}</div>
 <div class="nav" style="margin-top:26px"><button class="btn ln" type="button" data-go="home">${t('newReq')}</button></div></div>`,
-list:()=>`<div class="wrap page">${back('q1')}<h1 style="margin-top:10px">${cat()[lang]}</h1><p class="mute"><b style="color:var(--ink)">${t('listN')(cat().n)}</b>. ${t('listP2')}</p>
-<div class="offer"><div><h3>${t('offH')}</h3><p>${t('offP')}</p></div><button class="btn" type="button" data-back="q1">${t('offB')} ${I('arrow')}</button></div>
-<div class="pros">${catPros().map(proRow).join('')}</div></div>`,
+list:()=>`<div class="wrap page">${back('home')}<h1 style="margin-top:10px">${cat()[lang]}</h1><p class="mute"><b style="color:var(--ink)">${t('listN')(cat().n)}</b>. ${t('listP2')}</p>
+<label class="lf"><span>${t('lfL')}</span><select id="lfilt"><option value="">${t('allMd')}</option>${townOpts(S.town).replace(/ selected/,S.town?' selected':'')}</select></label>
+<div class="offer"><div><h3>${t('offH')}</h3><p>${t('offP')}</p></div><button class="btn" type="button" data-go="q1">${t('offB')} ${I('arrow')}</button></div>
+<div class="pros" id="plist">${catPros().map(proRow).join('')}</div></div>`,
 pro:()=>`<section class="phero"><div class="wrap"><div>${back('home')}<h1 style="margin-top:10px">${t('proH')}</h1><p>${t('proP')}</p><p style="color:var(--yel);font-weight:800">${t('launch')}</p></div><img src="img/mesteri.jpg" alt="" width="1400" height="788"></div></section>
 <section class="sec"><div class="wrap"><div class="plans">${t('plans').map((p,i)=>`<div class="plan${i===1?' rec':''}">${i===1?`<span class="tag">${t('popular')}</span>`:''}<h3>${p[0]}</h3><div class="pr">${p[1]}</div><div class="mute">${p[2]}</div><ul>${p[3].map(x=>`<li>${I('check')}<span>${x}</span></li>`).join('')}</ul><button class="btn ${i===1?'':'ln'} wide" type="button" data-plan="${i}">${t('planB')}</button></div>`).join('')}</div></div></section>`
 };
@@ -547,6 +561,7 @@ pro:()=>`<section class="phero"><div class="wrap"><div>${back('home')}<h1 style=
 const render=(anim)=>{
   app.classList.remove('enter');
   app.innerHTML=views[S.v]();
+  app.classList.toggle('flow',['q1','q2','q3','q4','sum'].includes(S.v));
   if(anim){void app.offsetWidth;app.classList.add('enter')}
   const bi=app.querySelector('.bar i');if(bi){requestAnimationFrame(()=>requestAnimationFrame(()=>{bi.style.width=bi.dataset.w+'%'}));lastPct=+bi.dataset.w}else lastPct=0;
   document.documentElement.lang=lang;
@@ -589,10 +604,11 @@ function bindSearch(){
     setTimeout(()=>{ai.innerHTML=aiHtml(v);const r=ai.getBoundingClientRect();if(r.bottom>innerHeight)window.scrollBy({top:Math.min(r.bottom-innerHeight+20,r.top-90),behavior:'smooth'})},650)});
 }
 function bindTown(){
+  const lf=document.getElementById('lfilt');if(lf)lf.addEventListener('change',()=>{S.town=lf.value||undefined;document.getElementById('plist').innerHTML=catPros().map(proRow).join('')});
   const i=document.getElementById('town');if(!i)return;
   i.addEventListener('change',()=>{if(!i.value)return;S.town=i.value;err('');app.querySelectorAll('[data-town]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.town===S.town))});
 }
-const openCat=(id,fromAi)=>{const l=document.getElementById('loc');if(l&&l.value)S.town=l.value;if(!fromAi)S.aiq=undefined;if(S.cat!==id){S.what=undefined;S.whatTxt=''}S.cat=id;go('q1')};
+const openCat=(id,fromAi)=>{const l=document.getElementById('loc');if(l&&l.value)S.town=l.value;if(!fromAi)S.aiq=undefined;if(S.cat!==id){S.what=undefined;S.whatTxt=''}S.cat=id;go(S.edit?'q1':'list')};
 const valid=n=>{
   if(n==='q2'&&S.what==null)return t('errPick');
   if(n==='q3'&&!S.town)return t('errLoc');
@@ -609,7 +625,9 @@ document.addEventListener('click',e=>{
   if(b.id==='ro'||b.id==='ru'){save();lang=b.id;return render(true)}
   if(b.id==='dlgOk')return dlg.close();
   if(d.back)return goBack(d.back);
-  if(d.grp){S.grp=d.grp;document.getElementById('cgrid').innerHTML=gCards(d.grp);app.querySelectorAll('[data-grp]').forEach(x=>x.setAttribute('aria-selected',x===b));return}
+  if(d.grp){S.grp=d.grp;document.getElementById('cwrap').innerHTML=gCards(d.grp);app.querySelectorAll('[data-grp]').forEach(x=>x.setAttribute('aria-pressed',x===b));return}
+  if(d.urgent){S.when=0;S.grp='all';document.getElementById('cwrap').innerHTML=gCards('all');app.querySelectorAll('[data-grp]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.grp==='all'));document.getElementById('cats').scrollIntoView({behavior:'smooth'});return}
+  if(d.more){S.allOpen=true;document.getElementById('cwrap').innerHTML=gCards('all');return}
   if(d.scroll){document.getElementById(d.scroll).scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});return}
   if(d.catlist){const l=document.getElementById('loc');if(l&&l.value)S.town=l.value;S.cat=d.catlist;return go('list')}
   if(d.town){S.town=d.town;err('');const i=document.getElementById('town');if(i)i.value=d.town;app.querySelectorAll('[data-town]').forEach(x=>x.setAttribute('aria-pressed',x===b));return}
