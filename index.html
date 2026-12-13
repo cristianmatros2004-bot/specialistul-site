@@ -222,7 +222,7 @@ dialog[open]{animation:pop .25s cubic-bezier(.2,.7,.2,1)}dialog[open]::backdrop{
 h1,h2,.stmt p{font-family:Fraunces,Georgia,"Times New Roman",serif;font-weight:600;letter-spacing:-.015em}
 .hero2{padding:0}.hero2>.wrap{max-width:none;padding:0}
 .hero2 .frame{position:relative;overflow:hidden;min-height:600px;display:flex;align-items:flex-end;color:#fff;background:var(--navy)}
-.hero2 .frame>img{position:absolute;top:0;right:0;width:62%;height:100%;object-fit:cover;object-position:center 40%}
+.hero2 .frame>img{position:absolute;top:0;right:0;width:62%;height:100%;object-fit:cover;object-position:center 50%}
 .hero2 .frame::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,var(--navy) 40%,rgb(17 45 78/.85) 48%,rgb(17 45 78/.45) 58%,rgb(17 45 78/.12) 70%,rgb(17 45 78/0) 80%)}
 .hero2 .in{position:relative;z-index:2;padding:clamp(40px,6vw,80px) 24px clamp(40px,6vw,72px) calc(max((100vw - 1180px)/2,0px) + max(4vw,18px));max-width:calc(max((100vw - 1180px)/2,0px) + max(4vw,18px) + 640px)}
 .hero2 h1{color:#fff;font-size:clamp(2.2rem,4.2vw,3.25rem);line-height:1.06}
@@ -609,7 +609,7 @@ const opts=(key,list)=>`<div class="opts">${list.map((o,i)=>`<button class="opt"
 let lastPct=0;
 const step=(n,prev,body,to,extra='')=>`<div class="wrap page"><div class="ptop">${back(prev)}<p class="prog">${cat()[lang]} · ${t('step')(n,4)}</p></div><div class="bar"><i style="width:${lastPct}%" data-w="${n*25}"></i></div>${body}<p class="err" id="err" role="alert"></p><div class="nav"><button class="btn nv" type="button" data-next="${to}">${t('next')} ${I('arrow')}</button></div>${extra}<p class="ftrust">${I('shield')}${t('ftrust')}</p></div>`;
 const views={
-home:()=>{const g=S.grp||'all';return `<section class="hero2"><div class="wrap"><div class="frame"><img src="img/hero.jpg?v=2" alt="" width="1600" height="1400"><div class="in">
+home:()=>{const g=S.grp||'all';return `<section class="hero2"><div class="wrap"><div class="frame"><img src="img/hero.jpg?v=3" alt="" width="1600" height="1067"><div class="in">
 <h1>${t('h1')}</h1><p class="sub">${t('sub')}</p>
 <div class="ctas"><button class="btn" type="button" data-scroll="cats">${t('heroB')} ${I('arrow')}</button><button class="btn wl" type="button" data-scroll="how">${t('howH')}</button></div>
 <ul class="hstats">${t('hst').map(x=>`<li><b>${x[0]}</b><span>${x[1]}</span></li>`).join('')}</ul></div></div></div></section>
