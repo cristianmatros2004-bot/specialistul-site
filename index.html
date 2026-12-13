@@ -373,14 +373,14 @@ footer .fbot{padding-block:12px 16px;gap:4px 18px;font-size:.8rem}
 .phero h1{font-size:clamp(2rem,4.4vw,3.2rem)}
 .phero .pchips{display:flex;flex-wrap:wrap;gap:10px 22px}
 #sgn{text-align:left;width:min(94vw,500px);padding:26px 24px 22px;max-height:92vh;overflow:auto}
-#sgn h3{margin:0 36px 4px 0;font-size:1.35rem}
+#sgn h3{margin:0 56px 4px 0;font-size:1.35rem}
 #sgn .sgp{margin:0;color:var(--mute)}#sgn .sgp b{color:var(--ink)}
 .sgfree{color:#14804a;font-weight:800}
 #sgn .l{margin:14px 0 6px}#sgn .f{min-height:52px;font-size:1.05rem}
 #sgn .btn{margin-top:14px}
 .sgnote{text-align:center;margin:10px 0 0;font-size:.9rem}
 .sgx{position:absolute;top:12px;right:12px;width:40px;height:40px;border-radius:50%;border:0;background:#f1f3f6;font-size:1.5rem;line-height:1;cursor:pointer;color:var(--ink)}
-#sgn form{position:relative}
+#sgn form{position:relative}#sgn:focus{outline:none}.sgx:focus:not(:focus-visible){outline:none}
 /* pagina mesteri curata */
 .phero .back{display:flex;width:fit-content;margin-bottom:18px}
 .ppill{display:inline-flex;flex-wrap:wrap;align-items:center;gap:4px 8px;background:var(--yel);color:var(--navy);border-radius:999px;padding:8px 16px;font-size:.95rem;line-height:1.3;margin-bottom:18px}
@@ -806,7 +806,7 @@ const sgn=document.getElementById('sgn');
 const openSgn=i=>{const g=x=>document.getElementById(x);const pl=t('plans')[i];sgn.dataset.plan=i;
 g('sgH').textContent=t('sgH')+' · '+pl[0];g('sgP').innerHTML=`<b>${pl[1]}</b> ${pl[2]} · <span class="sgfree">${t('sgFree')}</span>`;
 g('sgLn').textContent=t('sgName');g('sgLp').textContent=t('sgPhone');g('sgLs').textContent=t('sgSvc');g('sgLt').textContent=t('sgTown');g('sgTown').placeholder=t('sgTownPh');
-g('sgSvc').innerHTML=cats.map(c=>`<option value="${c.id}">${esc(c[lang])}</option>`).join('');g('sgB').textContent=t('sgB');g('sgNote').textContent=t('sgNote');g('sgErr').textContent='';sgn.showModal()};
+g('sgSvc').innerHTML=cats.map(c=>`<option value="${c.id}">${esc(c[lang])}</option>`).join('');g('sgB').textContent=t('sgB');g('sgNote').textContent=t('sgNote');g('sgErr').textContent='';sgn.showModal();sgn.tabIndex=-1;sgn.focus()};
 document.getElementById('sgx').addEventListener('click',()=>sgn.close());
 sgn.addEventListener('click',e=>{if(e.target===sgn)sgn.close()});
 document.getElementById('sgf').addEventListener('submit',e=>{e.preventDefault();const g=x=>document.getElementById(x);const nm=g('sgName').value.trim(),ph=g('sgPhone').value.replace(/\D/g,'');
