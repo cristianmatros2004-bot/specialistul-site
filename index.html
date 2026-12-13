@@ -349,7 +349,6 @@ footer .fbot{padding-block:12px 16px;gap:4px 18px;font-size:.8rem}
 <header><div class="wrap">
   <button class="logo" id="home" type="button"><span class="mk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11 12 4l9 7"/><path d="M5.5 9.5V20h13V9.5"/><path d="m9.5 14.5 2 2 3.5-4"/></svg></span><span>Specialistul<span class="tld">.md</span></span></button>
   <nav class="hnav">
-    <button class="hl" type="button" id="nHow">Cum funcționează</button>
     <button class="hbtn" type="button" id="nPro">Sunt meșter</button>
     <div class="lng" role="group" aria-label="Limba / Язык"><button type="button" id="ro" aria-pressed="true">RO</button><button type="button" id="ru" aria-pressed="false">RU</button></div>
   </nav>
@@ -694,7 +693,6 @@ const render=(anim)=>{
   const bi=app.querySelector('.bar i');if(bi){requestAnimationFrame(()=>requestAnimationFrame(()=>{bi.style.width=bi.dataset.w+'%'}));lastPct=+bi.dataset.w}else lastPct=0;
   document.documentElement.lang=lang;
   document.title=(S.v==='home'?'':S.v==='doc'?(t('dT')[S.doc]+' · '):(S.cat&&S.v!=='pro'?cat()[lang]+' · ':''))+'Specialistul.md';
-  document.getElementById('nHow').textContent=t('nHow');
   document.getElementById('nPro').textContent=t('nPro');
   const fl=(k,txt)=>`<button type="button" data-doc="${k}">${txt}</button>`;
   document.getElementById('foot').innerHTML=`<div class="wrap fgrid"><div class="fcol fmain"><b class="flogo">Specialistul<span>.md</span></b><p>${t('fAbout')}</p><a class="fig" href="https://www.instagram.com/specialistul.md/" target="_blank" rel="noopener">${I('insta')}@specialistul.md</a></div>
