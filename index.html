@@ -522,7 +522,7 @@ listH:'Aleg singur din listă',listP:'Vezi meșterii, prețurile și părerile c
 step:(a,b)=>`Pasul ${a} din ${b}`,
 q1:'Ce lucrare ai?',q2:'Unde locuiești?',q3:'Când ai nevoie?',q4:'La ce număr te putem suna?',
 whenO:['Urgent, azi','În câteva zile','Nu este grabă'],
-townL:'Altă localitate',townPh:'De ex.: Durlești',popT:'Cele mai căutate',chiG:'Chișinău și suburbii',cityG:'Orașe din Moldova',useT:'Folosește',noT:'Nu am găsit. Verifică cum ai scris.',
+townL:'Altă localitate',townPh:'De ex.: Durlești',popT:'Cele mai căutate',topG:'Chișinău',chiG:'Suburbiile Chișinăului',cityG:'Orașe din Moldova',useT:'Folosește',noT:'Nu am găsit. Verifică cum ai scris.',
 phHint:'Numărul îl văd doar meșterii care îți trimit o ofertă.',nameL:'Numele (nu este obligatoriu)',next:'Mai departe',send:'Trimit cererea',
 ftrust:'Gratuit și fără cont. Numărul îl văd doar meșterii care îți trimit o ofertă.',errPick:'Te rugăm, alege un răspuns.',errPhone:'Numărul pare greșit. Exemplu: 069 123 456',errLoc:'Alege localitatea din listă.',
 sumH:'Verifică cererea',sumP:'Dacă totul este corect, apasă „Trimit cererea”.',
@@ -564,7 +564,7 @@ listH:'Выберу сам из списка',listP:'Смотрите масте
 step:(a,b)=>`Шаг ${a} из ${b}`,
 q1:'Какая работа нужна?',q2:'Где вы живёте?',q3:'Когда нужно?',q4:'По какому номеру вам позвонить?',
 whenO:['Срочно, сегодня','В ближайшие дни','Не срочно'],
-townL:'Другой населённый пункт',townPh:'Напр.: Durlești',popT:'Чаще всего ищут',chiG:'Кишинёв и пригороды',cityG:'Города Молдовы',useT:'Использовать',noT:'Не нашли. Проверьте написание.',
+townL:'Другой населённый пункт',townPh:'Напр.: Durlești',popT:'Чаще всего ищут',topG:'Кишинёв',chiG:'Пригороды Кишинёва',cityG:'Города Молдовы',useT:'Использовать',noT:'Не нашли. Проверьте написание.',
 phHint:'Номер видят только мастера, которые присылают предложение.',nameL:'Имя (не обязательно)',next:'Дальше',send:'Отправить заявку',
 ftrust:'Бесплатно и без аккаунта. Номер видят только мастера, которые присылают предложение.',errPick:'Пожалуйста, выберите ответ.',errPhone:'Номер похож на неверный. Пример: 069 123 456',errLoc:'Выберите населённый пункт из списка.',
 sumH:'Проверьте заявку',sumP:'Если всё верно, нажмите «Отправить заявку».',
@@ -748,7 +748,11 @@ const near=(p,w)=>{if(!w)return 0;const b=w.split(' – ')[0];return p.z.include
 const prosFor=(id,w)=>pros.filter(p=>p.c.includes(id)).sort((a,b)=>near(b,w)-near(a,w)||b.r-a.r||b.rv-a.rv);
 const catPros=()=>prosFor(S.cat,S.town);
 const avH=(p,sz)=>p.img?`<img class="av" src="img/av/${p.img}.jpg" alt="" width="${sz}" height="${sz}">`:`<div class="av" style="background:${p.col}" aria-hidden="true">${esc(ini(p.n))}</div>`;
-const townOpts=(sel,ph)=>`${ph?`<option value="">${t('locSel')}</option>`:''}<optgroup label="${t('chiG')}">${TW.chi.map(x=>`<option${x===sel?' selected':''}>${esc(x)}</option>`).join('')}</optgroup><optgroup label="${t('cityG')}">${TW.city.map(x=>`<option${x===sel?' selected':''}>${esc(x)}</option>`).join('')}</optgroup><optgroup label="${t('raG')}">${RA.map(r=>{const v=t('raO')(r);return `<option value="${esc(v)}"${v===sel?' selected':''}>${esc(v)}</option>`}).join('')}</optgroup>`;
+const ROC=new Intl.Collator('ro'),abc=a=>[...a].sort(ROC.compare);
+const RCENT=['Ialoveni','Strășeni','Anenii Noi','Criuleni'];
+const LOC={top:TW.chi.filter(x=>x.startsWith('Chișinău')),sub:abc(TW.chi.filter(x=>!x.startsWith('Chișinău')&&!RCENT.includes(x))),city:abc(TW.city.concat(RCENT)),ra:abc(RA)};
+const oL=(a,sel)=>a.map(x=>`<option${x===sel?' selected':''}>${esc(x)}</option>`).join('');
+const townOpts=(sel,ph)=>`${ph?`<option value="">${t('locSel')}</option>`:''}<optgroup label="${t('topG')}">${oL(LOC.top,sel)}</optgroup><optgroup label="${t('chiG')}">${oL(LOC.sub,sel)}</optgroup><optgroup label="${t('cityG')}">${oL(LOC.city,sel)}</optgroup><optgroup label="${t('raG')}">${LOC.ra.map(r=>{const v=t('raO')(r);return `<option value="${esc(v)}"${v===sel?' selected':''}>${esc(v)}</option>`}).join('')}</optgroup>`;
 const aiPick=txt=>{const w=norm(txt).split(/[^a-z0-9а-яё]+/).filter(x=>x.length>2);if(!w.length)return[];
   return cats.map(c=>{const K=norm(c.ro+' '+c.ru+' '+c.k).split(/\s+/).filter(x=>x.length>2);let sc=0;
     w.forEach(x=>{if(K.includes(x))sc+=2;else if(K.some(k=>(x.length>3&&k.length>3&&(k.startsWith(x)||x.startsWith(k.slice(0,Math.max(4,k.length-2)))))))sc+=1});return{c,sc}})
