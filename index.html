@@ -408,6 +408,11 @@ footer .fbot{padding-block:12px 16px;gap:4px 18px;font-size:.8rem}
 .pben h2,.psteps h2,.pfaq h2{text-align:left}
 #plans .wrap{text-align:left}
 }
+@media(max-width:620px){
+.hero2 .frame>img{transform-origin:50% 100%}
+#foot a,#foot button{min-height:40px!important}
+.page .lnk{min-height:40px}
+}
 </style>
 </head>
 <body>
@@ -677,7 +682,7 @@ const WK={'ac':['ac1','ac2','elec1'],'boiler':['boiler1','plumb1','plumb2'],'cle
 const WMAP={sewer:'plumb',well:'plumb',solar:'roof',drywall:'reno',mason:'reno',snow:'garden',lock:'win',cam:'elec',appl:'clean',move:'furn',pest:'clean',other:'reno'};
 const COL=['#112d4e','#1d5fbf','#3b4a63','#14804a','#8a3b12','#5b3a8a'];
 const PRE=['69','78','60','79','68','22'];
-const pros=PR.map((x,i)=>({n:x[0],c:x[1],r:x[2],rv:x[3],j:x[4],z:x[5],p:x[6],img:x[7],ph:`0${PRE[i%6]} 555 ${String(100+i*7)}`,col:COL[i%6],w:(()=>{const a=[...new Set(x[1].flatMap(c=>WK[c]||WK[WMAP[c]]||[]))],g=WK.reno.concat(WK.floor,WK.clean),n=a.length;return [a[i%n],a[(i+1)%n],n>2?a[(i+2)%n]:g[i%g.length]].filter((v,j,r)=>r.indexOf(v)===j).concat(g.slice(i%g.length)).slice(0,3)})()}));
+const pros=PR.map((x,i)=>({n:x[0],c:x[1],r:x[2],rv:x[3],j:x[4],z:x[5],p:x[6],img:x[7],ph:`0${PRE[i%6]} 555 ${String(100+i*7)}`,col:COL[i%6],w:(()=>{const a=[...new Set(x[1].flatMap(c=>WK[c]||WK[WMAP[c]]||[]))],g=WK.reno.concat(WK.floor,WK.clean),n=a.length;return [a[i%n],a[(i+1)%n],g[(i*5)%g.length]].filter((v,j,r)=>r.indexOf(v)===j).concat(g.slice(i%g.length)).slice(0,3)})()}));
 
 let lang='ro',S={v:'home'};
 const LB={el:document.getElementById('lb'),a:[],k:0};
