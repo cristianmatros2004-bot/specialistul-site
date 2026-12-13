@@ -372,6 +372,15 @@ footer .fbot{padding-block:12px 16px;gap:4px 18px;font-size:.8rem}
 .phero .wrap>div{max-width:760px}
 .phero h1{font-size:clamp(2rem,4.4vw,3.2rem)}
 .phero .pchips{display:flex;flex-wrap:wrap;gap:10px 22px}
+#sgn{text-align:left;width:min(94vw,500px);padding:26px 24px 22px;max-height:92vh;overflow:auto}
+#sgn h3{margin:0 36px 4px 0;font-size:1.35rem}
+#sgn .sgp{margin:0;color:var(--mute)}#sgn .sgp b{color:var(--ink)}
+.sgfree{color:#14804a;font-weight:800}
+#sgn .l{margin:14px 0 6px}#sgn .f{min-height:52px;font-size:1.05rem}
+#sgn .btn{margin-top:14px}
+.sgnote{text-align:center;margin:10px 0 0;font-size:.9rem}
+.sgx{position:absolute;top:12px;right:12px;width:40px;height:40px;border-radius:50%;border:0;background:#f1f3f6;font-size:1.5rem;line-height:1;cursor:pointer;color:var(--ink)}
+#sgn form{position:relative}
 </style>
 </head>
 <body>
@@ -386,6 +395,7 @@ footer .fbot{padding-block:12px 16px;gap:4px 18px;font-size:.8rem}
 <main id="app" aria-live="polite"></main>
 <div id="lb" hidden><button type="button" class="lbx" data-lbc aria-label="Închide">×</button><button type="button" class="lbn lbp" data-lbs="-1" aria-label="Înapoi">‹</button><img alt=""><button type="button" class="lbn" data-lbs="1" aria-label="Înainte">›</button><p></p></div>
 <footer id="foot"></footer>
+<dialog id="sgn"><form id="sgf" novalidate><button type="button" class="sgx" id="sgx" aria-label="Închide">×</button><h3 id="sgH"></h3><p class="sgp" id="sgP"></p><label class="l" for="sgName" id="sgLn"></label><input class="f" id="sgName" autocomplete="name"><label class="l" for="sgPhone" id="sgLp"></label><input class="f" id="sgPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="0__ ___ ___"><label class="l" for="sgSvc" id="sgLs"></label><select class="f" id="sgSvc"></select><label class="l" for="sgTown" id="sgLt"></label><input class="f" id="sgTown"><p class="err" id="sgErr" role="alert"></p><button class="btn wide" type="submit" id="sgB"></button><p class="mute sgnote" id="sgNote"></p></form></dialog>
 <dialog id="dlg"><span class="dic" id="dlgIc"></span><h3 id="dlgH"></h3><p id="dlgTop"></p><p class="num" id="dlgNum"></p><p id="dlgSub" class="mute"></p><button class="btn nv wide" id="dlgOk" type="button">OK</button></dialog>
 <script>
 {
@@ -415,7 +425,7 @@ const T={
 ro:{pHeroB:'Vreau mai mulți clienți',pChips:['Sumă fixă pe lună, fără comision','Cereri direct pe telefon','Clienți doar din zona ta'],
 pBenH:'De ce meșterii aleg Specialistul.md',pBenP:'Noi aducem clienții. Tu te ocupi de ce știi mai bine: lucrarea.',
 pBen:[['coin','Sumă fixă, oricâte lucrări','Primești și o mie de lucrări, plătești tot 399 lei.'],['users','Clienți din zona ta','Doar lucrările și localitățile alese de tine.'],['phone','Cereri direct pe telefon','Lucrarea, adresa și numărul clientului, într-un mesaj.'],['shield','Profil verificat','Poze, păreri și semnul „Meșter verificat”. Clienții te sună primul.']],
-pStepsH:'Cum începi',pSteps:[['Te înscrii','Serviciile, zona și câteva poze. 5 minute.'],['Te verificăm','Actele și lucrările, în 1–2 zile.'],['Primești clienți','Cererile vin direct pe telefon.']],
+pStepsH:'Cum începi',pSteps:[['Te înscrii','Serviciile, zona și câteva poze. 5 minute.'],['Te verificăm','Actele și lucrările, în câteva ore.'],['Primești clienți','Cererile vin direct pe telefon.']],
 pPlansH:'Alege abonamentul',pPlansP:'Fără comision și fără costuri ascunse.',
 pFaqH:'Întrebări frecvente',pFaq:[['Plătesc comision din lucrare?','Nu. Plătești doar abonamentul. Prețul lucrării îl stabilești direct cu clientul.'],['Ce acte îmi trebuie?','Buletinul de identitate. Pentru firme și extrasul din registru (IDNO). Dacă ai autorizații (de ex. pentru gaz sau electricitate), le adaugi în profil.'],['Primesc factură?','Da. Firmele primesc factură fiscală cu TVA pentru fiecare lună.'],['Cum plătesc?','Cu cardul sau prin transfer bancar, o dată pe lună.']],
 pCtaH:'Gata să primești mai mulți clienți?',pCtaB:'Mă înscriu',
@@ -450,14 +460,14 @@ ver:'Meșter verificat',rev:'păreri',jobs:'lucrări',callB:'Sun',viber:'Viber',
 dlgCall:'Sună la acest număr:',dlgViber:'Scrie pe Viber la numărul:',dlgSub:'Spune că l-ai găsit pe Specialistul.md.',
 listN:n=>`${n} de meșteri verificați`,listP2:'Sună direct la meșterul care îți place sau la 2–3 meșteri și compară prețurile.',lfL:'Arată întâi meșterii din:',allMd:'Toată Moldova',
 offH:'Nu știi pe cine să alegi?',offP:'Trimite o singură cerere și primește oferte de la mai mulți meșteri.',offB:'Cer oferte de la toți',
-proH:'Tu lucrezi. Noi îți umplem agenda cu clienți.',proP:'Cereri noi din zona ta, direct pe telefon. Plătești o sumă fixă pe lună, fără comision, oricâte lucrări primești.',wkL:'Vezi lucrarea',promoT:'Ofertă de lansare',promoH:'Primele 3 luni gratuite',promoP:'Au mai rămas câteva locuri.',launch:'Platforma e nouă: primele 3 luni sunt gratuite pentru toți meșterii care se înscriu acum.',
+proH:'Tu lucrezi. Noi îți umplem agenda cu clienți.',proP:'Cereri noi din zona ta, direct pe telefon. Plătești o sumă fixă pe lună, fără comision, oricâte lucrări primești.',wkL:'Vezi lucrarea',sgH:'Înscrie-te',sgName:'Nume sau firmă',sgPhone:'Telefon',sgSvc:'Ce servicii faci',sgTown:'Localitatea',sgTownPh:'ex. Chișinău, Ialoveni',sgB:'Trimite',sgFree:'primele 3 luni gratuite',sgErr:'Completează numele și un număr de telefon corect.',sgNote:'Te sunăm în câteva ore.',promoT:'Ofertă de lansare',promoH:'Primele 3 luni gratuite',promoP:'Au mai rămas câteva locuri.',launch:'Platforma e nouă: primele 3 luni sunt gratuite pentru toți meșterii care se înscriu acum.',
 plans:[['Meșter PRO','399 lei','pe lună',['Cereri nelimitate','Semnul „Meșter verificat”','Primul în listă în zona ta','Profil cu poze']],['Firmă','699 lei','pe lună, TVA inclus',['Tot ce are Meșter PRO','Până la 5 tipuri de servicii','3 conturi pentru echipă','Galerie cu lucrări']],['Firmă Plus','1.399 lei','pe lună, TVA inclus',['Tot ce are Firmă','Primești întâi cererile mari','Promovare pe sezon','Om de legătură dedicat']]],
-popular:'Cel mai ales',planB:'Aleg acest plan',proSentH:'Gata, ești înscris!',proSent:'Te sunăm în 1–2 zile lucrătoare ca să verificăm actele și să-ți facem profilul. Primele 3 luni sunt gratuite.',proSub:'Întrebări? 022 555 555 · info@specialistul.md'
+popular:'Cel mai ales',planB:'Aleg acest plan',proSentH:'Gata, ești înscris!',proSent:'Te sunăm în câteva ore ca să verificăm actele și să-ți facem profilul. Primele 3 luni sunt gratuite.',proSub:'Întrebări? 022 555 555 · info@specialistul.md'
 },
 ru:{pHeroB:'Хочу больше клиентов',pChips:['Фиксированная сумма, без комиссии','Заявки прямо на телефон','Клиенты только из вашего района'],
 pBenH:'Почему мастера выбирают Specialistul.md',pBenP:'Мы приводим клиентов. Вы делаете то, что умеете лучше всего: работу.',
 pBen:[['coin','Фиксированная сумма','Хоть тысяча заказов — платите всё те же 399 лей.'],['users','Клиенты из вашего района','Только выбранные вами работы и населённые пункты.'],['phone','Заявки прямо на телефон','Работа, адрес и номер клиента в одном сообщении.'],['shield','Проверенный профиль','Фото, отзывы и значок «Проверенный мастер». Вам звонят первыми.']],
-pStepsH:'Как начать',pSteps:[['Регистрируетесь','Услуги, район и несколько фото. 5 минут.'],['Мы проверяем','Документы и работы, за 1–2 дня.'],['Получаете клиентов','Заявки приходят прямо на телефон.']],
+pStepsH:'Как начать',pSteps:[['Регистрируетесь','Услуги, район и несколько фото. 5 минут.'],['Мы проверяем','Документы и работы, за несколько часов.'],['Получаете клиентов','Заявки приходят прямо на телефон.']],
 pPlansH:'Выберите подписку',pPlansP:'Без комиссии и скрытых платежей.',
 pFaqH:'Частые вопросы',pFaq:[['Я плачу комиссию с работы?','Нет. Вы платите только подписку. Цену работы вы договариваете с клиентом напрямую.'],['Какие нужны документы?','Удостоверение личности. Для фирм — выписка из реестра (IDNO). Если есть разрешения (например, на газ или электричество), добавьте их в профиль.'],['Я получу счёт?','Да. Фирмы получают налоговую накладную с НДС за каждый месяц.'],['Как оплатить?','Картой или банковским переводом, раз в месяц.']],
 pCtaH:'Готовы получать больше клиентов?',pCtaB:'Зарегистрироваться',
@@ -492,9 +502,9 @@ ver:'Проверенный мастер',rev:'отзывов',jobs:'работ'
 dlgCall:'Позвоните по этому номеру:',dlgViber:'Напишите в Viber на номер:',dlgSub:'Скажите, что нашли его на Specialistul.md.',
 listN:n=>`${n} проверенных мастеров`,listP2:'Позвоните мастеру, который вам понравился, или 2–3 мастерам и сравните цены.',lfL:'Сначала мастера из:',allMd:'Вся Молдова',
 offH:'Не знаете, кого выбрать?',offP:'Отправьте одну заявку и получите предложения от нескольких мастеров.',offB:'Получить предложения от всех',
-proH:'Вы работаете. Мы заполняем ваш график клиентами.',proP:'Новые заявки из вашего района прямо на телефон. Фиксированная сумма в месяц, без комиссии, сколько бы заказов вы ни получили.',wkL:'Посмотреть работу',promoT:'Предложение при запуске',promoH:'Первые 3 месяца бесплатно',promoP:'Осталось несколько мест.',launch:'Платформа новая: первые 3 месяца бесплатно для всех мастеров, которые регистрируются сейчас.',
+proH:'Вы работаете. Мы заполняем ваш график клиентами.',proP:'Новые заявки из вашего района прямо на телефон. Фиксированная сумма в месяц, без комиссии, сколько бы заказов вы ни получили.',wkL:'Посмотреть работу',sgH:'Регистрация',sgName:'Имя или фирма',sgPhone:'Телефон',sgSvc:'Какие услуги вы делаете',sgTown:'Населённый пункт',sgTownPh:'напр. Кишинёв, Яловены',sgB:'Отправить',sgFree:'первые 3 месяца бесплатно',sgErr:'Укажите имя и правильный номер телефона.',sgNote:'Мы позвоним в течение нескольких часов.',promoT:'Предложение при запуске',promoH:'Первые 3 месяца бесплатно',promoP:'Осталось несколько мест.',launch:'Платформа новая: первые 3 месяца бесплатно для всех мастеров, которые регистрируются сейчас.',
 plans:[['Мастер PRO','399 лей','в месяц',['Заявки без ограничений','Значок «Проверенный мастер»','Первым в своём районе','Профиль с фото']],['Фирма','699 лей','в месяц, с НДС',['Всё из Мастер PRO','До 5 видов услуг','3 аккаунта для команды','Галерея работ']],['Фирма Плюс','1 399 лей','в месяц, с НДС',['Первой получает крупные заявки','Сезонное продвижение','Личный менеджер']]],
-popular:'Самый популярный',planB:'Выбрать',proSentH:'Готово, вы записаны!',proSent:'Мы позвоним в течение 1–2 рабочих дней, чтобы проверить документы и сделать профиль. Первые 3 месяца бесплатно.',proSub:'Вопросы? 022 555 555 · info@specialistul.md'
+popular:'Самый популярный',planB:'Выбрать',proSentH:'Готово, вы записаны!',proSent:'Мы позвоним в течение нескольких часов, чтобы проверить документы и сделать профиль. Первые 3 месяца бесплатно.',proSub:'Вопросы? 022 555 555 · info@specialistul.md'
 }};
 
 const cats=[
@@ -760,6 +770,16 @@ const goBack=prev=>{save();if(H.ok&&depth>0){try{history.replaceState(snap(),'')
 window.addEventListener('popstate',e=>{if(!e.state||!e.state.S)return;S=e.state.S;depth=e.state.d||0;show_(S.v==='home'&&S.cat?'cats':null)});
 const err=m=>{const e=document.getElementById('err');if(e)e.textContent=m};
 const dlg=document.getElementById('dlg');
+const sgn=document.getElementById('sgn');
+const openSgn=i=>{const g=x=>document.getElementById(x);const pl=t('plans')[i];sgn.dataset.plan=i;
+g('sgH').textContent=t('sgH')+' · '+pl[0];g('sgP').innerHTML=`<b>${pl[1]}</b> ${pl[2]} · <span class="sgfree">${t('sgFree')}</span>`;
+g('sgLn').textContent=t('sgName');g('sgLp').textContent=t('sgPhone');g('sgLs').textContent=t('sgSvc');g('sgLt').textContent=t('sgTown');g('sgTown').placeholder=t('sgTownPh');
+g('sgSvc').innerHTML=cats.map(c=>`<option value="${c.id}">${esc(c[lang])}</option>`).join('');g('sgB').textContent=t('sgB');g('sgNote').textContent=t('sgNote');g('sgErr').textContent='';sgn.showModal()};
+document.getElementById('sgx').addEventListener('click',()=>sgn.close());
+sgn.addEventListener('click',e=>{if(e.target===sgn)sgn.close()});
+document.getElementById('sgf').addEventListener('submit',e=>{e.preventDefault();const g=x=>document.getElementById(x);const nm=g('sgName').value.trim(),ph=g('sgPhone').value.replace(/\D/g,'');
+if(nm.length<2||ph.length<8){g('sgErr').textContent=t('sgErr');return}
+sgn.close();g('sgf').reset();show(t('proSent'),'',t('proSub'),t('proSentH'))});
 const show=(top,num,sub,h)=>{const g=x=>document.getElementById(x);g('dlgTop').textContent=top;g('dlgNum').textContent=num||'';g('dlgNum').hidden=!num;g('dlgSub').textContent=sub===undefined?t('dlgSub'):sub;g('dlgH').textContent=h||'';g('dlgH').hidden=!h;g('dlgIc').innerHTML=h?I('check'):'';g('dlgIc').hidden=!h;dlg.showModal()};
 const save=()=>{const g=id=>document.getElementById(id);if(g('town')&&g('town').value)S.town=g('town').value;if(g('whatTxt'))S.whatTxt=g('whatTxt').value.trim();if(g('phone'))S.phone=g('phone').value.trim();if(g('name'))S.name=g('name').value.trim()};
 const match=q=>{q=norm(q.trim());if(!q)return cats;return cats.filter(c=>norm(c.ro+' '+c.ru+' '+c.k).split(/\s+/).some(w=>w.startsWith(q)||q.split(/\s+/).some(x=>x.length>2&&w.startsWith(x))))};
@@ -818,7 +838,7 @@ document.addEventListener('click',e=>{
   if(d.lb!==undefined){LB.a=d.lb.split(',');LB.k=+d.k;lbShow();LB.el.hidden=false;document.body.style.overflow='hidden';return}
   if(d.lbs){lbGo(+d.lbs);return}
   if(d.lbc!==undefined){lbClose();return}
-  if(d.plan)return show(t('proSent'),'',t('proSub'),t('proSentH'));
+  if(d.plan!==undefined)return openSgn(+d.plan);
 });
 render(true);
 }
