@@ -9,7 +9,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27%3E%3Crect width=%2724%27 height=%2724%27 rx=%276%27 fill=%27%23ffc629%27/%3E%3Cpath d=%27M5 12 12 6l7 6M7 11v7h10v-7%27 fill=%27none%27 stroke=%27%23112d4e%27 stroke-width=%272.2%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preload" as="image" href="img/hero-1200.jpg" imagesrcset="img/hero-800.jpg 800w, img/hero-1200.jpg 1200w, img/hero.jpg?v=5 1600w" imagesizes="100vw" fetchpriority="high">
+<link rel="preload" as="image" href="img/hero-1200.jpg?v=6" imagesrcset="img/hero-800.jpg?v=6 800w, img/hero-1200.jpg?v=6 1200w, img/hero.jpg?v=6 1600w" imagesizes="100vw" fetchpriority="high">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700;6..12,800;6..12,900&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light;--navy:#112d4e;--navy2:#0b1f38;--yel:#ffc629;--yelh:#f2b600;--ink:#14213d;--mute:#5b6474;--line:#e3e6eb;--alt:#f4f6f9;--blue:#1d5fbf;--sel:#eaf1fb;--ok:#14804a;--err:#c0281b}
@@ -453,6 +453,70 @@ img.lz.ok{opacity:1}
 .hsearch .sub{font-size:1.05rem;margin-bottom:22px}
 .hnote{font-size:.85rem}
 }
+/* v2: hero clar, sectiuni separate, liste compacte */
+.hsearch::before{background:linear-gradient(180deg,rgb(11 31 56/.72) 0%,rgb(11 31 56/.6) 50%,rgb(11 31 56/.85) 100%)}
+.hsearch>img{object-position:70% 40%}
+.hsearch .sub b{text-shadow:0 1px 12px rgb(0 0 0/.45)}
+.svc{border-top:6px solid var(--yel)}
+a.btn{text-decoration:none}
+.svc{padding-block:clamp(32px,5vw,60px)}
+.svc h2{margin-bottom:.2em}
+.gchips{margin:12px 0 18px}
+.svc .card .tx{padding:10px 14px 12px}
+.svc .card small{font-size:.85rem}
+.offer{padding:12px 16px;margin:12px 0 4px;border-radius:14px;gap:10px 16px}
+.offer h3{margin:0;font-size:1rem}
+.offer .btn{min-height:44px;padding:8px 18px;font-size:.95rem}
+.pros{gap:12px;margin-top:12px}
+.pro{padding:14px 16px;gap:6px;border-width:1px;border-radius:16px}
+.pro .ptop2{gap:12px}
+.pro .ptop2 h3{font-size:1.02rem;margin:0}
+.pro .vf{margin-top:2px;font-size:.82rem}
+.pro .m{margin:0;font-size:.88rem}
+.pw{gap:5px}
+.pw button{aspect-ratio:16/10;border-radius:8px}
+.pro .z{font-size:.86rem}
+.pro .pp{font-size:.95rem}
+.pro .pa{gap:8px;padding-top:4px}
+.pro .pa .btn{min-height:44px;font-size:.95rem;padding:8px 12px}
+.pro .av{width:46px;height:46px}
+@media(max-width:760px){
+.hsearch{min-height:calc(100svh - 104px);display:flex;align-items:center}
+.hsearch .hin{width:100%}
+.hsearch .sub{white-space:nowrap;font-size:clamp(.82rem,4.1vw,1.02rem);letter-spacing:-.01em}
+.hsearch{align-items:flex-end}
+.hsearch>img{height:58%;object-position:48% 62%}
+.hsearch::before{background:linear-gradient(180deg,rgb(11 31 56/.15) 0%,rgb(11 31 56/.2) 30%,rgb(17 45 78/.85) 50%,var(--navy) 58%,var(--navy) 100%)}
+.hsearch .hin{padding-block:150px 36px}
+}
+@media(max-width:620px){
+.svc{padding-block:28px 32px}
+.svc h2{font-size:1.6rem}
+.svc .cards{gap:10px}
+.svc .cards>.card{flex-basis:calc((100% - 10px)/2);max-width:calc((100% - 10px)/2)}
+.svc .card .ph{aspect-ratio:16/10}
+.svc .card .tx{padding:8px 10px 10px}
+.svc .card b{font-size:.92rem;line-height:1.25}
+.svc .card small{font-size:.78rem}
+.askin{padding:14px 12px;gap:5px}.askin b{font-size:.98rem}.askin small{font-size:.8rem}.askin .bic{width:36px;height:36px}
+.offer{flex-wrap:nowrap}
+.offer h3{font-size:.92rem}
+.offer .btn{width:auto;flex:none;min-height:42px;padding:8px 14px;font-size:.88rem}
+.pro{padding:12px 12px}
+}
+.pro .ptop2 h3 .vf{display:inline-flex;margin:0 0 0 4px;vertical-align:middle;font-size:.78rem}
+.pro .ptop2 h3 .vf .i{width:16px;height:16px}
+.pro .ptop2 .m{margin-top:2px}
+.zp{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:2px 12px}
+.zp .z{flex:1 1 auto}
+.zp .pp{flex:none}
+@media(max-width:620px){
+.pro .ptop2 h3 .vf span{display:none}
+.offer{display:block;padding:0;background:none;margin:10px 0 2px}
+.offer>div{display:none}
+.offer .btn{width:100%;min-height:46px}
+.pro .pa .btn{min-height:42px}
+}
 </style>
 </head>
 <body>
@@ -505,7 +569,7 @@ fAbout:'Meșteri verificați din toată Moldova, într-un singur loc.',fCli:'Pen
 dT:{terms:'Termeni și condiții',privacy:'Politica de confidențialitate',cookies:'Politica de cookie-uri',about:'Despre noi',contact:'Contact'},docNote:'',
 nHow:'Cum funcționează',nPro:'Sunt meșter',fNote:'Prototip. Meșterii, telefoanele și prețurile sunt exemple.',
 h1:'Meșteri verificați pentru gospodăria ta',sub:'<b>Cei mai buni specialiști, într-un singur loc.</b>',trust:'Gratuit și fără cont. Durează un minut.',orList:'Vrei să alegi singur?',edit:'Schimbă',
-sPh:'Ce serviciu cauți?',aiPh:'Descrie problema, de ex.: „curge apa la baie”',locPh:'Localitatea',locSel:'Alege localitatea',sCatPh:'Alege serviciul',sGo:'Caută',hNote:'500+ meșteri verificați · 25+ servicii · Gratuit pentru clienți',raG:'Sat sau comună (alege raionul)',raO:r=>`Alt sat din r. ${r}`,sBtn:'Găsește meșteri',sErr:'Scrie ce problemă ai sau alege un serviciu de mai jos.',
+sPh:'Ce serviciu cauți?',aiPh:'Descrie problema, de ex.: „curge apa la baie”',locPh:'Localitatea',locSel:'Alege localitatea',sCatPh:'Alege serviciul',sGo:'Caută',hNote:'500+ meșteri verificați · 29 de servicii · Gratuit pentru clienți',raG:'Sat sau comună (alege raionul)',raO:r=>`Alt sat din r. ${r}`,sBtn:'Găsește meșteri',sErr:'Scrie ce problemă ai sau alege un serviciu de mai jos.',
 aiTh:'Caut meșterii potriviți…',aiOk:(c,n,w)=>`Pentru asta îți trebuie: <b>${c}</b>. Avem ${n} de meșteri verificați. Cei mai potriviți pentru ${w}:`,aiNo:'Nu am înțeles exact ce meșter îți trebuie. Alege serviciul mai jos sau descrie altfel problema.',aiAlt:'Poate cauți și:',aiReq:'Cer oferte de la toți',aiAll:n=>`Văd toți meșterii (${n})`,
 otherO:'Altele',otherL:'Descrie pe scurt (nu este obligatoriu)',otherPh:'Scrie ce lucrare ai',selfH:'Preferi să alegi singur meșterul?',selfP:n=>`Vezi toți cei ${n} de meșteri, cu prețuri și păreri, și îi suni direct.`,moreC:n=>`Vezi toate cele ${n} de servicii`,askH:'Nu găsești serviciul?',askP:'Spune-ne ce lucrare ai și primești oferte.',askB:'Cere ofertă',
 chips:['Gratuit pentru clienți','Fără cont','Durează un minut'],
@@ -547,7 +611,7 @@ fAbout:'Проверенные мастера со всей Молдовы в о
 dT:{terms:'Условия использования',privacy:'Политика конфиденциальности',cookies:'Политика cookie',about:'О нас',contact:'Контакты'},docNote:'Документ пока доступен только на румынском языке.',
 nHow:'Как это работает',nPro:'Я мастер',fNote:'Прототип. Мастера, телефоны и цены — примеры.',
 h1:'Проверенные мастера для вашего дома и двора',sub:'<b>Лучшие специалисты в одном месте.</b>',trust:'Бесплатно и без аккаунта. Займёт минуту.',orList:'Хотите выбрать сами?',edit:'Изменить',
-sPh:'Какая услуга нужна?',aiPh:'Опишите проблему, напр.: «течёт вода в ванной»',locPh:'Населённый пункт',locSel:'Выберите населённый пункт',sCatPh:'Выберите услугу',sGo:'Найти',hNote:'500+ проверенных мастеров · 25+ услуг · Бесплатно для клиентов',raG:'Село (выберите район)',raO:r=>`Другое село, р-н ${r}`,sBtn:'Найти мастеров',sErr:'Напишите, какая у вас проблема, или выберите услугу ниже.',
+sPh:'Какая услуга нужна?',aiPh:'Опишите проблему, напр.: «течёт вода в ванной»',locPh:'Населённый пункт',locSel:'Выберите населённый пункт',sCatPh:'Выберите услугу',sGo:'Найти',hNote:'500+ проверенных мастеров · 29 услуг · Бесплатно для клиентов',raG:'Село (выберите район)',raO:r=>`Другое село, р-н ${r}`,sBtn:'Найти мастеров',sErr:'Напишите, какая у вас проблема, или выберите услугу ниже.',
 aiTh:'Ищу подходящих мастеров…',aiOk:(c,n,w)=>`Вам нужен: <b>${c}</b>. У нас ${n} проверенных мастеров. Самые подходящие для ${w}:`,aiNo:'Не совсем понял, какой мастер нужен. Выберите услугу ниже или опишите проблему иначе.',aiAlt:'Возможно, вы ищете:',aiReq:'Получить предложения от всех',aiAll:n=>`Все мастера (${n})`,
 otherO:'Другое',otherL:'Коротко опишите (не обязательно)',otherPh:'Напишите, какая работа нужна',selfH:'Хотите выбрать мастера сами?',selfP:n=>`Смотрите всех ${n} мастеров с ценами и отзывами и звоните напрямую.`,moreC:n=>`Показать все ${n} услуг`,askH:'Не нашли услугу?',askP:'Опишите работу и получите предложения.',askB:'Запросить',
 chips:['Бесплатно для клиентов','Без аккаунта','Займёт минуту'],
@@ -604,9 +668,13 @@ const cats=[
 {id:'lock',n:19,img:'lacatus',pos:'center',from:200,k:'lacatus lăcătuș yala yală yala lacat lacăt cheie cheia cheile blocat blocată incuietoare încuietoare deschis замок замка ключ ключи вскрытие заблокирована',ro:'Lăcătuș, uși blocate',ru:'Замки и вскрытие дверей',q:{ro:['Ușa s-a blocat','Schimbat yala','Am pierdut cheia','Montaj încuietoare nouă'],ru:['Дверь заблокирована','Замена замка','Потерян ключ','Установка нового замка']}},
 {id:'move',n:28,img:'mutari',pos:'center',from:400,k:'mutare mutari mutări mut transport hamali hamal camion evacuare gunoi переезд грузчики перевозка грузовик вывоз мусор',ro:'Mutări și transport',ru:'Переезды и перевозки',q:{ro:['Mutare apartament sau casă','Transport mobilă','Hamali','Evacuare gunoi de construcție'],ru:['Переезд квартиры или дома','Перевозка мебели','Грузчики','Вывоз строительного мусора']}},
 {id:'appl',n:37,img:'electrocasnice',pos:'center 60%',from:200,k:'electrocasnice electrocasnic masina mașina mașină spalat spălat spalare frigider frigiderul aragaz cuptor microunde boiler televizor стиральная машина холодильник плита духовка бытовая техника',ro:'Reparații electrocasnice',ru:'Ремонт бытовой техники',q:{ro:['Mașină de spălat','Frigider sau congelator','Aragaz sau cuptor','Boiler electric'],ru:['Стиральная машина','Холодильник или морозильник','Плита или духовка','Электрический бойлер']}},
+{id:'tile',n:41,img:'faianta',pos:'center 60%',from:250,k:'faianta faianță gresie placare placari plăci teracota teracotă baie bucatarie bucătărie rosturi плитка кафель облицовка плиточник',ro:'Faianță și gresie',ru:'Плитка и кафель',q:{ro:['Baie completă','Bucătărie (perete)','Pardoseală cu gresie','Reparat câteva plăci'],ru:['Ванная под ключ','Кухонный фартук','Пол из плитки','Заменить несколько плиток']}},
+{id:'facade',n:22,img:'fatade',pos:'center',from:350,k:'fatada fațadă fatade fațade termoizolare izolare polistiren vata vată tencuiala tencuială exterioara exterioară utepleala фасад утепление пенопласт штукатурка',ro:'Fațade și termoizolare',ru:'Фасады и утепление',q:{ro:['Termoizolare casă','Tencuială decorativă','Reparat fațadă','Izolare balcon'],ru:['Утепление дома','Декоративная штукатурка','Ремонт фасада','Утепление балкона']}},
+{id:'weld',n:27,img:'sudura',pos:'center',from:200,k:'sudura sudură sudor metal confectii confecții metalice poarta poartă porti porți gratii balustrada balustradă copertina copertină сварка сварщик металл ворота решетки навес',ro:'Sudură și confecții metalice',ru:'Сварка и металлоконструкции',q:{ro:['Porți sau gard metalic','Gratii sau balustradă','Copertină, foișor','Reparat prin sudură'],ru:['Ворота или металлический забор','Решётки или перила','Навес, беседка','Ремонт сваркой']}},
+{id:'gas',n:15,img:'gaz',pos:'center',from:300,k:'gaz instalatii instalații aragaz plita plită contor conducta conductă scurgere miros газ газовая плита счетчик труба утечка',ro:'Instalații de gaz',ru:'Газовые работы',q:{ro:['Conectat aragaz sau plită','Mutat țeava de gaz','Montaj contor de gaz','Verificare scurgeri'],ru:['Подключить плиту','Перенести газовую трубу','Установить газовый счётчик','Проверка утечек']}},
 {id:'pest',n:18,img:'dezinsectie',pos:'center 30%',from:300,k:'dezinsectie dezinsecție deratizare gandaci gândaci soareci șoareci sobolani șobolani plosnite ploșnițe furnici capuse căpușe viespi tantari țânțari тараканы мыши крысы клопы муравьи клещи осы дезинсекция',ro:'Dezinsecție, deratizare',ru:'Дезинсекция, дератизация',q:{ro:['Gândaci sau ploșnițe','Șoareci sau șobolani','Căpușe și țânțari în curte','Viespi'],ru:['Тараканы или клопы','Мыши или крысы','Клещи и комары во дворе','Осы']}}
 ];
-const GR={pop:['plumb','boiler','elec','reno','roof','garden','clean','other'],inst:['plumb','boiler','elec','ac','sewer','solar','well','cam'],reno:['reno','floor','drywall','win','roof','mason','furn','other'],yard:['garden','snow','fence','paving','well','mason'],home:['clean','appl','pest','move','lock','furn','other']};
+const GR={pop:['plumb','boiler','elec','reno','roof','garden','clean','other'],inst:['plumb','boiler','elec','gas','ac','sewer','solar','well','cam'],reno:['reno','tile','floor','drywall','facade','win','roof','mason','furn','other'],yard:['garden','snow','fence','weld','paving','well','mason'],home:['clean','appl','pest','move','lock','furn','other']};
 const GI={all:'grid',inst:'plumb',reno:'reno',yard:'garden',home:'clean'};
 const MAIL='info@specialistul.md';
 const FIRMA='[Denumirea firmei] SRL, IDNO [—], sediul: [adresa], Republica Moldova';
@@ -716,10 +784,14 @@ const PR=[
 ['Lăcătuș Rapid SRL',['lock'],4.8,92,610,'Chișinău și suburbii',200],['Sergiu Lungu',['lock','win'],4.7,30,140,'Ialoveni, Sîngera, Băcioi',200],
 ['Mutări Ușoare SRL',['move'],4.7,84,520,'Toată Moldova',400],['Hamali Express SRL',['move'],4.6,46,300,'Chișinău și suburbii',350],
 ['Frigo Service SRL',['appl'],4.8,77,460,'Chișinău și suburbii',200],['Andrei Cazacu',['appl','elec'],4.7,34,105,'Bălți și împrejurimi',180],
+['Vasile Țurcanu',['tile','reno'],4.9,63,180,'Chișinău, Durlești, Codru',250,'a4'],['Faianța Pro SRL',['tile'],4.7,48,310,'Chișinău și suburbii',300],['Nicolae Grosu',['tile','floor'],4.6,27,90,'Bălți și împrejurimi',200],
+['TermoFațada SRL',['facade'],4.8,39,210,'Toată Moldova',400],['Ruslan Ciobanu',['facade','reno'],4.6,21,75,'Ialoveni, Hîncești, Chișinău',350],
+['Metal Art SRL',['weld','fence'],4.8,56,340,'Chișinău și suburbii',250],['Grigore Lungu',['weld'],4.7,31,120,'Orhei, Criuleni, Chișinău',200],['Sudor Nord',['weld'],4.5,18,60,'Bălți, Fălești',200],
+['GazService SRL',['gas','boiler'],4.8,72,480,'Chișinău și suburbii',300],['Petru Ursu',['gas'],4.7,26,95,'Cahul, Cantemir',300],
 ['DezinFix SRL',['pest'],4.7,51,290,'Chișinău și suburbii',300],['Sanitar Nord SRL',['pest'],4.6,23,110,'Bălți, Soroca',350]
 ];
 const WK={'ac':['ac1','ac2','elec1'],'boiler':['boiler1','plumb1','plumb2'],'clean':['clean1','clean2','clean3'],'elec':['elec1','elec2','elec3'],'fence':['fence1','fence2','fence3'],'floor':['floor1','floor2','floor3'],'furn':['furn1','furn2','furn3'],'garden':['garden1','garden2','garden3'],'paving':['paving1','paving2','paving3'],'plumb':['plumb1','plumb2','plumb3'],'reno':['reno1','reno2','reno3'],'roof':['roof1','roof2','roof3'],'win':['win1','win2','win3']};
-const WMAP={sewer:'plumb',well:'plumb',solar:'roof',drywall:'reno',mason:'reno',snow:'garden',lock:'win',cam:'elec',appl:'clean',move:'furn',pest:'clean',other:'reno'};
+const WMAP={tile:'floor',facade:'reno',weld:'fence',gas:'boiler',sewer:'plumb',well:'plumb',solar:'roof',drywall:'reno',mason:'reno',snow:'garden',lock:'win',cam:'elec',appl:'clean',move:'furn',pest:'clean',other:'reno'};
 const COL=['#112d4e','#1d5fbf','#3b4a63','#14804a','#8a3b12','#5b3a8a'];
 const PRE=['69','78','60','79','68','22'];
 const pros=PR.map((x,i)=>({n:x[0],c:x[1],r:x[2],rv:x[3],j:x[4],z:x[5],p:x[6],img:x[7],ph:`0${PRE[i%6]} 555 ${String(100+i*7)}`,col:COL[i%6],w:(()=>{const a=[...new Set(x[1].flatMap(c=>WK[c]||WK[WMAP[c]]||[]))],g=WK.reno.concat(WK.floor,WK.clean),n=a.length;return [a[i%n],a[(i+1)%n],g[(i*5)%g.length]].filter((v,j,r)=>r.indexOf(v)===j).concat(g.slice(i%g.length)).slice(0,3)})()}));
@@ -764,15 +836,15 @@ const aiHtml=q=>{const r=aiPick(q),w=S.town||'Chișinău';let h=`<div class="ai"
   <div class="nav"><button class="btn" type="button" data-cat="${c.id}">${t('aiReq')} ${I('arrow')}</button><button class="btn ln" type="button" data-catlist="${c.id}">${t('aiAll')(c.n)}</button></div>`;
   const alt=r.slice(1,3).filter(o=>o.sc*4>=r[0].sc*3);if(alt.length)h+=`<p class="alt2">${t('aiAlt')} ${alt.map(o=>`<button type="button" class="chipb" data-cat="${o.c.id}">${o.c[lang]}</button>`).join('')}</p>`}
   return h+'</div></div></div>'};
-const proRow=p=>`<article class="pro"><div class="ptop2">${avH(p,60)}<div><h3>${esc(p.n)}</h3><span class="vf">${I('shield')}${t('ver')}</span></div></div>
-<p class="m"><span class="star">★</span> <b>${String(p.r).replace('.',',')}</b> (${p.rv} ${t('rev')}) · ${p.j} ${t('jobs')}</p>
-<div class="pw">${p.w.map((f,k)=>`<button type="button" data-lb="${p.w.join(',')}" data-k="${k}" aria-label="${t('wkL')}"><img class="lz" src="img/lucrari/t/${f}.jpg" alt="" loading="lazy" decoding="async" width="240" height="180"></button>`).join('')}</div><p class="z">${I('pin')}${esc(p.z)}</p><p class="pp">${t('from')} <b>${psy(p.p)} ${t('lei')}</b></p>
-<div class="pa"><button class="btn nv" type="button" data-call="${p.ph}">${I('phone')}${t('callB')}</button><button class="btn ln" type="button" data-viber="${p.ph}">${t('viber')}</button></div></article>`;
+const intl=ph=>'+373'+ph.replace(/\D/g,'').replace(/^0/,'');
+const proRow=p=>`<article class="pro"><div class="ptop2">${avH(p,46)}<div><h3>${esc(p.n)} <span class="vf" title="${t('ver')}">${I('shield')}<span>${t('ver')}</span></span></h3><p class="m"><span class="star">★</span> <b>${String(p.r).replace('.',',')}</b> (${p.rv} ${t('rev')}) · ${p.j} ${t('jobs')}</p></div></div>
+<div class="pw">${p.w.map((f,k)=>`<button type="button" data-lb="${p.w.join(',')}" data-k="${k}" aria-label="${t('wkL')}"><img class="lz" src="img/lucrari/t/${f}.jpg" alt="" loading="lazy" decoding="async" width="240" height="180"></button>`).join('')}</div><div class="zp"><p class="z">${I('pin')}${esc(p.z)}</p><p class="pp">${t('from')} <b>${psy(p.p)} ${t('lei')}</b></p></div>
+<div class="pa"><a class="btn nv" href="tel:${intl(p.ph)}">${I('phone')}${t('callB')}</a><a class="btn ln" href="viber://chat?number=${encodeURIComponent(intl(p.ph))}">${t('viber')}</a></div></article>`;
 const opts=(key,list)=>`<div class="opts">${list.map((o,i)=>`<button class="opt" type="button" data-pick="${key}" data-val="${i}" aria-pressed="${S[key]===i}">${esc(o)}</button>`).join('')}</div>`;
 let lastPct=0;
 const step=(n,prev,body,to,extra='')=>`<div class="wrap page"><div class="ptop">${back(prev)}<p class="prog">${cat()[lang]} · ${t('step')(n,4)}</p></div><div class="bar"><i style="width:${lastPct}%" data-w="${n*25}"></i></div>${body}<p class="err" id="err" role="alert"></p><div class="nav"><button class="btn nv" type="button" data-next="${to}">${t('next')} ${I('arrow')}</button></div>${extra}<p class="ftrust">${I('shield')}${t('ftrust')}</p></div>`;
 const views={
-home:()=>{const g=S.grp||'all';return `<section class="hsearch"><img src="img/hero-1200.jpg" srcset="img/hero-800.jpg 800w, img/hero-1200.jpg 1200w, img/hero.jpg?v=5 1600w" sizes="100vw" alt="" width="1600" height="1067" fetchpriority="high" decoding="async"><div class="wrap hin"><h1>${t('h1')}</h1><p class="sub">${t('sub')}</p><form class="sbox" id="sbox" novalidate><label class="sel"><span class="sic">${I('pin')}</span><select id="sLoc" aria-label="${t('locSel')}">${townOpts(S.town,true)}</select></label><label class="sel"><span class="sic">${I('grid')}</span><select id="sCat" aria-label="${t('sCatPh')}"><option value="">${t('sCatPh')}</option>${cats.map(c=>`<option value="${c.id}">${esc(c[lang])}</option>`).join('')}</select></label><button class="btn" type="submit">${I('search')} ${t('sGo')}</button></form><p class="hnote">${t('hNote')}</p></div></section>
+home:()=>{const g=S.grp||'all';return `<section class="hsearch"><img src="img/hero-1200.jpg?v=6" srcset="img/hero-800.jpg?v=6 800w, img/hero-1200.jpg?v=6 1200w, img/hero.jpg?v=6 1600w" sizes="100vw" alt="" width="1600" height="1200" fetchpriority="high" decoding="async"><div class="wrap hin"><h1>${t('h1')}</h1><p class="sub">${t('sub')}</p><form class="sbox" id="sbox" novalidate><label class="sel"><span class="sic">${I('pin')}</span><select id="sLoc" aria-label="${t('locSel')}">${townOpts(S.town,true)}</select></label><label class="sel"><span class="sic">${I('grid')}</span><select id="sCat" aria-label="${t('sCatPh')}"><option value="">${t('sCatPh')}</option>${cats.map(c=>`<option value="${c.id}">${esc(c[lang])}</option>`).join('')}</select></label><button class="btn" type="submit">${I('search')} ${t('sGo')}</button></form><p class="hnote">${t('hNote')}</p></div></section>
 <section class="svc" id="cats"><div class="wrap"><h2>${t('popH')}</h2>
 <div class="gchips" role="group" aria-label="${t('grpL')}">${Object.keys(GI).map(k=>`<button class="gchip" type="button" data-grp="${k}" aria-pressed="${g===k}">${I(GI[k])}${t('grp')[k]}</button>`).join('')}</div>
 <div id="cwrap">${gCards(g)}</div></div></section>
