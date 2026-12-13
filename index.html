@@ -8,6 +8,8 @@
 <meta name="description" content="Versiune demo a platformei Specialistul.md: meșteri verificați pentru gospodăria ta.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27%3E%3Crect width=%2724%27 height=%2724%27 rx=%276%27 fill=%27%23ffc629%27/%3E%3Cpath d=%27M5 12 12 6l7 6M7 11v7h10v-7%27 fill=%27none%27 stroke=%27%23112d4e%27 stroke-width=%272.2%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="image" href="img/hero-1200.jpg" imagesrcset="img/hero-800.jpg 800w, img/hero-1200.jpg 1200w, img/hero.jpg?v=5 1600w" imagesizes="100vw" fetchpriority="high">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700;6..12,800;6..12,900&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light;--navy:#112d4e;--navy2:#0b1f38;--yel:#ffc629;--yelh:#f2b600;--ink:#14213d;--mute:#5b6474;--line:#e3e6eb;--alt:#f4f6f9;--blue:#1d5fbf;--sel:#eaf1fb;--ok:#14804a;--err:#c0281b}
@@ -420,6 +422,11 @@ footer .fbot{padding-block:12px 16px;gap:4px 18px;font-size:.8rem}
 .askin small{color:#c9d6e6;font-size:.92rem}
 .askb{display:inline-flex;align-items:center;gap:6px;color:var(--yel);font-weight:900;margin-top:4px}
 .askb .i{width:18px;height:18px}
+img.lz{opacity:0;transition:opacity .35s ease}
+img.lz.ok{opacity:1}
+#lb img{transition:opacity .2s}
+#lb img.ld{opacity:.25}
+@media(prefers-reduced-motion:reduce){img.lz{opacity:1;transition:none}}
 </style>
 </head>
 <body>
@@ -620,7 +627,7 @@ contact:{t:'Contact',b:`<p>Îți răspundem de luni până vineri, de obicei în
 <h2>Date de identificare</h2><p>${FIRMA}</p>`}
 };
 const psy=n=>n>=100&&n%50===0?n-1:n;
-const cardH=c=>`<button class="card" type="button" data-cat="${c.id}"><span class="ph"><img src="img/${c.img}.jpg" alt="" loading="lazy" style="object-position:${c.pos}"></span><span class="tx"><b>${c[lang]}</b><small>${t('from')} ${psy(c.from)} ${t('lei')}</small></span></button>`;
+const cardH=c=>`<button class="card" type="button" data-cat="${c.id}"><span class="ph"><img class="lz" src="img/${c.img}.jpg" alt="" loading="lazy" decoding="async" width="600" height="450" style="object-position:${c.pos}"></span><span class="tx"><b>${c[lang]}</b><small>${t('from')} ${psy(c.from)} ${t('lei')}</small></span></button>`;
 const gCards=g=>{const L=g==='all'?(S.allOpen?cats:cats.slice(0,9)):GR[g].map(id=>cats.find(c=>c.id===id));return `<div class="cards${g==='all'&&!S.allOpen?' c9':''}" id="cgrid">${L.map(cardH).join('')}${g==='all'&&S.allOpen?`<button class="card askc" type="button" data-ask="1"><span class="askin"><span class="bic">${I('chat')}</span><b>${t('askH')}</b><small>${t('askP')}</small><span class="askb">${t('askB')} ${I('arrow')}</span></span></button>`:''}</div>${g==='all'&&!S.allOpen?`<button class="btn ln moreb" type="button" data-more="1">${t('moreC')(cats.length)} ${I('down')}</button>`:''}`};
 const RA=['Anenii Noi','Basarabeasca','Briceni','Cahul','Cantemir','Călărași','Căușeni','Cimișlia','Criuleni','Dondușeni','Drochia','Dubăsari','Edineț','Fălești','Florești','Glodeni','Hîncești','Ialoveni','Leova','Nisporeni','Ocnița','Orhei','Rezina','Rîșcani','Sîngerei','Soroca','Strășeni','Șoldănești','Ștefan Vodă','Taraclia','Telenești','Ungheni','UTA Găgăuzia'];
 const TW={chi:['Chișinău','Chișinău – Botanica','Chișinău – Buiucani','Chișinău – Centru','Chișinău – Ciocana','Chișinău – Râșcani','Durlești','Codru','Stăuceni','Ghidighici','Vatra','Trușeni','Cricova','Grătiești','Băcioi','Bubuieci','Budești','Colonița','Tohatin','Sîngera','Vadul lui Vodă','Ciorescu','Condrița','Cruzești','Ialoveni','Dănceni','Cojușna','Strășeni','Anenii Noi','Criuleni'],
@@ -693,7 +700,11 @@ const pros=PR.map((x,i)=>({n:x[0],c:x[1],r:x[2],rv:x[3],j:x[4],z:x[5],p:x[6],img
 
 let lang='ro',S={v:'home'};
 const LB={el:document.getElementById('lb'),a:[],k:0};
-const lbShow=()=>{LB.el.querySelector('img').src='img/lucrari/'+LB.a[LB.k]+'.jpg';LB.a.forEach(x=>{new Image().src='img/lucrari/'+x+'.jpg'});LB.el.querySelector('p').textContent=(LB.k+1)+' / '+LB.a.length};
+document.addEventListener('load',e=>{const im=e.target;if(im.tagName==='IMG'&&im.classList.contains('lz'))im.classList.add('ok')},true);
+document.addEventListener('error',e=>{const im=e.target;if(im.tagName==='IMG')im.classList.add('ok')},true);
+{let x0=null;LB.el.addEventListener('touchstart',e=>{x0=e.touches[0].clientX},{passive:true});
+LB.el.addEventListener('touchend',e=>{if(x0===null)return;const dx=e.changedTouches[0].clientX-x0;x0=null;if(Math.abs(dx)>50&&LB.a.length>1)lbGo(dx<0?1:-1)},{passive:true})}
+const lbShow=()=>{const im=LB.el.querySelector('img');im.classList.add('ld');im.onload=im.onerror=()=>im.classList.remove('ld');im.src='img/lucrari/'+LB.a[LB.k]+'.jpg';LB.a.forEach(x=>{new Image().src='img/lucrari/'+x+'.jpg'});LB.el.querySelector('p').textContent=(LB.k+1)+' / '+LB.a.length};
 const lbGo=d=>{LB.k=(LB.k+d+LB.a.length)%LB.a.length;lbShow()};
 const lbClose=()=>{LB.el.hidden=true;document.body.style.overflow=''};
 LB.el.addEventListener('click',e=>{if(e.target===LB.el)lbClose()});
@@ -723,13 +734,13 @@ const aiHtml=q=>{const r=aiPick(q),w=S.town||'Chișinău';let h=`<div class="ai"
   return h+'</div></div></div>'};
 const proRow=p=>`<article class="pro"><div class="ptop2">${avH(p,60)}<div><h3>${esc(p.n)}</h3><span class="vf">${I('shield')}${t('ver')}</span></div></div>
 <p class="m"><span class="star">★</span> <b>${String(p.r).replace('.',',')}</b> (${p.rv} ${t('rev')}) · ${p.j} ${t('jobs')}</p>
-<div class="pw">${p.w.map((f,k)=>`<button type="button" data-lb="${p.w.join(',')}" data-k="${k}" aria-label="${t('wkL')}"><img src="img/lucrari/t/${f}.jpg" alt="" loading="lazy" decoding="async" width="240" height="180"></button>`).join('')}</div><p class="z">${I('pin')}${esc(p.z)}</p><p class="pp">${t('from')} <b>${psy(p.p)} ${t('lei')}</b></p>
+<div class="pw">${p.w.map((f,k)=>`<button type="button" data-lb="${p.w.join(',')}" data-k="${k}" aria-label="${t('wkL')}"><img class="lz" src="img/lucrari/t/${f}.jpg" alt="" loading="lazy" decoding="async" width="240" height="180"></button>`).join('')}</div><p class="z">${I('pin')}${esc(p.z)}</p><p class="pp">${t('from')} <b>${psy(p.p)} ${t('lei')}</b></p>
 <div class="pa"><button class="btn nv" type="button" data-call="${p.ph}">${I('phone')}${t('callB')}</button><button class="btn ln" type="button" data-viber="${p.ph}">${t('viber')}</button></div></article>`;
 const opts=(key,list)=>`<div class="opts">${list.map((o,i)=>`<button class="opt" type="button" data-pick="${key}" data-val="${i}" aria-pressed="${S[key]===i}">${esc(o)}</button>`).join('')}</div>`;
 let lastPct=0;
 const step=(n,prev,body,to,extra='')=>`<div class="wrap page"><div class="ptop">${back(prev)}<p class="prog">${cat()[lang]} · ${t('step')(n,4)}</p></div><div class="bar"><i style="width:${lastPct}%" data-w="${n*25}"></i></div>${body}<p class="err" id="err" role="alert"></p><div class="nav"><button class="btn nv" type="button" data-next="${to}">${t('next')} ${I('arrow')}</button></div>${extra}<p class="ftrust">${I('shield')}${t('ftrust')}</p></div>`;
 const views={
-home:()=>{const g=S.grp||'all';return `<section class="hero2"><div class="wrap"><div class="frame"><img src="img/hero.jpg?v=4" alt="" width="1600" height="1067"><div class="in">
+home:()=>{const g=S.grp||'all';return `<section class="hero2"><div class="wrap"><div class="frame"><img src="img/hero-1200.jpg" srcset="img/hero-800.jpg 800w, img/hero-1200.jpg 1200w, img/hero.jpg?v=5 1600w" sizes="100vw" alt="" width="1600" height="1067" fetchpriority="high" decoding="async"><div class="in">
 <h1>${t('h1')}</h1><p class="sub">${t('sub')}</p>
 <div class="ctas"><button class="btn" type="button" data-scroll="cats">${t('heroB')} ${I('arrow')}</button><button class="btn wl" type="button" data-scroll="how">${t('howH')}</button></div>
 <ul class="hstats">${t('hst').map(x=>`<li><b>${x[0]}</b><span>${x[1]}</span></li>`).join('')}</ul></div></div></div></section>
@@ -767,6 +778,7 @@ doc:()=>{const d=DOCS[S.doc]||DOCS.terms;return `<div class="wrap page doc">${ba
 const render=(anim)=>{
   app.classList.remove('enter');
   app.innerHTML=views[S.v]();
+  app.querySelectorAll('img.lz').forEach(im=>{if(im.complete&&im.naturalWidth)im.classList.add('ok')});
   app.classList.toggle('flow',['q1','q2','q3','q4','sum'].includes(S.v));
   if(anim){void app.offsetWidth;app.classList.add('enter')}
   const bi=app.querySelector('.bar i');if(bi){requestAnimationFrame(()=>requestAnimationFrame(()=>{bi.style.width=bi.dataset.w+'%'}));lastPct=+bi.dataset.w}else lastPct=0;
