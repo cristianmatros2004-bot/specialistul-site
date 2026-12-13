@@ -156,7 +156,7 @@ input.f:focus{outline:0;border-color:var(--navy);box-shadow:0 0 0 4px var(--sel)
 .pa{display:flex;gap:10px;flex-wrap:wrap}.pa .btn{min-height:52px;padding-inline:22px}
 /* pro page */
 .phero{background:var(--navy);color:#fff}
-.phero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,56px);align-items:center;padding-block:28px clamp(36px,5vw,60px)}
+.phero .wrap{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(24px,5vw,56px);align-items:center;padding-block:28px clamp(36px,5vw,60px)}
 .phero p{color:#c9d6e6;font-size:1.1rem}
 .phero img{width:100%;height:auto;aspect-ratio:16/11;object-fit:cover;border-radius:20px}
 .phero .back{color:#fff}
@@ -369,6 +369,9 @@ footer .fbot{padding-block:12px 16px;gap:4px 18px;font-size:.8rem}
 .how2 .howin .hsteps{grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin:26px 0 30px}
 .how2 .howin .hsteps li{grid-template-columns:minmax(0,1fr);justify-items:center;gap:10px}
 @media(max-width:620px){.how2 .howin{text-align:left}.how2 .howin .hsteps{grid-template-columns:minmax(0,1fr);gap:18px}.how2 .howin .hsteps li{grid-template-columns:50px minmax(0,1fr);justify-items:start;gap:14px}}
+.phero .wrap>div{max-width:760px}
+.phero h1{font-size:clamp(2rem,4.4vw,3.2rem)}
+.phero .pchips{display:flex;flex-wrap:wrap;gap:10px 22px}
 </style>
 </head>
 <body>
@@ -447,7 +450,7 @@ ver:'Meșter verificat',rev:'păreri',jobs:'lucrări',callB:'Sun',viber:'Viber',
 dlgCall:'Sună la acest număr:',dlgViber:'Scrie pe Viber la numărul:',dlgSub:'Spune că l-ai găsit pe Specialistul.md.',
 listN:n=>`${n} de meșteri verificați`,listP2:'Sună direct la meșterul care îți place sau la 2–3 meșteri și compară prețurile.',lfL:'Arată întâi meșterii din:',allMd:'Toată Moldova',
 offH:'Nu știi pe cine să alegi?',offP:'Trimite o singură cerere și primește oferte de la mai mulți meșteri.',offB:'Cer oferte de la toți',
-proH:'Tu lucrezi. Noi îți umplem agenda cu clienți.',proP:'Cereri noi din zona ta, direct pe telefon. Plătești o sumă fixă pe lună, fără comision, oricâte lucrări primești.',wkL:'Vezi lucrarea',promoT:'Ofertă de lansare',promoH:'Primele 3 luni gratuite',promoP:'Platforma e nouă. Au mai rămas câteva locuri.',launch:'Platforma e nouă: primele 3 luni sunt gratuite pentru toți meșterii care se înscriu acum.',
+proH:'Tu lucrezi. Noi îți umplem agenda cu clienți.',proP:'Cereri noi din zona ta, direct pe telefon. Plătești o sumă fixă pe lună, fără comision, oricâte lucrări primești.',wkL:'Vezi lucrarea',promoT:'Ofertă de lansare',promoH:'Primele 3 luni gratuite',promoP:'Au mai rămas câteva locuri.',launch:'Platforma e nouă: primele 3 luni sunt gratuite pentru toți meșterii care se înscriu acum.',
 plans:[['Meșter PRO','399 lei','pe lună',['Cereri nelimitate','Semnul „Meșter verificat”','Primul în listă în zona ta','Profil cu poze']],['Firmă','699 lei','pe lună, TVA inclus',['Tot ce are Meșter PRO','Până la 5 tipuri de servicii','3 conturi pentru echipă','Galerie cu lucrări']],['Firmă Plus','1.399 lei','pe lună, TVA inclus',['Tot ce are Firmă','Primești întâi cererile mari','Promovare pe sezon','Om de legătură dedicat']]],
 popular:'Cel mai ales',planB:'Aleg acest plan',proSentH:'Gata, ești înscris!',proSent:'Te sunăm în 1–2 zile lucrătoare ca să verificăm actele și să-ți facem profilul. Primele 3 luni sunt gratuite.',proSub:'Întrebări? 022 555 555 · info@specialistul.md'
 },
@@ -489,7 +492,7 @@ ver:'Проверенный мастер',rev:'отзывов',jobs:'работ'
 dlgCall:'Позвоните по этому номеру:',dlgViber:'Напишите в Viber на номер:',dlgSub:'Скажите, что нашли его на Specialistul.md.',
 listN:n=>`${n} проверенных мастеров`,listP2:'Позвоните мастеру, который вам понравился, или 2–3 мастерам и сравните цены.',lfL:'Сначала мастера из:',allMd:'Вся Молдова',
 offH:'Не знаете, кого выбрать?',offP:'Отправьте одну заявку и получите предложения от нескольких мастеров.',offB:'Получить предложения от всех',
-proH:'Вы работаете. Мы заполняем ваш график клиентами.',proP:'Новые заявки из вашего района прямо на телефон. Фиксированная сумма в месяц, без комиссии, сколько бы заказов вы ни получили.',wkL:'Посмотреть работу',promoT:'Предложение при запуске',promoH:'Первые 3 месяца бесплатно',promoP:'Платформа новая. Осталось несколько мест.',launch:'Платформа новая: первые 3 месяца бесплатно для всех мастеров, которые регистрируются сейчас.',
+proH:'Вы работаете. Мы заполняем ваш график клиентами.',proP:'Новые заявки из вашего района прямо на телефон. Фиксированная сумма в месяц, без комиссии, сколько бы заказов вы ни получили.',wkL:'Посмотреть работу',promoT:'Предложение при запуске',promoH:'Первые 3 месяца бесплатно',promoP:'Осталось несколько мест.',launch:'Платформа новая: первые 3 месяца бесплатно для всех мастеров, которые регистрируются сейчас.',
 plans:[['Мастер PRO','399 лей','в месяц',['Заявки без ограничений','Значок «Проверенный мастер»','Первым в своём районе','Профиль с фото']],['Фирма','699 лей','в месяц, с НДС',['Всё из Мастер PRO','До 5 видов услуг','3 аккаунта для команды','Галерея работ']],['Фирма Плюс','1 399 лей','в месяц, с НДС',['Первой получает крупные заявки','Сезонное продвижение','Личный менеджер']]],
 popular:'Самый популярный',planB:'Выбрать',proSentH:'Готово, вы записаны!',proSent:'Мы позвоним в течение 1–2 рабочих дней, чтобы проверить документы и сделать профиль. Первые 3 месяца бесплатно.',proSub:'Вопросы? 022 555 555 · info@specialistul.md'
 }};
@@ -703,7 +706,7 @@ list:()=>`<div class="wrap page wide">${back('home')}<h1 style="margin-top:10px"
 <label class="lf"><span>${t('lfL')}</span><select id="lfilt"><option value="">${t('allMd')}</option>${townOpts(S.town).replace(/ selected/,S.town?' selected':'')}</select></label>
 <div class="offer"><div><h3>${t('offH')}</h3></div><button class="btn" type="button" data-go="q1">${t('offB')} ${I('arrow')}</button></div>
 <div class="pros" id="plist">${catPros().map(proRow).join('')}</div></div>`,
-pro:()=>`<section class="phero"><div class="wrap"><div>${back('home')}<div class="promo"><span class="ptag">${I('star')}${t('promoT')}</span><b>${t('promoH')}</b><span>${t('promoP')}</span></div><h1 style="margin-top:14px">${t('proH')}</h1><ul class="pchips">${t('pChips').map(x=>`<li>${I('check')}${x}</li>`).join('')}</ul><button class="btn" type="button" data-scroll="plans">${t('pHeroB')} ${I('arrow')}</button></div><img src="img/pro.jpg?v=3" alt="" width="1200" height="800"></div></section>
+pro:()=>`<section class="phero"><div class="wrap"><div>${back('home')}<div class="promo"><span class="ptag">${I('star')}${t('promoT')}</span><b>${t('promoH')}</b><span>${t('promoP')}</span></div><h1 style="margin-top:14px">${t('proH')}</h1><ul class="pchips">${t('pChips').map(x=>`<li>${I('check')}${x}</li>`).join('')}</ul><button class="btn" type="button" data-scroll="plans">${t('pHeroB')} ${I('arrow')}</button></div></div></section>
 <section class="sec" id="plans"><div class="wrap"><h2>${t('pPlansH')}</h2><p class="lead">${t('pPlansP')}</p><div class="promo wide"><span class="ptag">${I('star')}${t('promoT')}</span><b>${t('promoH')}</b><span>${t('promoP')}</span></div><div class="plans">${t('plans').map((p,i)=>`<div class="plan${i===0?' rec':''}">${i===0?`<span class="tag">${t('popular')}</span>`:''}<h3>${p[0]}</h3><div class="pr">${p[1]}</div><div class="mute">${p[2]}</div><ul>${p[3].map(x=>`<li>${I('check')}<span>${x}</span></li>`).join('')}</ul><button class="btn ${i===0?'':'ln'} wide" type="button" data-plan="${i}">${t('planB')}</button></div>`).join('')}</div></div></section>
 <section class="sec pben"><div class="wrap"><h2>${t('pBenH')}</h2><div class="bgrid">${t('pBen').map(([ic,h,x])=>`<div class="bcard"><span class="bic">${I(ic)}</span><h3>${h}</h3><p>${x}</p></div>`).join('')}</div></div></section>
 <section class="sec psteps"><div class="wrap"><h2>${t('pStepsH')}</h2><ol class="hsteps">${t('pSteps').map(([h,x])=>(i=>`<li><span class="n">${i+1}</span><div><h3>${h}</h3><p>${x}</p></div></li>`)(t('pSteps').findIndex(y=>y[0]===h))).join('')}</ol></div></section>
