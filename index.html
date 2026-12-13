@@ -145,10 +145,11 @@ input.f:focus{outline:0;border-color:var(--navy);box-shadow:0 0 0 4px var(--sel)
 .okb .c{flex:none;width:60px;height:60px;border-radius:50%;background:var(--ok);color:#fff;display:grid;place-items:center}
 .okb .c .i{width:34px;height:34px;stroke-width:2.6}
 .okb h1{font-size:1.8rem;margin:0 0 .2em}.okb p{margin:0}
-.pros{display:grid;gap:14px;margin-top:18px}
-.pro{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:16px 20px;align-items:center;border:2px solid var(--line);border-radius:18px;padding:18px 20px}
+.pros{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:16px;margin-top:18px}
+.pro{display:flex;flex-direction:column;gap:8px;background:#fff;border:2px solid var(--line);border-radius:18px;padding:18px 20px}
 .av{width:64px;height:64px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font-weight:900;font-size:1.2rem}
-.pro .m{color:var(--mute);margin:2px 0 0;font-size:.95rem}.pro .m b{color:var(--ink)}
+.pro .m{color:var(--mute);margin:4px 0 0;font-size:.95rem}.ptop2{display:flex;gap:14px;align-items:center}.ptop2 h3{margin:0 0 4px;font-size:1.12rem;line-height:1.25}
+.pro .z{display:flex;gap:6px;align-items:flex-start;margin:0;color:var(--mute);font-size:.95rem}.pro .z .i{width:18px;height:18px;flex:none;margin-top:2px}.pro .pp{margin:0;font-size:1.05rem}.pro .pa{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:auto;padding-top:10px}.pro .pa .btn{width:100%;justify-content:center}.pro .m b{color:var(--ink)}
 .vf{display:inline-flex;align-items:center;gap:6px;color:var(--ok);font-weight:800;font-size:.9rem;margin-top:6px}
 .vf .i{width:1.1em;height:1.1em}
 .star{color:#e8a300}
@@ -163,7 +164,7 @@ input.f:focus{outline:0;border-color:var(--navy);box-shadow:0 0 0 4px var(--sel)
 .plan{border:2px solid var(--line);border-radius:18px;padding:24px;display:flex;flex-direction:column;position:relative}
 .plan.rec{border-color:var(--navy);box-shadow:0 18px 40px -24px rgb(17 45 78/.6)}
 .plan .pr{font-size:2rem;font-weight:900;line-height:1.1;margin:8px 0 0}
-.plan ul{list-style:none;padding:0;margin:16px 0 22px;flex:1;display:grid;gap:8px}
+.plan ul{list-style:none;padding:0;margin:16px 0 22px;flex:1;display:grid;gap:8px;align-content:start}.plan .btn{white-space:nowrap;font-size:.95rem}
 .plan li{display:flex;gap:8px}.plan li .i{color:var(--ok);width:1.1em;height:1.1em;margin-top:.2em}
 dialog{border:0;border-radius:20px;padding:30px;width:min(92vw,460px);text-align:center;color:var(--ink)}
 dialog::backdrop{background:rgb(8 20 38/.6)}
@@ -242,6 +243,24 @@ h1,h2,.stmt p{font-family:Fraunces,Georgia,"Times New Roman",serif;font-weight:6
 .gchip{display:inline-flex;align-items:center;gap:6px;border:1px solid #d9d2c3;background:#fff;border-radius:999px;padding:6px 14px;min-height:40px;font-weight:700;font-size:.9rem;color:var(--mute)}.gchip .i{width:18px;height:18px}.gchip:hover{border-color:var(--navy);color:var(--ink)}
 .gchip[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}
 .moreb{display:flex;margin:26px auto 0}
+.pchips{list-style:none;padding:0;margin:4px 0 22px;display:grid;gap:8px}.pchips li{display:flex;gap:8px;align-items:center;font-weight:700;color:#fff}.pchips .i{color:var(--yel);width:20px;height:20px}
+.plaunch{color:var(--yel);font-weight:800;margin-top:18px}.plaunch.dark{color:var(--ink);background:#fff4cc;border-radius:12px;padding:12px 16px;text-align:center;margin-top:22px}
+.pben{background:#f7f3ec}.pben h2,.psteps h2,#plans h2,.pfaq h2{margin-bottom:.25em}.lead{color:var(--mute);font-size:1.1rem;margin:0 0 26px}
+.bgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.bcard{background:#fff;border-radius:18px;padding:22px;box-shadow:0 1px 3px rgb(17 45 78/.06)}.bcard h3{margin:12px 0 .3em;font-size:1.15rem}.bcard p{margin:0;color:var(--mute)}
+.bic{display:inline-grid;place-items:center;width:48px;height:48px;border-radius:14px;background:#fff4cc;color:var(--navy)}.bic .i{width:26px;height:26px}
+.psteps .hsteps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:20px}
+.pfaq .wrap{max-width:820px}.pfaq details{border-bottom:1px solid var(--line);padding:6px 0}.pfaq summary{cursor:pointer;font-weight:800;font-size:1.08rem;padding:12px 0;list-style:none;display:flex;justify-content:space-between;gap:12px}.pfaq summary::after{content:'+';font-size:1.4rem;line-height:1;color:var(--mute)}.pfaq details[open] summary::after{content:'–'}.pfaq details p{margin:0 0 14px;color:var(--mute)}
+footer .fgrid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1.2fr;gap:28px;padding-block:44px 28px;font-size:.95rem;align-items:start;justify-content:stretch}
+.fcol{display:flex;flex-direction:column;align-items:flex-start;gap:8px}.fcol h4{color:#fff;margin:0 0 4px;font-size:1rem}.fcol p{margin:0 0 6px;color:#aebdd0}
+footer button,footer a{background:none;border:0;padding:2px 0;color:#d6e0ec;font:inherit;text-decoration:none;cursor:pointer;display:inline-flex;gap:8px;align-items:center;text-align:left;min-height:32px}footer button:hover,footer a:hover{color:#fff;text-decoration:underline}footer .i{width:18px;height:18px}
+.flogo{font-size:1.3rem;color:#fff}.flogo span{color:#8ea3bd}
+footer .fbot{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;border-top:1px solid #1f3a5c;padding-block:18px 26px;font-size:.85rem}.flegal{display:flex;flex-wrap:wrap;gap:4px 18px}.fnote{flex-basis:100%;color:#8ea3bd}
+.doc{max-width:820px}.doc h1{margin:10px 0 .3em}.doc h2{font-size:1.25rem;margin:1.6em 0 .4em}.doc p,.doc li{color:#2a3547;line-height:1.65}.doc ul{padding-left:1.2em}.draft{background:#fff4cc;border-radius:12px;padding:12px 16px;font-weight:700;color:var(--ink)}.dnote{color:var(--mute);font-style:italic}
+.page.wide{max-width:1180px}.wide .offer{max-width:none}
+.lnk{background:none;border:0;padding:0;color:var(--navy);font:inherit;font-weight:800;text-decoration:underline;cursor:pointer}
+.doc .cbox{display:grid;gap:10px;background:#f7f3ec;border-radius:16px;padding:20px 22px;margin:16px 0}.doc .cbox a{color:var(--navy);font-weight:800;display:inline-flex;gap:8px;align-items:center}.doc .cbox .i{width:20px;height:20px}
+@media(max-width:860px){.bgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.psteps .hsteps{grid-template-columns:minmax(0,1fr)}footer .fgrid{grid-template-columns:1fr 1fr}.fmain{grid-column:1/-1}}
+@media(max-width:560px){.bgrid{grid-template-columns:minmax(0,1fr)}}
 html,body{overflow-x:clip;max-width:100%}body{display:flex;flex-direction:column;min-height:100vh}main{flex:1 0 auto}
 #app.flow{background:#f7f3ec;padding:30px 0 60px}
 #app.flow .page{background:#fff;border-radius:24px;box-shadow:0 1px 3px rgb(17 45 78/.08),0 24px 48px -34px rgb(17 45 78/.4);padding:22px clamp(20px,4vw,44px) 26px;max-width:860px;width:calc(100% - 2*max(4vw,18px));margin:0 auto}
@@ -303,7 +322,7 @@ input.f.oth{max-width:none;min-height:60px;font-size:1.05rem}input.f.oth[hidden]
   </nav>
 </div></header>
 <main id="app" aria-live="polite"></main>
-<footer><div class="wrap"><span><b>Specialistul.md</b> · <span id="fNote">Prototip. Meșterii, telefoanele și prețurile sunt exemple.</span></span></div></footer>
+<footer id="foot"></footer>
 <dialog id="dlg"><p id="dlgTop"></p><p class="num" id="dlgNum"></p><p id="dlgSub" class="mute"></p><button class="btn nv wide" id="dlgOk" type="button">OK</button></dialog>
 <script>
 {
@@ -325,12 +344,21 @@ shield:'<path d="M12 3 4.5 6v5.5c0 4.5 3.2 8.2 7.5 9.5 4.3-1.3 7.5-5 7.5-9.5V6z"
 search:'<circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/>',pin:'<path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>',
 phone:'<path d="M5 3.5h3.5l1.8 4.5-2.3 1.4a11 11 0 0 0 6.6 6.6l1.4-2.3 4.5 1.8V19a2 2 0 0 1-2 2A16.5 16.5 0 0 1 3 5.5a2 2 0 0 1 2-2z"/>',
 lock:'<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',star:'<path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/>',
-left:'<path d="m15 5-7 7 7 7"/>',grid:'<rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/>',down:'<path d="m6 9 6 6 6-6"/>',chat:'<path d="M4 5h16v11H9l-5 4z"/><path d="M8 9.5h8M8 12.5h5"/>',arrow:'<path d="M5 12h14M13 6l6 6-6 6"/>'
+left:'<path d="m15 5-7 7 7 7"/>',grid:'<rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/>',down:'<path d="m6 9 6 6 6-6"/>',chat:'<path d="M4 5h16v11H9l-5 4z"/><path d="M8 9.5h8M8 12.5h5"/>',users:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7"/><path d="M18 14c2.2.6 3.5 2.8 3.5 6"/>',coin:'<circle cx="12" cy="12" r="9"/><path d="M15 9.5c-.5-1-1.6-1.5-3-1.5-1.7 0-3 .9-3 2s1.3 1.7 3 2 3 .9 3 2-1.3 2-3 2c-1.4 0-2.5-.5-3-1.5M12 6v2M12 16v2"/>',mail:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 7 8.5-7"/>',insta:'<rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".9" fill="currentColor" stroke="none"/>',arrow:'<path d="M5 12h14M13 6l6 6-6 6"/>'
 };
 const I=k=>`<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${P[k]||P.other}</svg>`;
 
 const T={
-ro:{nHow:'Cum funcționează',nPro:'Sunt meșter',fNote:'Prototip. Meșterii, telefoanele și prețurile sunt exemple.',
+ro:{pHeroB:'Vreau mai mulți clienți',pChips:['Fără comision din lucrare','Cereri direct pe telefon','Fără contract, anulezi oricând'],
+pBenH:'De ce meșterii aleg Specialistul.md',pBenP:'Noi aducem clienții. Tu te ocupi de ce știi mai bine: lucrarea.',
+pBen:[['users','Mai mulți clienți','Oamenii din toată Moldova caută aici meșteri în fiecare zi. Tu primești cererile din zona și serviciile tale.'],['coin','Fără comision din lucrare','Plătești doar abonamentul lunar. Tot ce câștigi de la client rămâne al tău.'],['phone','Cererile vin direct pe telefon','Primești un mesaj cu lucrarea, localitatea și numărul clientului. Suni tu, când îți convine.'],['pin','Alegi zona și serviciile','Primești doar lucrările care te interesează, în localitățile unde vrei să lucrezi.'],['star','Profil cu poze și păreri','Arată-ți lucrările. Părerile bune de la clienți îți aduc și mai multe comenzi.'],['shield','Semnul „Meșter verificat”','Clienții au mai multă încredere în meșterii verificați și îi sună primii.']],
+pStepsH:'Cum începi',pSteps:[['Te înscrii','Completezi profilul în 5 minute: serviciile, zona și câteva poze cu lucrări.'],['Te verificăm','Verificăm actele și lucrările. Durează 1–2 zile lucrătoare.'],['Primești clienți','Cererile din zona ta vin direct pe telefon. Tu alegi la care răspunzi.']],
+pPlansH:'Alege abonamentul',pPlansP:'Prețurile pentru firme includ TVA. Fără costuri ascunse și fără comision.',
+pFaqH:'Întrebări frecvente',pFaq:[['Plătesc comision din lucrare?','Nu. Plătești doar abonamentul. Prețul lucrării îl stabilești direct cu clientul.'],['Pot anula abonamentul?','Da, oricând, fără penalități. Abonamentul se oprește la sfârșitul lunii plătite.'],['Ce acte îmi trebuie?','Buletinul de identitate. Pentru firme și extrasul din registru (IDNO). Dacă ai autorizații (de ex. pentru gaz sau electricitate), le adaugi în profil.'],['Primesc factură?','Da. Firmele primesc factură fiscală cu TVA pentru fiecare lună.'],['Cum plătesc?','Cu cardul sau prin transfer bancar, o dată pe lună.']],
+pCtaH:'Gata să primești mai mulți clienți?',pCtaB:'Mă înscriu',
+fAbout:'Meșteri verificați din toată Moldova, într-un singur loc.',fCli:'Pentru clienți',fPro:'Pentru meșteri',fCon:'Contact',fAll:'Toate serviciile',fPlans:'Abonamente',fWrite:'Scrie-ne',fRights:'Toate drepturile rezervate.',
+dT:{terms:'Termeni și condiții',privacy:'Politica de confidențialitate',cookies:'Politica de cookie-uri',about:'Despre noi',contact:'Contact'},docNote:'',
+nHow:'Cum funcționează',nPro:'Sunt meșter',fNote:'Prototip. Meșterii, telefoanele și prețurile sunt exemple.',
 h1:'Meșteri verificați pentru gospodăria ta',sub:'Nu mai căuta prin anunțuri și numere de telefon. <b>Toți meșterii verificați sunt aici, într-un singur loc.</b>',trust:'Gratuit și fără cont. Durează un minut.',orList:'Vrei să alegi singur?',edit:'Schimbă',
 sPh:'Ce serviciu cauți?',aiPh:'Descrie problema, de ex.: „curge apa la baie”',locPh:'Localitatea',locSel:'Alege localitatea',raG:'Sat sau comună (alege raionul)',raO:r=>`Alt sat din r. ${r}`,sBtn:'Găsește meșteri',sErr:'Scrie ce problemă ai sau alege un serviciu de mai jos.',
 aiTh:'Caut meșterii potriviți…',aiOk:(c,n,w)=>`Pentru asta îți trebuie: <b>${c}</b>. Avem ${n} de meșteri verificați. Cei mai potriviți pentru ${w}:`,aiNo:'Nu am înțeles exact ce meșter îți trebuie. Alege serviciul mai jos sau descrie altfel problema.',aiAlt:'Poate cauți și:',aiReq:'Cer oferte de la toți',aiAll:n=>`Văd toți meșterii (${n})`,
@@ -360,10 +388,19 @@ dlgCall:'Sună la acest număr:',dlgViber:'Scrie pe Viber la numărul:',dlgSub:'
 listN:n=>`${n} de meșteri verificați`,listP2:'Sună direct la meșterul care îți place sau la 2–3 meșteri și compară prețurile.',lfL:'Arată întâi meșterii din:',allMd:'Toată Moldova',
 offH:'Nu știi pe cine să alegi?',offP:'Trimite o singură cerere și primește oferte de la mai mulți meșteri.',offB:'Cer oferte de la toți',
 proH:'Primește clienți din zona ta',proP:'Clienții nu plătesc nimic. Meșterul plătește un abonament lunar și primește cereri direct pe telefon.',launch:'La lansare: primele 3 luni gratuite pentru primii 200 de meșteri.',
-plans:[['Start','0 lei','gratuit',['Profil pe site','3 cereri pe lună']],['Meșter PRO','249 lei','pe lună',['Cereri nelimitate','Semnul „Meșter verificat”','Primul în listă în zona sa']],['Firmă','690 lei','pe lună',['Până la 5 tipuri de servicii','3 conturi pentru echipă','Poze cu lucrările']],['Firmă Plus','1.490 lei','pe lună',['Primește întâi cererile mari','Promovare pe sezon','Om de legătură dedicat']]],
+plans:[['Start','0 lei','gratuit',['Profil pe site','3 cereri pe lună','Păreri de la clienți']],['Meșter PRO','349 lei','pe lună',['Cereri nelimitate','Semnul „Meșter verificat”','Primul în listă în zona ta','Profil cu poze']],['Firmă','699 lei','pe lună, TVA inclus',['Tot ce are Meșter PRO','Până la 5 tipuri de servicii','3 conturi pentru echipă','Galerie cu lucrări']],['Firmă Plus','1.399 lei','pe lună, TVA inclus',['Tot ce are Firmă','Primești întâi cererile mari','Promovare pe sezon','Om de legătură dedicat']]],
 popular:'Cel mai ales',planB:'Aleg acest plan',proSent:'Mulțumim! Te sunăm ca să verificăm actele și să-ți facem profilul. Întrebări:'
 },
-ru:{nHow:'Как это работает',nPro:'Я мастер',fNote:'Прототип. Мастера, телефоны и цены — примеры.',
+ru:{pHeroB:'Хочу больше клиентов',pChips:['Без комиссии с работы','Заявки прямо на телефон','Без договора, отмена в любой момент'],
+pBenH:'Почему мастера выбирают Specialistul.md',pBenP:'Мы приводим клиентов. Вы делаете то, что умеете лучше всего: работу.',
+pBen:[['users','Больше клиентов','Люди со всей Молдовы ищут здесь мастеров каждый день. Вы получаете заявки по своему району и услугам.'],['coin','Без комиссии с работы','Вы платите только ежемесячную подписку. Всё, что заработали у клиента, — ваше.'],['phone','Заявки прямо на телефон','Вы получаете сообщение с работой, населённым пунктом и номером клиента. Звоните, когда удобно.'],['pin','Вы выбираете район и услуги','Только те работы, которые вам интересны, там, где вы хотите работать.'],['star','Профиль с фото и отзывами','Покажите свои работы. Хорошие отзывы приносят ещё больше заказов.'],['shield','Значок «Проверенный мастер»','Клиенты больше доверяют проверенным мастерам и звонят им первыми.']],
+pStepsH:'Как начать',pSteps:[['Регистрация','Заполните профиль за 5 минут: услуги, район и несколько фото работ.'],['Проверка','Мы проверяем документы и работы. Это занимает 1–2 рабочих дня.'],['Клиенты','Заявки из вашего района приходят прямо на телефон. Вы выбираете, на какие ответить.']],
+pPlansH:'Выберите подписку',pPlansP:'Цены для фирм включают НДС. Без скрытых платежей и без комиссии.',
+pFaqH:'Частые вопросы',pFaq:[['Я плачу комиссию с работы?','Нет. Вы платите только подписку. Цену работы вы договариваете с клиентом напрямую.'],['Можно отменить подписку?','Да, в любой момент, без штрафов. Подписка заканчивается в конце оплаченного месяца.'],['Какие нужны документы?','Удостоверение личности. Для фирм — выписка из реестра (IDNO). Если есть разрешения (например, на газ или электричество), добавьте их в профиль.'],['Я получу счёт?','Да. Фирмы получают налоговую накладную с НДС за каждый месяц.'],['Как оплатить?','Картой или банковским переводом, раз в месяц.']],
+pCtaH:'Готовы получать больше клиентов?',pCtaB:'Зарегистрироваться',
+fAbout:'Проверенные мастера со всей Молдовы в одном месте.',fCli:'Клиентам',fPro:'Мастерам',fCon:'Контакты',fAll:'Все услуги',fPlans:'Подписки',fWrite:'Напишите нам',fRights:'Все права защищены.',
+dT:{terms:'Условия использования',privacy:'Политика конфиденциальности',cookies:'Политика cookie',about:'О нас',contact:'Контакты'},docNote:'Документ пока доступен только на румынском языке.',
+nHow:'Как это работает',nPro:'Я мастер',fNote:'Прототип. Мастера, телефоны и цены — примеры.',
 h1:'Проверенные мастера для вашего дома и двора',sub:'Не ищите по объявлениям и телефонам. <b>Все проверенные мастера здесь, в одном месте.</b>',trust:'Бесплатно и без аккаунта. Займёт минуту.',orList:'Хотите выбрать сами?',edit:'Изменить',
 sPh:'Какая услуга нужна?',aiPh:'Опишите проблему, напр.: «течёт вода в ванной»',locPh:'Населённый пункт',locSel:'Выберите населённый пункт',raG:'Село (выберите район)',raO:r=>`Другое село, р-н ${r}`,sBtn:'Найти мастеров',sErr:'Напишите, какая у вас проблема, или выберите услугу ниже.',
 aiTh:'Ищу подходящих мастеров…',aiOk:(c,n,w)=>`Вам нужен: <b>${c}</b>. У нас ${n} проверенных мастеров. Самые подходящие для ${w}:`,aiNo:'Не совсем понял, какой мастер нужен. Выберите услугу ниже или опишите проблему иначе.',aiAlt:'Возможно, вы ищете:',aiReq:'Получить предложения от всех',aiAll:n=>`Все мастера (${n})`,
@@ -393,7 +430,7 @@ dlgCall:'Позвоните по этому номеру:',dlgViber:'Напиш�
 listN:n=>`${n} проверенных мастеров`,listP2:'Позвоните мастеру, который вам понравился, или 2–3 мастерам и сравните цены.',lfL:'Сначала мастера из:',allMd:'Вся Молдова',
 offH:'Не знаете, кого выбрать?',offP:'Отправьте одну заявку и получите предложения от нескольких мастеров.',offB:'Получить предложения от всех',
 proH:'Получайте клиентов в своём районе',proP:'Клиенты ничего не платят. Мастер платит ежемесячную подписку и получает заявки прямо на телефон.',launch:'При запуске: первые 3 месяца бесплатно для первых 200 мастеров.',
-plans:[['Старт','0 лей','бесплатно',['Профиль на сайте','3 заявки в месяц']],['Мастер PRO','249 лей','в месяц',['Заявки без ограничений','Значок «Проверенный мастер»','Первым в своём районе']],['Фирма','690 лей','в месяц',['До 5 видов услуг','3 аккаунта для команды','Фото работ']],['Фирма Плюс','1 490 лей','в месяц',['Первой получает крупные заявки','Сезонное продвижение','Личный менеджер']]],
+plans:[['Старт','0 лей','бесплатно',['Профиль на сайте','3 заявки в месяц','Отзывы клиентов']],['Мастер PRO','349 лей','в месяц',['Заявки без ограничений','Значок «Проверенный мастер»','Первым в своём районе','Профиль с фото']],['Фирма','699 лей','в месяц, с НДС',['Всё из Мастер PRO','До 5 видов услуг','3 аккаунта для команды','Галерея работ']],['Фирма Плюс','1 399 лей','в месяц, с НДС',['Первой получает крупные заявки','Сезонное продвижение','Личный менеджер']]],
 popular:'Самый популярный',planB:'Выбрать',proSent:'Спасибо! Мы позвоним, чтобы проверить документы и сделать профиль. Вопросы:'
 }};
 
@@ -426,7 +463,52 @@ const cats=[
 ];
 const GR={pop:['plumb','boiler','elec','reno','roof','garden','clean','other'],inst:['plumb','boiler','elec','ac','sewer','solar','well','cam'],reno:['reno','floor','drywall','win','roof','mason','furn','other'],yard:['garden','snow','fence','paving','well','mason'],home:['clean','appl','pest','move','lock','furn','other']};
 const GI={all:'grid',inst:'plumb',reno:'reno',yard:'garden',home:'clean'};
-const cardH=c=>`<button class="card" type="button" data-cat="${c.id}"><span class="ph"><img src="img/${c.img}.jpg" alt="" loading="lazy" style="object-position:${c.pos}"></span><span class="tx"><b>${c[lang]}</b><small>${t('from')} ${c.from} ${t('lei')}</small></span></button>`;
+const MAIL='contact@specialistul.md';
+const FIRMA='[Denumirea firmei] SRL, IDNO [—], sediul: [adresa], Republica Moldova';
+const DOCS={
+terms:{t:'Termeni și condiții',draft:1,b:`<p>Ultima actualizare: [data]</p>
+<h2>1. Cine suntem</h2><p>Site-ul specialistul.md („Platforma”) este administrat de ${FIRMA} („noi”). Platforma pune în legătură persoanele care au nevoie de o lucrare („Clienți”) cu meșteri și firme care oferă servicii („Meșteri”).</p>
+<h2>2. Rolul platformei</h2><p>Noi nu prestăm lucrările și nu suntem parte în înțelegerea dintre Client și Meșter. Prețul, termenul și condițiile lucrării se stabilesc direct între Client și Meșter. Plata pentru lucrare se face direct Meșterului.</p>
+<h2>3. Pentru clienți</h2><ul><li>Folosirea Platformei este gratuită pentru Clienți.</li><li>Ne transmiți informații corecte despre lucrare, localitate și numărul de telefon.</li><li>Cererea ta este trimisă Meșterilor potriviți din zona ta. Numărul tău de telefon îl văd doar Meșterii care îți trimit o ofertă.</li><li>Nu ești obligat să accepți nicio ofertă.</li></ul>
+<h2>4. Pentru meșteri și firme</h2><ul><li>Te înregistrezi cu date reale și ne prezinți actele cerute (buletinul, iar pentru firme extrasul din registru).</li><li>Ai toate autorizațiile cerute de lege pentru lucrările pe care le faci (de exemplu, pentru gaz sau electricitate).</li><li>Răspunzi pentru calitatea lucrărilor, pentru prețurile comunicate și pentru respectarea legislației fiscale și a muncii.</li><li>Folosești datele Clienților doar pentru lucrarea cerută. Nu le transmiți altor persoane și nu trimiți reclame.</li></ul>
+<h2>5. Ce înseamnă „Meșter verificat”</h2><p>Semnul arată că am verificat identitatea Meșterului, actele firmei (dacă e cazul) și exemple de lucrări. Verificarea nu este o garanție pentru fiecare lucrare.</p>
+<h2>6. Abonamente și plăți</h2><ul><li>Meșterii plătesc un abonament lunar, în avans. Prețurile sunt afișate pe pagina pentru meșteri. Pentru firme, prețurile includ TVA.</li><li>Abonamentul se poate anula oricând. Se oprește la sfârșitul lunii plătite. Suma pentru luna în curs nu se restituie, cu excepția cazurilor prevăzute de lege.</li><li>Nu luăm comision din lucrări.</li><li>Te anunțăm cu cel puțin 30 de zile înainte de orice schimbare de preț.</li></ul>
+<h2>7. Păreri și conținut</h2><p>Doar Clienții care au lucrat cu un Meșter pot lăsa o părere. Este interzis să publici păreri false, jignitoare sau date personale ale altor persoane. Putem ascunde sau șterge conținutul care încalcă aceste reguli.</p>
+<h2>8. Ce nu este permis</h2><ul><li>date false sau conturi în numele altei persoane;</li><li>folosirea Platformei pentru reclame nesolicitate sau înșelăciuni;</li><li>încercarea de a afecta funcționarea site-ului.</li></ul><p>Putem suspenda sau închide contul celor care încalcă acești termeni.</p>
+<h2>9. Răspundere</h2><p>Facem tot posibilul ca Platforma să funcționeze corect, dar nu răspundem pentru lucrările făcute de Meșteri, pentru înțelegerile dintre Clienți și Meșteri sau pentru întreruperi temporare ale site-ului. Dacă apare o problemă cu un Meșter, scrie-ne și te ajutăm să o rezolvi.</p>
+<h2>10. Proprietate intelectuală</h2><p>Numele, logoul, textele și designul Platformei ne aparțin. Nu pot fi copiate fără acordul nostru scris.</p>
+<h2>11. Modificări</h2><p>Putem actualiza acești termeni. Versiunea nouă este publicată pe această pagină, cu data actualizării.</p>
+<h2>12. Legea aplicabilă</h2><p>Se aplică legislația Republicii Moldova, inclusiv Legea nr. 105/2003 privind protecția consumatorilor și Legea nr. 284/2004 privind comerțul electronic. Neînțelegerile se rezolvă mai întâi pe cale amiabilă, apoi de instanțele competente din Republica Moldova.</p>
+<h2>13. Contact</h2><p>Pentru întrebări: <a href="mailto:${MAIL}">${MAIL}</a>.</p>`},
+privacy:{t:'Politica de confidențialitate',draft:1,b:`<p>Ultima actualizare: [data]</p>
+<h2>1. Cine prelucrează datele</h2><p>Operatorul datelor este ${FIRMA}. Prelucrăm datele conform Legii nr. 133/2011 privind protecția datelor cu caracter personal. Contact: <a href="mailto:${MAIL}">${MAIL}</a>.</p>
+<h2>2. Ce date colectăm</h2><ul><li><b>De la clienți:</b> numărul de telefon, numele (dacă îl scrii), localitatea, serviciul și descrierea lucrării.</li><li><b>De la meșteri:</b> numele, telefonul, zona de lucru, serviciile, datele din acte (buletin, IDNO), poze cu lucrări, datele de facturare.</li><li><b>Date tehnice:</b> tipul dispozitivului, browserul și limba aleasă, necesare ca site-ul să funcționeze.</li></ul>
+<h2>3. De ce le folosim</h2><ul><li>ca să trimitem cererea ta meșterilor potriviți și ca ei să te poată suna;</li><li>ca să verificăm meșterii și să administrăm abonamentele;</li><li>ca să răspundem la mesaje și reclamații;</li><li>ca să facem statistici generale (de ex. în ce localități se cer cele mai multe lucrări), fără să identificăm persoane;</li><li>ca să respectăm obligațiile legale (de ex. contabilitate).</li></ul>
+<h2>4. Temeiul legal</h2><p>Consimțământul tău, executarea serviciului cerut, obligațiile legale și interesul nostru legitim de a face Platforma sigură și utilă.</p>
+<h2>5. Cui transmitem datele</h2><ul><li>Meșterilor potriviți din zona ta: ei văd lucrarea și localitatea, iar numărul de telefon îl văd doar cei care îți trimit o ofertă.</li><li>Furnizorilor care ne ajută tehnic (găzduirea site-ului, trimiterea mesajelor), doar cât e necesar și cu obligație de confidențialitate.</li><li>Autorităților, doar când legea o cere.</li></ul><p>Nu vindem datele și nu le folosim pentru reclame de la alte firme.</p>
+<h2>6. Cât timp le păstrăm</h2><p>Cererile clienților: până la 24 de luni. Datele meșterilor: cât timp contul este activ și apoi cât cere legea (de ex. documentele contabile). După aceea, datele se șterg sau se anonimizează.</p>
+<h2>7. Drepturile tale</h2><p>Ai dreptul să afli ce date avem despre tine, să le corectezi, să ceri ștergerea lor, să te opui prelucrării și să îți retragi consimțământul. Scrie-ne la <a href="mailto:${MAIL}">${MAIL}</a>; răspundem în cel mult 15 zile lucrătoare. Poți depune o plângere la Centrul Național pentru Protecția Datelor cu Caracter Personal (datepersonale.md).</p>
+<h2>8. Siguranța datelor</h2><p>Folosim conexiune securizată (HTTPS), acces limitat la date și parole pentru conturi.</p>
+<h2>9. Copii</h2><p>Platforma nu este destinată persoanelor sub 18 ani.</p>
+<h2>10. Modificări</h2><p>Putem actualiza această politică. Versiunea nouă este publicată pe această pagină.</p>`},
+cookies:{t:'Politica de cookie-uri',draft:1,b:`<p>Ultima actualizare: [data]</p>
+<h2>Ce sunt cookie-urile</h2><p>Fișiere mici pe care site-ul le salvează în browserul tău ca să funcționeze corect sau ca să înțelegem cum este folosit.</p>
+<h2>Ce folosim acum</h2><ul><li><b>Necesare:</b> rețin limba aleasă și pasul la care ai rămas în formular. Fără ele site-ul nu funcționează corect. Nu cer acord.</li><li><b>Fonturi:</b> textele folosesc fonturi încărcate de la Google Fonts, care primește adresa IP a dispozitivului tău.</li></ul>
+<h2>Ce am putea folosi pe viitor</h2><p>Dacă vom folosi cookie-uri de statistică sau de reclamă, îți vom cere acordul înainte, printr-un mesaj pe site, și le vom enumera aici.</p>
+<h2>Cum le controlezi</h2><p>Poți șterge sau bloca cookie-urile din setările browserului. Dacă blochezi cookie-urile necesare, unele părți ale site-ului pot să nu funcționeze.</p>
+<h2>Contact</h2><p><a href="mailto:${MAIL}">${MAIL}</a></p>`},
+about:{t:'Despre noi',b:`<p>Specialistul.md a pornit de la o problemă simplă: în Moldova e greu să găsești un meșter bun. Cauți prin anunțuri, suni la zece numere și tot nu știi pe cine să chemi.</p>
+<p>Noi strângem într-un singur loc meșteri și firme verificate din toată țara, pentru 25 de servicii: de la instalatori și centrale termice până la acoperișuri, grădină și curățenie.</p>
+<h2>Cum lucrăm</h2><ul><li><b>Pentru clienți e gratuit.</b> Alegi serviciul, vezi meșterii sau ceri oferte de la toți.</li><li><b>Verificăm meșterii</b> înainte să apară pe site: actele și exemple de lucrări.</li><li><b>Fără comision din lucrare.</b> Meșterii plătesc un abonament lunar, iar prețul îl stabilesc direct cu clientul.</li></ul>
+<p>Ai o idee sau o problemă? <button type="button" class="lnk" data-doc="contact">Scrie-ne</button>.</p>`},
+contact:{t:'Contact',b:`<p>Îți răspundem de luni până vineri, de obicei în aceeași zi.</p>
+<div class="cbox"><a href="mailto:${MAIL}">${I('mail')}${MAIL}</a><a href="https://www.instagram.com/specialistul.md/" target="_blank" rel="noopener">${I('insta')}@specialistul.md pe Instagram</a></div>
+<h2>Pentru clienți</h2><p>Întrebări despre o cerere sau o problemă cu un meșter: scrie-ne pe email, cu serviciul, localitatea și numele meșterului.</p>
+<h2>Pentru meșteri și firme</h2><p>Vrei să te înscrii sau ai întrebări despre abonament? Vezi <button type="button" class="lnk" data-go="pro">pagina pentru meșteri</button> sau scrie-ne.</p>
+<h2>Date de identificare</h2><p>${FIRMA}</p>`}
+};
+const psy=n=>n>=100&&n%50===0?n-1:n;
+const cardH=c=>`<button class="card" type="button" data-cat="${c.id}"><span class="ph"><img src="img/${c.img}.jpg" alt="" loading="lazy" style="object-position:${c.pos}"></span><span class="tx"><b>${c[lang]}</b><small>${t('from')} ${psy(c.from)} ${t('lei')}</small></span></button>`;
 const gCards=g=>{const L=g==='all'?(S.allOpen?cats:cats.slice(0,8)):GR[g].map(id=>cats.find(c=>c.id===id));return `<div class="cards" id="cgrid">${L.map(cardH).join('')}</div>${g==='all'&&!S.allOpen?`<button class="btn ln moreb" type="button" data-more="1">${t('moreC')(cats.length)} ${I('down')}</button>`:''}`};
 const RA=['Anenii Noi','Basarabeasca','Briceni','Cahul','Cantemir','Călărași','Căușeni','Cimișlia','Criuleni','Dondușeni','Drochia','Dubăsari','Edineț','Fălești','Florești','Glodeni','Hîncești','Ialoveni','Leova','Nisporeni','Ocnița','Orhei','Rezina','Rîșcani','Sîngerei','Soroca','Strășeni','Șoldănești','Ștefan Vodă','Taraclia','Telenești','Ungheni','UTA Găgăuzia'];
 const TW={chi:['Chișinău','Chișinău – Botanica','Chișinău – Buiucani','Chișinău – Centru','Chișinău – Ciocana','Chișinău – Râșcani','Durlești','Codru','Stăuceni','Ghidighici','Vatra','Trușeni','Cricova','Grătiești','Băcioi','Bubuieci','Budești','Colonița','Tohatin','Sîngera','Vadul lui Vodă','Ciorescu','Condrița','Cruzești','Ialoveni','Dănceni','Cojușna','Strășeni','Anenii Noi','Criuleni'],
@@ -512,16 +594,16 @@ const aiPick=txt=>{const w=norm(txt).split(/[^a-z0-9а-яё]+/).filter(x=>x.leng
   return cats.map(c=>{const K=norm(c.ro+' '+c.ru+' '+c.k).split(/\s+/).filter(x=>x.length>2);let sc=0;
     w.forEach(x=>{if(K.includes(x))sc+=2;else if(K.some(k=>(x.length>3&&k.length>3&&(k.startsWith(x)||x.startsWith(k.slice(0,Math.max(4,k.length-2)))))))sc+=1});return{c,sc}})
   .filter(o=>o.sc>0).sort((a,b)=>b.sc-a.sc)};
-const miniRow=p=>`<div class="mr">${avH(p,44)}<div><b>${esc(p.n)}</b><span><span class="star">★</span> ${String(p.r).replace('.',',')} · ${p.rv} ${t('rev')} · ${t('from')} ${p.p} ${t('lei')}</span></div><button class="btn nv sm" type="button" data-call="${p.ph}">${I('phone')}${t('callB')}</button></div>`;
+const miniRow=p=>`<div class="mr">${avH(p,44)}<div><b>${esc(p.n)}</b><span><span class="star">★</span> ${String(p.r).replace('.',',')} · ${p.rv} ${t('rev')} · ${t('from')} ${psy(p.p)} ${t('lei')}</span></div><button class="btn nv sm" type="button" data-call="${p.ph}">${I('phone')}${t('callB')}</button></div>`;
 const aiHtml=q=>{const r=aiPick(q),w=S.town||'Chișinău';let h=`<div class="ai"><p class="me">${esc(q)}</p><div class="bot"><span class="bi">${I('chat')}</span><div class="bt">`;
   if(!r.length)h+=`<p>${t('aiNo')}</p><div>${cats.slice(0,8).map(c=>`<button type="button" class="chipb" data-cat="${c.id}">${c[lang]}</button>`).join('')}</div>`;
   else{const c=r[0].c;h+=`<p>${t('aiOk')(c[lang],c.n,esc(w))}</p><div class="mini">${prosFor(c.id,w).slice(0,3).map(miniRow).join('')}</div>
   <div class="nav"><button class="btn" type="button" data-cat="${c.id}">${t('aiReq')} ${I('arrow')}</button><button class="btn ln" type="button" data-catlist="${c.id}">${t('aiAll')(c.n)}</button></div>`;
   const alt=r.slice(1,3).filter(o=>o.sc*4>=r[0].sc*3);if(alt.length)h+=`<p class="alt2">${t('aiAlt')} ${alt.map(o=>`<button type="button" class="chipb" data-cat="${o.c.id}">${o.c[lang]}</button>`).join('')}</p>`}
   return h+'</div></div></div>'};
-const proRow=p=>`<article class="pro">${avH(p,64)}<div><h3>${esc(p.n)}</h3>
-<p class="m"><span class="star">★</span> <b>${String(p.r).replace('.',',')}</b> (${p.rv} ${t('rev')}) · ${p.j} ${t('jobs')} · <b>${t('from')} ${p.p} ${t('lei')}</b><br>${esc(p.z)}</p>
-<span class="vf">${I('shield')}${t('ver')}</span></div>
+const proRow=p=>`<article class="pro"><div class="ptop2">${avH(p,60)}<div><h3>${esc(p.n)}</h3><span class="vf">${I('shield')}${t('ver')}</span></div></div>
+<p class="m"><span class="star">★</span> <b>${String(p.r).replace('.',',')}</b> (${p.rv} ${t('rev')}) · ${p.j} ${t('jobs')}</p>
+<p class="z">${I('pin')}${esc(p.z)}</p><p class="pp">${t('from')} <b>${psy(p.p)} ${t('lei')}</b></p>
 <div class="pa"><button class="btn nv" type="button" data-call="${p.ph}">${I('phone')}${t('callB')}</button><button class="btn ln" type="button" data-viber="${p.ph}">${t('viber')}</button></div></article>`;
 const opts=(key,list)=>`<div class="opts">${list.map((o,i)=>`<button class="opt" type="button" data-pick="${key}" data-val="${i}" aria-pressed="${S[key]===i}">${esc(o)}</button>`).join('')}</div>`;
 let lastPct=0;
@@ -550,12 +632,17 @@ return `<div class="wrap page">${back('q4')}<h1 style="margin-top:10px">${t('sum
 done:()=>`<div class="wrap page"><div class="okb"><span class="c">${I('check')}</span><div><h1>${t('doneH')}</h1><p>${t('doneP')}</p></div></div>
 <h2>${t('doneP2')}</h2><div class="pros">${catPros().slice(0,5).map(proRow).join('')}</div>
 <div class="nav" style="margin-top:26px"><button class="btn ln" type="button" data-go="home">${t('newReq')}</button></div></div>`,
-list:()=>`<div class="wrap page">${back('home')}<h1 style="margin-top:10px">${cat()[lang]}</h1><p class="mute"><b style="color:var(--ink)">${t('listN')(cat().n)}</b>. ${t('listP2')}</p>
+list:()=>`<div class="wrap page wide">${back('home')}<h1 style="margin-top:10px">${cat()[lang]}</h1><p class="mute"><b style="color:var(--ink)">${t('listN')(cat().n)}</b>. ${t('listP2')}</p>
 <label class="lf"><span>${t('lfL')}</span><select id="lfilt"><option value="">${t('allMd')}</option>${townOpts(S.town).replace(/ selected/,S.town?' selected':'')}</select></label>
 <div class="offer"><div><h3>${t('offH')}</h3><p>${t('offP')}</p></div><button class="btn" type="button" data-go="q1">${t('offB')} ${I('arrow')}</button></div>
 <div class="pros" id="plist">${catPros().map(proRow).join('')}</div></div>`,
-pro:()=>`<section class="phero"><div class="wrap"><div>${back('home')}<h1 style="margin-top:10px">${t('proH')}</h1><p>${t('proP')}</p><p style="color:var(--yel);font-weight:800">${t('launch')}</p></div><img src="img/mesteri.jpg" alt="" width="1400" height="788"></div></section>
-<section class="sec"><div class="wrap"><div class="plans">${t('plans').map((p,i)=>`<div class="plan${i===1?' rec':''}">${i===1?`<span class="tag">${t('popular')}</span>`:''}<h3>${p[0]}</h3><div class="pr">${p[1]}</div><div class="mute">${p[2]}</div><ul>${p[3].map(x=>`<li>${I('check')}<span>${x}</span></li>`).join('')}</ul><button class="btn ${i===1?'':'ln'} wide" type="button" data-plan="${i}">${t('planB')}</button></div>`).join('')}</div></div></section>`
+pro:()=>`<section class="phero"><div class="wrap"><div>${back('home')}<h1 style="margin-top:10px">${t('proH')}</h1><p>${t('proP')}</p><ul class="pchips">${t('pChips').map(x=>`<li>${I('check')}${x}</li>`).join('')}</ul><button class="btn" type="button" data-scroll="plans">${t('pHeroB')} ${I('arrow')}</button><p class="plaunch">${t('launch')}</p></div><img src="img/pro.jpg" alt="" width="1200" height="800"></div></section>
+<section class="sec pben"><div class="wrap"><h2>${t('pBenH')}</h2><p class="lead">${t('pBenP')}</p><div class="bgrid">${t('pBen').map(([ic,h,x])=>`<div class="bcard"><span class="bic">${I(ic)}</span><h3>${h}</h3><p>${x}</p></div>`).join('')}</div></div></section>
+<section class="sec psteps"><div class="wrap"><h2>${t('pStepsH')}</h2><ol class="hsteps">${t('pSteps').map(([h,x])=>`<li><b>${h}</b><span>${x}</span></li>`).join('')}</ol></div></section>
+<section class="sec" id="plans"><div class="wrap"><h2>${t('pPlansH')}</h2><p class="lead">${t('pPlansP')}</p><div class="plans">${t('plans').map((p,i)=>`<div class="plan${i===1?' rec':''}">${i===1?`<span class="tag">${t('popular')}</span>`:''}<h3>${p[0]}</h3><div class="pr">${p[1]}</div><div class="mute">${p[2]}</div><ul>${p[3].map(x=>`<li>${I('check')}<span>${x}</span></li>`).join('')}</ul><button class="btn ${i===1?'':'ln'} wide" type="button" data-plan="${i}">${t('planB')}</button></div>`).join('')}</div><p class="plaunch dark">${t('launch')}</p></div></section>
+<section class="sec pfaq"><div class="wrap"><h2>${t('pFaqH')}</h2>${t('pFaq').map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join('')}</div></section>
+<section class="proband"><div class="wrap"><h2 style="color:#fff;margin:0">${t('pCtaH')}</h2><button class="btn" type="button" data-scroll="plans">${t('pCtaB')} ${I('arrow')}</button></div></section>`,
+doc:()=>{const d=DOCS[S.doc]||DOCS.terms;return `<div class="wrap page doc">${back('home')}<h1>${t('dT')[S.doc]||d.t}</h1>${t('docNote')?`<p class="dnote">${t('docNote')}</p>`:''}${d.draft?`<p class="draft">Model provizoriu. Textul trebuie verificat de un jurist și completat cu datele firmei înainte de lansare.</p>`:''}${d.b}</div>`}
 };
 
 const render=(anim)=>{
@@ -565,10 +652,15 @@ const render=(anim)=>{
   if(anim){void app.offsetWidth;app.classList.add('enter')}
   const bi=app.querySelector('.bar i');if(bi){requestAnimationFrame(()=>requestAnimationFrame(()=>{bi.style.width=bi.dataset.w+'%'}));lastPct=+bi.dataset.w}else lastPct=0;
   document.documentElement.lang=lang;
-  document.title=(S.v==='home'?'':(S.cat&&S.v!=='pro'?cat()[lang]+' · ':''))+'Specialistul.md';
+  document.title=(S.v==='home'?'':S.v==='doc'?(t('dT')[S.doc]+' · '):(S.cat&&S.v!=='pro'?cat()[lang]+' · ':''))+'Specialistul.md';
   document.getElementById('nHow').textContent=t('nHow');
   document.getElementById('nPro').textContent=t('nPro');
-  document.getElementById('fNote').textContent=t('fNote');
+  const fl=(k,txt)=>`<button type="button" data-doc="${k}">${txt}</button>`;
+  document.getElementById('foot').innerHTML=`<div class="wrap fgrid"><div class="fcol fmain"><b class="flogo">Specialistul<span>.md</span></b><p>${t('fAbout')}</p><a class="fig" href="https://www.instagram.com/specialistul.md/" target="_blank" rel="noopener">${I('insta')}@specialistul.md</a></div>
+<div class="fcol"><h4>${t('fCli')}</h4><button type="button" data-fhome="cats">${t('fAll')}</button><button type="button" data-fhome="how">${t('nHow')}</button>${fl('about',t('dT').about)}</div>
+<div class="fcol"><h4>${t('fPro')}</h4><button type="button" data-go="pro">${t('nPro')}</button><button type="button" data-fpro="1">${t('fPlans')}</button></div>
+<div class="fcol"><h4>${t('fCon')}</h4><a href="mailto:${MAIL}">${I('mail')}${MAIL}</a><a href="https://www.instagram.com/specialistul.md/" target="_blank" rel="noopener">${I('insta')}Instagram</a>${fl('contact',t('fWrite'))}</div></div>
+<div class="wrap fbot"><span>© ${new Date().getFullYear()} Specialistul.md. ${t('fRights')}</span><span class="flegal">${fl('terms',t('dT').terms)}${fl('privacy',t('dT').privacy)}${fl('cookies',t('dT').cookies)}</span><span class="fnote">${t('fNote')}</span></div>`;
   document.getElementById('ro').setAttribute('aria-pressed',lang==='ro');
   document.getElementById('ru').setAttribute('aria-pressed',lang==='ru');
   bindSearch();bindTown();
@@ -625,6 +717,9 @@ document.addEventListener('click',e=>{
   if(b.id==='ro'||b.id==='ru'){save();lang=b.id;return render(true)}
   if(b.id==='dlgOk')return dlg.close();
   if(d.back)return goBack(d.back);
+  if(d.doc){S.doc=d.doc;return go('doc')}
+  if(d.fhome){if(S.v!=='home')return go('home',d.fhome);document.getElementById(d.fhome).scrollIntoView({behavior:'smooth'});return}
+  if(d.fpro){if(S.v!=='pro')return go('pro','plans');document.getElementById('plans').scrollIntoView({behavior:'smooth'});return}
   if(d.grp){S.grp=d.grp;document.getElementById('cwrap').innerHTML=gCards(d.grp);app.querySelectorAll('[data-grp]').forEach(x=>x.setAttribute('aria-pressed',x===b));return}
   if(d.urgent){S.when=0;S.grp='all';document.getElementById('cwrap').innerHTML=gCards('all');app.querySelectorAll('[data-grp]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.grp==='all'));document.getElementById('cats').scrollIntoView({behavior:'smooth'});return}
   if(d.more){S.allOpen=true;document.getElementById('cwrap').innerHTML=gCards('all');return}
