@@ -752,7 +752,7 @@ const ROC=new Intl.Collator('ro'),abc=a=>[...a].sort(ROC.compare);
 const RCENT=['Ialoveni','Strășeni','Anenii Noi','Criuleni'];
 const LOC={top:TW.chi.filter(x=>x.startsWith('Chișinău')),sub:abc(TW.chi.filter(x=>!x.startsWith('Chișinău')&&!RCENT.includes(x))),city:abc(TW.city.concat(RCENT)),ra:abc(RA)};
 const oL=(a,sel)=>a.map(x=>`<option${x===sel?' selected':''}>${esc(x)}</option>`).join('');
-const townOpts=(sel,ph)=>`${ph?`<option value="">${t('locSel')}</option>`:''}<optgroup label="${t('topG')}">${oL(LOC.top,sel)}</optgroup><optgroup label="${t('chiG')}">${oL(LOC.sub,sel)}</optgroup><optgroup label="${t('cityG')}">${oL(LOC.city,sel)}</optgroup><optgroup label="${t('raG')}">${LOC.ra.map(r=>{const v=t('raO')(r);return `<option value="${esc(v)}"${v===sel?' selected':''}>${esc(v)}</option>`}).join('')}</optgroup>`;
+const townOpts=(sel,ph)=>`${ph?`<option value="">${t('locSel')}</option>`:''}${oL(['Chișinău'],sel)}<optgroup label="${t('chiG')}">${oL(LOC.sub,sel)}</optgroup><optgroup label="${t('cityG')}">${oL(LOC.city,sel)}</optgroup><optgroup label="${t('raG')}">${LOC.ra.map(r=>{const v=t('raO')(r);return `<option value="${esc(v)}"${v===sel?' selected':''}>${esc(v)}</option>`}).join('')}</optgroup>`;
 const aiPick=txt=>{const w=norm(txt).split(/[^a-z0-9а-яё]+/).filter(x=>x.length>2);if(!w.length)return[];
   return cats.map(c=>{const K=norm(c.ro+' '+c.ru+' '+c.k).split(/\s+/).filter(x=>x.length>2);let sc=0;
     w.forEach(x=>{if(K.includes(x))sc+=2;else if(K.some(k=>(x.length>3&&k.length>3&&(k.startsWith(x)||x.startsWith(k.slice(0,Math.max(4,k.length-2)))))))sc+=1});return{c,sc}})
