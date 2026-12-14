@@ -825,6 +825,36 @@ ol.pros{grid-template-columns:minmax(0,1fr)}
 #dm.idle .dbar i{animation:none!important;width:0}
 @media(max-width:620px){.dstp{padding-left:56px!important}.dn{left:14px;top:14px;width:28px;height:28px}}
 @media(max-width:900px){.dm{gap:6px}.dsteps{display:contents}.dsteps h2{order:0}.dstp{order:1}.dph{order:2;margin-top:18px}.dcta{order:3;margin-top:22px}}
+
+/* cautare dupa problema */
+.sbox{position:relative;z-index:30}
+.sin{position:relative;display:flex;align-items:center}
+.sin .sic{position:absolute;left:12px;color:#8a94a3;display:flex}.sin .sic .i{width:18px;height:18px}
+.sin input{all:unset;box-sizing:border-box;width:100%;min-height:44px;padding:0 12px 0 40px;font-size:.95rem;font-weight:500;color:var(--ink)}
+.sin input::placeholder{color:#8a94a3;font-weight:400}
+.hdrop{position:absolute;left:0;right:0;top:calc(100% + 6px);z-index:20;background:#fff;border:1px solid #dfe3e8;border-radius:12px;box-shadow:0 18px 40px -16px rgb(16 24 40/.3);padding:6px}
+.hdh{margin:6px 10px 4px;font-size:.78rem;font-weight:600;color:var(--mute)}
+.hdi{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:10px;width:100%;padding:8px 10px;border-radius:8px}
+.hdi:hover,.hdi:focus-visible{background:var(--alt)}
+.hdi img{width:40px;height:40px;border-radius:8px;object-fit:cover;flex:none}
+.hdi span{flex:1;display:flex;flex-direction:column}.hdi b{font-size:.92rem;font-weight:600}.hdi small{font-size:.78rem;color:var(--mute)}
+.hdi>.i{width:16px;height:16px;color:#a3abb5}
+.hdl{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:6px;margin:2px 10px 8px;font-size:.86rem;font-weight:600;color:var(--navy)}.hdl .i{width:15px;height:15px}
+.hres{margin-top:16px;background:#fff;border:1px solid #dfe3e8;border-radius:14px;padding:16px;box-shadow:0 1px 2px rgb(16 24 40/.05);animation:rise .35s cubic-bezier(.2,.7,.2,1) both}
+.rq{margin:0 0 6px;font-size:.84rem;color:var(--mute);font-style:italic}
+.hres>p{margin:0 0 10px;font-size:.95rem}
+.rpros{display:flex;flex-direction:column}
+.rpr{display:flex;align-items:center;gap:10px;padding:9px 0;border-top:1px solid var(--line)}
+.rpr .av{width:40px;height:40px;font-size:.8rem;flex:none}
+.rpr>div{flex:1;min-width:0}.rpr b{display:block;font-size:.9rem;font-weight:600}.rpr small{font-size:.78rem;color:var(--mute)}
+.rpr .star{color:#f5a700}
+.btn.sm{min-height:34px;padding:0 12px;font-size:.84rem;border-radius:8px}.btn.sm .i{width:15px;height:15px}
+.rnav{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.rnav .btn{min-height:40px;font-size:.88rem}
+.ralt,.rch{margin:12px 0 0;font-size:.85rem;color:var(--mute);display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.ralt button,.rch button{all:unset;cursor:pointer;font-size:.84rem;font-weight:500;color:#334155;border:1px solid #e2e5e9;border-radius:999px;padding:4px 11px}
+.ralt button:hover,.rch button:hover{border-color:var(--navy)}
+@media(max-width:620px){.rnav .btn{flex:1 1 100%}}
 </style>
 </head>
 <body>
@@ -877,7 +907,7 @@ fAbout:'Meșteri verificați din toată Moldova, într-un singur loc.',fCli:'Pen
 dT:{terms:'Termeni și condiții',privacy:'Politica de confidențialitate',cookies:'Politica de cookie-uri',about:'Despre noi',contact:'Contact'},docNote:'',
 nHow:'Cum funcționează',nPro:'Sunt meșter',fNote:'Prototip. Meșterii, telefoanele și prețurile sunt exemple.',
 h1:'Găsește un meșter de încredere, azi.',sub:'Instalatori, electricieni, zugravi și altele, verificați de noi. Compari prețuri și păreri, apoi suni direct.',trust:'Gratuit și fără cont. Durează un minut.',orList:'Vrei să alegi singur?',edit:'Schimbă',
-sPh:'Ce serviciu cauți?',aiPh:'Descrie problema, de ex.: „curge apa la baie”',locPh:'Localitatea',locSel:'Alege localitatea',sCatPh:'Alege serviciul',sGo:'Caută',heroAlt:'Instalator zâmbitor repară o chiuvetă',hEb:'500+ meșteri verificați în toată Moldova',hFree:'Gratuit pentru clienți',mN:n=>`${n} meșteri`,dmPop:'Servicii populare',dmRes:'Instalatori în Chișinău',dmCall:'Se sună…',dmTxt:'Îmi curge robinetul la baie',dmS:[['Spui ce lucrare ai.','Scrii cu cuvintele tale sau alegi serviciul din listă.'],['Vezi doar meșteri verificați.','Din localitatea ta, cu prețuri, note și păreri reale.'],['Suni direct, fără intermediari.','Un apăsat și vorbești cu meșterul. Gratuit pentru tine.']],hLock:'Nu te sună nimeni până nu alegi tu.',hSt:[['500+','meșteri'],['29','de servicii'],['0 lei','pentru clienți']],hNote:'500+ meșteri verificați · 29 de servicii · Gratuit pentru clienți',raG:'Sat sau comună (alege raionul)',raO:r=>`Alt sat din r. ${r}`,sBtn:'Găsește meșteri',sErr:'Scrie ce problemă ai sau alege un serviciu de mai jos.',
+sPh:'Ce serviciu cauți?',aiPh:'Descrie problema, de ex.: „curge apa la baie”',locPh:'Localitatea',locSel:'Alege localitatea',sCatPh:'Alege serviciul',sGo:'Caută',heroAlt:'Instalator zâmbitor repară o chiuvetă',hEb:'500+ meșteri verificați în toată Moldova',hqPh:'Ce s-a stricat? De ex.: curge robinetul',hqDet:'Îți trebuie probabil:',hqNo:'Nu am recunoscut problema. Scrie cu alte cuvinte sau alege serviciul din listă.',hqAll:'Vezi toate serviciile',resH:(c,w)=>`Pentru asta îți trebuie: <b>${c}</b>. Meșteri verificați din ${w}:`,resAll:n=>`Vezi toți cei ${n}`,resAlt:'Sau poate:',hFree:'Gratuit pentru clienți',mN:n=>`${n} meșteri`,dmPop:'Servicii populare',dmRes:'Instalatori în Chișinău',dmCall:'Se sună…',dmTxt:'Îmi curge robinetul la baie',dmS:[['Spui ce lucrare ai.','Scrii cu cuvintele tale sau alegi serviciul din listă.'],['Vezi doar meșteri verificați.','Din localitatea ta, cu prețuri, note și păreri reale.'],['Suni direct, fără intermediari.','Un apăsat și vorbești cu meșterul. Gratuit pentru tine.']],hLock:'Nu te sună nimeni până nu alegi tu.',hSt:[['500+','meșteri'],['29','de servicii'],['0 lei','pentru clienți']],hNote:'500+ meșteri verificați · 29 de servicii · Gratuit pentru clienți',raG:'Sat sau comună (alege raionul)',raO:r=>`Alt sat din r. ${r}`,sBtn:'Găsește meșteri',sErr:'Scrie ce problemă ai sau alege un serviciu de mai jos.',
 aiTh:'Caut meșterii potriviți…',aiOk:(c,n,w)=>`Pentru asta îți trebuie: <b>${c}</b>. Avem ${n} de meșteri verificați. Cei mai potriviți pentru ${w}:`,aiNo:'Nu am înțeles exact ce meșter îți trebuie. Alege serviciul mai jos sau descrie altfel problema.',aiAlt:'Poate cauți și:',aiReq:'Cer oferte de la toți',aiAll:n=>`Văd toți meșterii (${n})`,
 otherO:'Altele',otherL:'Descrie pe scurt (nu este obligatoriu)',otherPh:'Scrie ce lucrare ai',selfH:'Preferi să alegi singur meșterul?',selfP:n=>`Vezi toți cei ${n} de meșteri, cu prețuri și păreri, și îi suni direct.`,moreC:n=>`Vezi toate cele ${n} de servicii`,askH:'Nu găsești serviciul?',askP:'Spune-ne ce lucrare ai și primești oferte.',askB:'Cere ofertă',
 chips:['Gratuit pentru clienți','Fără cont','Durează un minut'],
@@ -919,7 +949,7 @@ fAbout:'Проверенные мастера со всей Молдовы в о
 dT:{terms:'Условия использования',privacy:'Политика конфиденциальности',cookies:'Политика cookie',about:'О нас',contact:'Контакты'},docNote:'Документ пока доступен только на румынском языке.',
 nHow:'Как это работает',nPro:'Я мастер',fNote:'Прототип. Мастера, телефоны и цены — примеры.',
 h1:'Найдите надёжного мастера уже сегодня.',sub:'Сантехники, электрики, маляры и другие, проверенные нами. Сравните цены и отзывы и звоните напрямую.',trust:'Бесплатно и без аккаунта. Займёт минуту.',orList:'Хотите выбрать сами?',edit:'Изменить',
-sPh:'Какая услуга нужна?',aiPh:'Опишите проблему, напр.: «течёт вода в ванной»',locPh:'Населённый пункт',locSel:'Выберите населённый пункт',sCatPh:'Выберите услугу',sGo:'Найти',heroAlt:'Улыбающийся сантехник чинит раковину',hEb:'500+ проверенных мастеров по всей Молдове',hFree:'Бесплатно для клиентов',mN:n=>`${n} мастеров`,dmPop:'Популярные услуги',dmRes:'Сантехники в Кишинёве',dmCall:'Вызов…',dmTxt:'Течёт кран в ванной',dmS:[['Опишите, что нужно сделать.','Своими словами или выберите услугу из списка.'],['Только проверенные мастера.','Из вашего населённого пункта, с ценами, оценками и отзывами.'],['Звоните напрямую, без посредников.','Одно нажатие, и вы говорите с мастером. Бесплатно.']],hLock:'Никто не позвонит, пока вы не выберете.',hSt:[['500+','мастеров'],['29','услуг'],['0 лей','для клиентов']],hNote:'500+ проверенных мастеров · 29 услуг · Бесплатно для клиентов',raG:'Село (выберите район)',raO:r=>`Другое село, р-н ${r}`,sBtn:'Найти мастеров',sErr:'Напишите, какая у вас проблема, или выберите услугу ниже.',
+sPh:'Какая услуга нужна?',aiPh:'Опишите проблему, напр.: «течёт вода в ванной»',locPh:'Населённый пункт',locSel:'Выберите населённый пункт',sCatPh:'Выберите услугу',sGo:'Найти',heroAlt:'Улыбающийся сантехник чинит раковину',hEb:'500+ проверенных мастеров по всей Молдове',hqPh:'Что сломалось? Напр.: течёт кран',hqDet:'Вероятно, вам нужен:',hqNo:'Не удалось распознать проблему. Опишите иначе или выберите услугу из списка.',hqAll:'Все услуги',resH:(c,w)=>`Для этого вам нужен: <b>${c}</b>. Проверенные мастера, ${w}:`,resAll:n=>`Смотреть всех (${n})`,resAlt:'Или, может быть:',hFree:'Бесплатно для клиентов',mN:n=>`${n} мастеров`,dmPop:'Популярные услуги',dmRes:'Сантехники в Кишинёве',dmCall:'Вызов…',dmTxt:'Течёт кран в ванной',dmS:[['Опишите, что нужно сделать.','Своими словами или выберите услугу из списка.'],['Только проверенные мастера.','Из вашего населённого пункта, с ценами, оценками и отзывами.'],['Звоните напрямую, без посредников.','Одно нажатие, и вы говорите с мастером. Бесплатно.']],hLock:'Никто не позвонит, пока вы не выберете.',hSt:[['500+','мастеров'],['29','услуг'],['0 лей','для клиентов']],hNote:'500+ проверенных мастеров · 29 услуг · Бесплатно для клиентов',raG:'Село (выберите район)',raO:r=>`Другое село, р-н ${r}`,sBtn:'Найти мастеров',sErr:'Напишите, какая у вас проблема, или выберите услугу ниже.',
 aiTh:'Ищу подходящих мастеров…',aiOk:(c,n,w)=>`Вам нужен: <b>${c}</b>. У нас ${n} проверенных мастеров. Самые подходящие для ${w}:`,aiNo:'Не совсем понял, какой мастер нужен. Выберите услугу ниже или опишите проблему иначе.',aiAlt:'Возможно, вы ищете:',aiReq:'Получить предложения от всех',aiAll:n=>`Все мастера (${n})`,
 otherO:'Другое',otherL:'Коротко опишите (не обязательно)',otherPh:'Напишите, какая работа нужна',selfH:'Хотите выбрать мастера сами?',selfP:n=>`Смотрите всех ${n} мастеров с ценами и отзывами и звоните напрямую.`,moreC:n=>`Показать все ${n} услуг`,askH:'Не нашли услугу?',askP:'Опишите работу и получите предложения.',askB:'Запросить',
 chips:['Бесплатно для клиентов','Без аккаунта','Займёт минуту'],
@@ -1106,8 +1136,8 @@ const pros=PR.map((x,i)=>({n:x[0],c:x[1],r:x[2],rv:x[3],j:x[4],z:x[5],p:x[6],img
 
 let lang='ro',S={v:'home'};
 const LB={el:document.getElementById('lb'),a:[],k:0};
-document.addEventListener('submit',e=>{if(e.target.id!=='sbox')return;e.preventDefault();const l=document.getElementById('sLoc').value,c=document.getElementById('sCat').value;if(l)S.town=l;
- if(c)return openCat(c);const cw=document.getElementById('cats');if(cw)cw.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})});
+document.addEventListener('submit',e=>{if(e.target.id!=='sbox')return;e.preventDefault();const l=document.getElementById('sLoc').value,q=document.getElementById('hq').value.trim();if(l)S.town=l;const d=document.getElementById('hdrop');if(d)d.hidden=true;
+ if(q){S.hq=q;const h=document.getElementById('hres');h.innerHTML=resH(q);document.getElementById('hq').blur();const rb=h.getBoundingClientRect();if(rb.bottom>innerHeight)scrollBy({top:Math.min(rb.bottom-innerHeight+24,rb.top-80),behavior:'smooth'});return}const cw=document.getElementById('cats');if(cw)cw.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})});
 document.addEventListener('load',e=>{const im=e.target;if(im.tagName==='IMG'&&im.classList.contains('lz'))im.classList.add('ok')},true);
 document.addEventListener('error',e=>{const im=e.target;if(im.tagName==='IMG')im.classList.add('ok')},true);
 {let x0=null;LB.el.addEventListener('touchstart',e=>{x0=e.touches[0].clientX},{passive:true});
@@ -1144,6 +1174,115 @@ const aiHtml=q=>{const r=aiPick(q),w=S.town||'Chișinău';let h=`<div class="ai"
   <div class="nav"><button class="btn" type="button" data-cat="${c.id}">${t('aiReq')} ${I('arrow')}</button><button class="btn ln" type="button" data-catlist="${c.id}">${t('aiAll')(c.n)}</button></div>`;
   const alt=r.slice(1,3).filter(o=>o.sc*4>=r[0].sc*3);if(alt.length)h+=`<p class="alt2">${t('aiAlt')} ${alt.map(o=>`<button type="button" class="chipb" data-cat="${o.c.id}">${o.c[lang]}</button>`).join('')}</p>`}
   return h+'</div></div></div>'};
+/* Cautare dupa problema: cuvinte cheie + greseli de tipar.
+   Fiecare cheie: "radacina" (orice cuvant care incepe asa), "=cuvant" (doar exact),
+   "a_b" (expresie: cuvinte la rand). Numarul de dupa ":" e greutatea (implicit 2). */
+const KW={
+plumb:'instalator:3 sanitar:3 robinet:3 baterie:1 chiuvet:3 lavoar:3 cada:2 =cazi:2 =dus:2 =dusul:2 =dusului:2 =wc:3 closet:3 vasul_wc:4 rezervor:2 teav:2 =tevi:2 =teava:2 =apa:1 =apei:1 =apa_calda:1 curg:2 picur:2 scurg:1 sifon:3 inund:2 presiun:1 apometr:3 filtr:1 racord:2 flexibil:2 garnitur:2 '+
+ 'сантехник:3 кран:3 смесител:3 унитаз:3 раковин:3 ванн:1 =душ:2 =душа:2 труб:2 теч:2 =течь:2 капа:2 протека:1 сифон:3 =вода:1 =воды:1 =воду:1 затоп:2 бачок:3 =бачка:3 прокладк:2',
+boiler:'centrala:3 cazan:3 incalz:3 calorifer:3 radiator:3 termostat:2 =rece:1 =reci:1 aprind:1 eroare:1 revizi:2 incalzire_in_pardoseala:3 '+
+ 'котел:3 котл:3 отоплен:3 батаре:2 радиатор:3 грее:2 холодн:1 термостат:2 ошибк:1 =теплый_пол:3',
+elec:'electric:3 curent:3 priz:3 =bec:3 =becul:3 =becuri:3 lustr:3 sigurant:3 intrerup:3 scurtcircuit:3 cablu:2 cablaj:3 =fir:1 =firele:1 lumin:2 tablou_electric:5 contor_electric:5 doz:1 socu:2 '+
+ 'электрик:3 электр:2 =свет:3 =света:3 розетк:3 ламп:2 люстр:3 проводк:3 выключател:3 автомат:1 щиток:3 замыкан:3 искр:3 кабел:2 выбива:2',
+reno:'renov:3 zugrav:3 vopsi:2 lavabil:3 tapet:3 capital:2 cosmetic:2 la_cheie:3 reparatie_apartament:4 '+
+ 'ремонт:1 покрас:3 краск:2 обои:3 под_ключ:3 =косметический:3 капитальн:2 ремонт_квартир:4',
+roof:'acoper:3 tigl:3 jgheab:3 burlan:3 =tabla:2 =tabla_de_pe:3 streasin:3 hidroizol:2 infiltr:2 ploua_in:4 =ploua:1 ploaie:1 picura_din_tavan:4 '+
+ 'крыш:3 кровл:3 черепиц:3 водосток:3 шифер:3 профнастил:2 протекает_крыша:5 желоб:3',
+win:'fereastr:3 ferestr:3 =geam:3 =geamul:3 =geamuri:3 =geamurile:3 termopan:3 =usa:3 =usi:3 =usii:3 =usile:3 balamal:3 maner:2 pervaz:3 glaf:3 rulou:3 sticl:2 =trage_pe_la:2 '+
+ 'окн:3 окон:3 двер:2 стеклопакет:3 стекл:2 подоконник:3 ручк:2 фурнитур:2 сквоз:2 =дует:2',
+ac:'aer_conditionat:6 conditionat:4 conditioner:4 climatiz:3 =aparat:1 =aparatul:1 split:3 racest:2 racir:2 freon:3 =aerul:1 '+
+ 'кондиц:3 сплит:3 охлажд:3 фреон:3 климат:3',
+garden:'gradin:3 gazon:3 iarb:3 =pomi:3 =pomii:3 =pomul:3 =vie:2 =via:2 vita_de_vie:4 =tuns:2 cosit:3 cosire:3 trimmer:3 motocoas:3 arbust:3 gard_viu:5 irig:3 creng:3 frunz:2 buruien:3 copac:3 =curte:1 =curtea:1 '+
+ 'сад:3 газон:3 трав:3 дерев:3 обрез:2 покос:3 =косить:3 куст:3 сорняк:3 полив:3 =двор:1 =двора:1 =дворе:1 виноград:2',
+snow:'zapad:3 deszap:3 =nea:2 gheat:2 polei:2 =omat:3 '+
+ 'снег:3 снег_крыш:4 налед:3 =лед:2 =льда:2 уборка_снега:5 уборка_снег:5',
+clean:'curaten:3 =curat:1 menaj:3 covor:3 covoar:3 praf:2 murdar:2 spalat_geam:6 spalat_geamuri:6 spal_geam:6 dupa_renovare:4 dupa_constructie:4 canapea:1 '+
+ 'уборк:3 убрат:3 убор:2 чистк:1 =мыть:2 мойк:1 помыт:2 ковр:3 ковер:3 грязн:2 клининг:3 мойка_окон:6 помыть_окна:6 мыть_окна:6',
+furn:'mobil:3 dulap:3 =pat:2 =patul:2 =paturi:2 asambl:3 =montaj:1 comod:3 sifonier:3 =ikea:3 =jysk:3 scaun:2 =masa:1 bucatarie_mobil:4 '+
+ 'мебел:3 шкаф:3 кроват:3 сборк:2 собрат:3 комод:3 =диван:1 стол:1 кухн:1',
+other:'marunt:3 agat:3 tablou:2 polit:3 cornis:3 perdel:3 jaluzel:3 draperi:3 oglind:2 raft:2 gaur:2 bormasin:2 barbat_la_ora:6 televizor_pe_perete:5 suport:1 '+
+ 'муж_на_час:6 мастер_на_час:6 повес:3 полк:2 карниз:3 штор:3 жалюзи:3 зеркал:2 картин:2 мелк:2 просверл:2 дыр:2 кронштейн:2',
+sewer:'canaliz:3 desfund:4 infund:4 scurger:2 =fosa:3 =fose:3 vidanj:3 =miros:1 septic:3 nu_se_scurge:5 nu_scurge:5 '+
+ 'канализ:3 засор:4 прочист:3 септик:3 откачк:3 выгребн:3 =запах:1 не_уходит:4 не_уходит_вода:5',
+floor:'parchet:3 laminat:3 pardos:3 podea:3 linoleum:3 linol:3 =sapa:3 =sapa_de:3 scandur:2 dusumea:3 mochet:3 plint:3 scart:2 slefui:2 '+
+ 'паркет:3 ламинат:3 =пол:3 =пола:3 =полы:3 =полу:3 линолеум:3 стяжк:3 плинтус:3 скрип:2 доск:2 циклев:3 ковролин:3',
+drywall:'=gips:3 gipscarton:3 gips_carton:4 rigips:3 tavan:3 =perete:1 =pereti:1 =peretele:1 tencuial:2 glet:3 fisur:2 crapat:2 compartiment:2 tavan_intins:6 tavan_fals:6 '+
+ 'гипс:3 гкл:3 потол:3 стен:1 штукатур:2 шпакл:3 трещин:2 натяжн:3 перегородк:3',
+mason:'construct:3 construi:3 zidar:3 =zid:2 fundat:3 beton:3 =bca:3 caramid:3 anex:3 garaj:3 mansard:3 casa_noua:4 extind:2 =etaj:2 planseu:3 cofraj:3 demol:3 '+
+ 'строит:3 стройк:3 кладк:3 фундамент:3 бетон:3 кирпич:3 гараж:3 мансард:3 пристройк:3 дом_под_ключ:6 снос:3 демонтаж:2 опалубк:3',
+fence:'gard:3 =gardul:3 =garduri:3 poart:2 =porti:2 portit:3 =plasa:2 sipc:3 stalp:1 gard_metalic:4 '+
+ 'забор:3 ворот:2 калитк:3 сетк:2 рабиц:3 штакетник:3 профлист:2',
+weld:'sudur:3 sudor:3 =suda:3 =sudat:3 =sudeze:3 metal:2 =fier:2 confecti:2 grati:3 balustrad:3 copertin:3 foisor:3 fierar:3 inox:2 '+
+ 'свар:3 металл:2 решетк:3 перил:3 навес:3 беседк:3 кузн:2 ковк:3 нержав:2',
+paving:'pavaj:3 pavel:3 trotuar:3 =alee:3 =aleea:3 =alei:3 bordur:3 asfalt:3 pietris:2 =drum:2 parcare:2 '+
+ 'брусчатк:3 тротуарн_плитк:6 тротуар:3 дорожк:3 асфальт:3 бордюр:3 щебен:2 отмостк:3 парковк:2',
+solar:'solar:3 =panou:2 =panouri:2 fotovolt:3 invertor:3 acumulator:3 =baterii:1 energie:2 colector:2 '+
+ 'солнечн:3 панел:2 фотоэлектр:3 инвертор:3 аккумулятор:3 электростанц:2 энерги:2',
+well:'fantan:3 fintin:3 =pompa:3 =pompe:3 =pompei:3 =pompa_de_apa:4 foraj:3 =sonda:3 =sonde:3 hidrofor:3 =put:2 =putul:2 '+
+ 'колод:3 насос:3 скважин:3 бурени:3 бурит:3 гидрофор:3 гидроаккумулятор:3',
+cam:'=camera:1 =camere:2 =camerele:2 camere_video:5 video:3 supraveg:3 interfon:3 alarm:3 =wifi:3 =wi_fi:3 internet:3 router:3 =dvr:3 senzor:2 antena:2 '+
+ 'камер:2 видео:3 домофон:3 сигнализ:3 интернет:3 =wifi:3 роутер:3 наблюден:3',
+lock:'lacatus:3 =yala:3 =yale:3 =yala_de:3 lacat:3 =cheie:3 =cheia:3 =cheile:3 =cheii:3 =chei:3 blocat:2 incuiet:3 descui:3 butuc:3 cilindru:2 seif:3 ramas_afara:5 am_pierdut_cheia:6 '+
+ 'замок:3 замк:3 ключ:3 вскрыт:3 заблокир:2 захлопн:3 сейф:3 личинк:3 цилиндр:2 откры:1',
+move:'mutar:3 =mut:3 =muta:3 =mutat:3 =mutam:3 transport:3 hamal:3 camion:3 evacu:2 gunoi:3 moloz:3 =duba:2 furgon:2 deseu:2 '+
+ 'переезд:3 грузчик:3 перевоз:3 перевезт:3 грузов:3 вывоз:3 мусор:3 газел:2 доставк:1',
+appl:'electrocasnic:3 masina_de_spalat:7 masina_spalat:7 masina_de_spalat_vase:8 frigider:4 aragaz:2 cuptor:2 microunde:3 =boiler:2 =boilerul:2 televiz:2 uscator:3 stoarc:3 centrifug:3 congelator:3 =hota:2 aspirator:3 espressor:3 '+
+ 'стиральн:4 холодильн:3 =плита:1 духовк:3 микроволн:3 бойлер:2 техник:1 посудомо:3 морозил:3 сушил:3 отжим:3 пылесос:3 вытяжк:2 телевизор:2',
+tile:'faiant:3 gresi:3 =placi:2 =placa:1 teracot:3 rostu:3 mozaic:3 placare:3 =baie:1 =baia:1 =baii:1 '+
+ 'плитк:3 кафел:3 облицов:3 плиточ:3 затирк:3 =швы:2 ванн:1',
+facade:'fatad:3 termoizol:3 =izolare:2 izola:2 polistiren:3 =vata:2 vata_minerala:4 exterior:2 decorativ:2 anvelop:3 coaja:2 '+
+ 'фасад:3 утепл:3 пенопласт:3 минват:3 минерал:2 наружн:2 короед:3',
+gas:'=gaz:3 =gazul:3 =gaze:3 =gazului:3 aragaz:2 conect:1 =plita:2 conduct:1 =contor:1 miros_de_gaz:7 =miroase_a_gaz:7 butelie:3 gazific:3 '+
+ '=газ:3 =газа:3 =газу:3 =газом:3 газов:3 утечк:2 счетчик:1 запах_газ:7 баллон:2 газификац:3',
+pest:'dezinsect:3 derat:3 gandac:3 soarec:3 sobolan:3 plosnit:3 furnic:3 capus:3 viesp:3 tantar:3 =molii:3 =molie:3 insect:3 rozato:3 purici:3 '+
+ 'таракан:3 =мыши:3 =мышь:3 =мышей:3 крыс:3 клоп:3 муравь:3 клещ:3 =осы:3 осин:3 комар:3 =моль:3 насеком:3 грызун:3 блох:3 дезинсекц:3 дератиз:3 травл:2'
+};
+const SM=(()=>{
+  const nz=s=>s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/ş/g,'s').replace(/ţ/g,'t');
+  const tok=s=>nz(s).split(/[^a-z0-9а-я]+/).filter(Boolean);
+  /* distanta Damerau (OSA) */
+  const dl=(a,b)=>{const m=a.length,n=b.length;if(Math.abs(m-n)>2)return 9;const d=[];for(let i=0;i<=m;i++){d[i]=[i];}for(let j=0;j<=n;j++)d[0][j]=j;
+    for(let i=1;i<=m;i++)for(let j=1;j<=n;j++){const c=a[i-1]===b[j-1]?0:1;d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+c);if(i>1&&j>1&&a[i-1]===b[j-2]&&a[i-2]===b[j-1])d[i][j]=Math.min(d[i][j],d[i-2][j-2]+1)}return d[m][n]};
+  const E=[];/* {id,parts:[{s,ex}],w} */
+  for(const id in KW)KW[id].split(/\s+/).forEach(x=>{const[k,w]=x.split(':');const ex=k.startsWith('=');const parts=nz(k.replace(/^=/,'')).split('_').map(s=>({s,ex}));E.push({id,parts,w:+(w||2)})});
+  /* un cuvant se potriveste cu o cheie? 1 = sigur, 0.7 = cu greseala, 0 = nu */
+  const one=(t,p)=>{const s=p.s;
+    if(p.ex){if(t===s)return 1;return s.length>=5&&t.length>=4&&dl(t,s)<=1?.7:0}
+    if(t.startsWith(s))return 1;
+    if(s.length<5||t.length<4)return 0;
+    const lim=s.length>=9?2:1;let best=9;
+    for(let L=s.length-1;L<=s.length+1;L++){if(L>t.length)break;best=Math.min(best,dl(t.slice(0,L),s))}
+    return best<=lim?.7:0};
+  const STOP=new Set(['de','la','si','in','pe','cu','am','ai','ca','nu','se','sa','mi','ma','imi','meu','mea','e','este','sunt','un','o','din','care','ce','mai','tot','foarte','vreau','am','avem','trebuie','nevoie','и','в','на','с','у','не','что','мне','нужно','надо','очень','есть','как','это','по','из','за','от','для','меня','нас','мой','моя','spart','sparta','spargere','stricat','stricata','strica','rupt','rupta','merge','functioneaza','porneste','schimb','schimbat','schimba','reparat','repar','repara','reparatie','nou','noua','noi','urgent','casa','acasa','azi','maine','problema','ajutor','salut','buna','сломал','сломался','сломалась','сломан','не','работает','починить','поменять','заменить','новый','новая','срочно','дом','доме','помощь']);
+  const score=txt=>{const T=tok(txt);const S={};const why={};
+    E.forEach(e=>{const P=e.parts;if(P.length===1)return;
+      for(let i=0;i+P.length<=T.length;i++){let ok=1,f=1;for(let j=0;j<P.length;j++){const r=STOP.has(P[j].s)&&!STOP.has(T[i+j])?0:one(T[i+j],P[j]);if(!r){ok=0;break}f=Math.min(f,r)}
+        if(ok){S[e.id]=(S[e.id]||0)+e.w*f;(why[e.id]=why[e.id]||[]).push(P.map(p=>p.s).join(' '));break}}});
+    T.forEach(t=>{if(t.length<2||STOP.has(t))return;const got={};const hits=E.filter(e=>e.parts.length===1).map(e=>[e,one(t,e.parts[0])]).filter(x=>x[1]);const sure=hits.some(x=>x[1]===1);
+      hits.forEach(([e,r])=>{if(sure&&r<1)return;const v=e.w*r;if(!got[e.id]||v>got[e.id].v)got[e.id]={v,k:e.parts[0].s}});
+      for(const id in got){S[id]=(S[id]||0)+got[id].v;(why[id]=why[id]||[]).push(got[id].k)}});
+    return Object.keys(S).map(id=>({id,sc:Math.round(S[id]*10)/10,why:why[id]})).sort((a,b)=>b.sc-a.sc)};
+  /* rezultat: lista, plus daca primul e sigur */
+  const pick=txt=>{const r=score(txt).filter(o=>o.sc>=1.5);const sure=r.length&&r[0].sc>=2&&(!r[1]||r[0].sc>=r[1].sc*1.3);return{r,sure:!!sure}};
+  return{pick,score};
+})();
+
+const hRow=c=>`<button type="button" class="hdi" data-cat="${c.id}"><img src="img/${c.img}.jpg" alt="" width="40" height="40"><span><b>${esc(c[lang])}</b><small>${t('mN')(c.n)} · ${t('from')} ${psy(c.from)} ${t('lei')}</small></span>${I('chev')}</button>`;
+const dropH=q=>{const p=SM.pick(q),r=p.r.slice(0,3).map(o=>cats.find(c=>c.id===o.id)).filter(Boolean);
+  if(!r.length)return q.trim().length>=4?`<p class="hdh">${t('hqNo')}</p><button type="button" class="hdl" data-scroll="cats">${t('hqAll')} ${I('arrow')}</button>`:'';
+  return `<p class="hdh">${t('hqDet')}</p>${r.map(hRow).join('')}`};
+const resRow=p=>`<div class="rpr">${avH(p,40)}<div><b>${esc(p.n)}</b><small><span class="star">★</span> ${String(p.r).replace('.',',')} (${p.rv}) · ${t('from')} ${psy(p.p)} ${t('lei')}</small></div><a class="btn sm" href="tel:${intl(p.ph)}">${I('phone')}${t('callB')}</a></div>`;
+const resH=q=>{const p=SM.pick(q),r=p.r.map(o=>cats.find(c=>c.id===o.id)).filter(Boolean),w=S.town||'Chișinău';
+  if(!r.length)return `<div class="hres"><p class="rq">„${esc(q)}”</p><p>${t('hqNo')}</p><div class="rch">${cats.slice(0,8).map(c=>`<button type="button" data-cat="${c.id}">${esc(c[lang])}</button>`).join('')}</div></div>`;
+  const c=r[0],alt=p.sure?[]:r.slice(1,3);
+  return `<div class="hres"><p class="rq">„${esc(q)}”</p><p class="rh">${t('resH')(esc(c[lang]),esc(w.split(' – ')[0]))}</p><div class="rpros">${prosFor(c.id,w).sort((a,b)=>(b.c[0]===c.id)-(a.c[0]===c.id)).slice(0,3).map(resRow).join('')}</div>
+  <div class="rnav"><button class="btn nv" type="button" data-cat="${c.id}">${t('aiReq')} ${I('arrow')}</button><button class="btn ln" type="button" data-catlist="${c.id}">${t('resAll')(c.n)}</button></div>
+  ${alt.length?`<p class="ralt">${t('resAlt')} ${alt.map(o=>`<button type="button" data-cat="${o.id}">${esc(o[lang])}</button>`).join('')}</p>`:''}</div>`};
+let HQ=0;
+document.addEventListener('input',e=>{if(e.target.id!=='hq')return;clearTimeout(HQ);const v=e.target.value;HQ=setTimeout(()=>{const d=document.getElementById('hdrop');if(!d)return;const h=v.trim().length>=2?dropH(v):'';d.innerHTML=h;d.hidden=!h},120)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){const d=document.getElementById('hdrop');if(d)d.hidden=true}});
+document.addEventListener('click',e=>{const d=document.getElementById('hdrop');if(d&&!d.hidden&&!e.target.closest('#sbox'))d.hidden=true});
+document.addEventListener('change',e=>{if(e.target.id==='sLoc'&&S.hq){S.town=e.target.value||S.town;const h=document.getElementById('hres');if(h)h.innerHTML=resH(S.hq)}});
 /* DEMO: numar inexistent (in Moldova niciun numar nu incepe cu 0 dupa +373). Pune numerele reale cand le ai. */
 const intl=ph=>'+37300000000';
 let DM={t:0,ty:0,i:0,vis:false,io:null};
@@ -1160,7 +1299,7 @@ const opts=(key,list)=>`<div class="opts">${list.map((o,i)=>`<button class="opt"
 let lastPct=0;
 const step=(n,prev,body,to,extra='')=>`<div class="wrap page"><div class="ptop">${back(prev)}<p class="prog">${cat()[lang]} · ${t('step')(n,4)}</p></div><div class="bar"><i style="width:${lastPct}%" data-w="${n*25}"></i></div>${body}<p class="err" id="err" role="alert"></p><div class="nav"><button class="btn nv" type="button" data-next="${to}">${t('next')} ${I('arrow')}</button></div>${extra}<p class="ftrust">${I('shield')}${t('ftrust')}</p></div>`;
 const views={
-home:()=>{const g=S.grp||'all';return `<section class="hsearch"><div class="wrap hgrid"><div class="hin"><span class="heb">${I('shield')}${t('hEb')}</span><h1>${t('h1')}</h1><p class="sub">${t('sub')}</p><form class="sbox" id="sbox" novalidate><label class="sel scat"><span class="sic">${I('search')}</span><select id="sCat" aria-label="${t('sCatPh')}"><option value="">${t('sCatPh')}</option>${cats.map(c=>`<option value="${c.id}">${esc(c[lang])}</option>`).join('')}</select></label><label class="sel sloc"><span class="sic">${I('pin')}</span><select id="sLoc" aria-label="${t('locSel')}">${townOpts(S.town,'s')}</select></label><button class="btn" type="submit">${t('sGo')}</button></form><div class="hchips">${['plumb','elec','ac','reno','boiler'].map(id=>{const c=cats.find(x=>x.id===id);return c?`<button type="button" data-cat="${id}">${esc(c[lang])}</button>`:''}).join('')}</div><div class="htrust"><span>${I('lock')}${t('hLock')}</span><span>${I('check')}${t('hFree')}</span></div></div><div class="hpics" aria-hidden="true"><img src="img/instalator.jpg" alt="" width="600" height="450" fetchpriority="high"><img src="img/electrician.jpg" alt="" width="600" height="450"><img src="img/faianta.jpg" alt="" width="600" height="900"></div></div></section>
+home:()=>{const g=S.grp||'all';return `<section class="hsearch"><div class="wrap hgrid"><div class="hin"><span class="heb">${I('shield')}${t('hEb')}</span><h1>${t('h1')}</h1><p class="sub">${t('sub')}</p><form class="sbox" id="sbox" novalidate><label class="sin scat"><span class="sic">${I('search')}</span><input id="hq" type="text" autocomplete="off" enterkeyhint="search" placeholder="${t('hqPh')}" aria-label="${t('hqPh')}" value="${esc(S.hq||'')}"></label><label class="sel sloc"><span class="sic">${I('pin')}</span><select id="sLoc" aria-label="${t('locSel')}">${townOpts(S.town,'s')}</select></label><button class="btn" type="submit">${t('sGo')}</button><div class="hdrop" id="hdrop" hidden></div></form><div id="hres" aria-live="polite">${S.hq?resH(S.hq):''}</div><div class="hchips">${['plumb','elec','ac','reno','boiler'].map(id=>{const c=cats.find(x=>x.id===id);return c?`<button type="button" data-cat="${id}">${esc(c[lang])}</button>`:''}).join('')}</div><div class="htrust"><span>${I('lock')}${t('hLock')}</span><span>${I('check')}${t('hFree')}</span></div></div><div class="hpics" aria-hidden="true"><img src="img/instalator.jpg" alt="" width="600" height="450" fetchpriority="high"><img src="img/electrician.jpg" alt="" width="600" height="450"><img src="img/faianta.jpg" alt="" width="600" height="900"></div></div></section>
 <section class="svc" id="cats"><div class="wrap"><h2>${t('popH')}</h2>
 <div class="gchips" role="group" aria-label="${t('grpL')}">${Object.keys(GI).map(k=>`<button class="gchip" type="button" data-grp="${k}" aria-pressed="${g===k}">${I(GI[k])}${t('grp')[k]}</button>`).join('')}</div>
 <div id="cwrap">${gCards(g)}</div></div></section>
