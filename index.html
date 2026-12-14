@@ -976,17 +976,47 @@ html,body{overflow-x:clip}
 .ppg .ppcb{background:var(--yel)!important;color:var(--navy)!important;border:0!important;font-weight:700}
 @media(max-width:980px){.ppg .ppben{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:700px){.ppg .ppben,.ppg .ppst{grid-template-columns:minmax(0,1fr)}.ppg .ppben{gap:10px}.ppg .ppben li{display:flex;gap:14px;padding:14px}.ppg .ppben .ppi{margin:0;flex:none}.ppg .mfr1{padding:18px}.ppg .mleft{padding:12px 18px;font-size:1rem}.ppg .ppcta .ppw{flex-direction:column;align-items:flex-start}.ppg .ppcb{width:100%;justify-content:center}}
+/* v11: meniu sus + footer compact */
+header{position:sticky}
+.hlinks{display:flex;align-items:center;gap:4px;margin-left:24px}
+.hlinks button{all:unset;cursor:pointer;padding:8px 12px;border-radius:8px;font-size:.93rem;font-weight:500;color:#334155}
+.hlinks button:hover{background:#f1f4f7;color:var(--navy)}
+.hlinks button:focus-visible,.mbtn:focus-visible,.mpanel button:focus-visible,.mpanel a:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+.mbtn{all:unset;display:none;cursor:pointer;width:40px;height:40px;border-radius:9px;border:1px solid #d5dae0;place-items:center;box-sizing:border-box}
+.mbtn .mbi{display:grid;gap:4px;width:18px}.mbtn .mbi i{display:block;height:2px;border-radius:2px;background:var(--navy);transition:transform .2s,opacity .2s}
+.mbtn[aria-expanded="true"] .mbi i:nth-child(1){transform:translateY(6px) rotate(45deg)}.mbtn[aria-expanded="true"] .mbi i:nth-child(2){opacity:0}.mbtn[aria-expanded="true"] .mbi i:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
+.mpanel{position:absolute;left:0;right:0;top:100%;background:#fff;border-bottom:1px solid var(--line);box-shadow:0 18px 30px -18px rgb(11 37 64/.35);max-height:calc(100vh - 90px);overflow:auto}
+.mpanel .wrap{display:grid;gap:4px;padding-block:8px 18px}
+.mpanel .mgrp{display:flex;flex-direction:column;padding:10px 0;border-bottom:1px solid #eef1f4}.mpanel .mgrp:last-child{border-bottom:0}
+.mpanel .mgrp p{margin:0 0 4px;font-size:.75rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#7a8696}
+.mpanel button,.mpanel a{all:unset;cursor:pointer;padding:11px 0;font-size:1.02rem;font-weight:600;color:var(--ink)}
+@media(max-width:899px){.hlinks{display:none}.mbtn{display:grid}}
+@media(min-width:900px){.mpanel{display:none!important}}
+#foot{font-size:.88rem}
+#foot .fs1{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 28px;padding-block:28px 18px}
+#foot .flogo{color:#fff;font-size:1.05rem}
+#foot .flinks{display:flex;flex-wrap:wrap;gap:4px 22px}
+#foot .flinks button,#foot .fs2 button,#foot .fs2 a{all:unset;cursor:pointer;color:#c9d6e6;min-height:32px!important;display:inline-flex;align-items:center}
+#foot .flinks button:hover,#foot .fs2 button:hover,#foot .fs2 a:hover{color:#fff;text-decoration:underline;text-underline-offset:3px}
+#foot .fs2{display:flex;flex-wrap:wrap;align-items:center;gap:2px 20px;border-top:1px solid #1f3a5c;padding-block:12px;font-size:.82rem;color:#8ea3bd}
+#foot .fs2 button,#foot .fs2 a{color:#8ea3bd}
+#foot .fnote{margin:0 auto;padding-block:0 18px;font-size:.78rem;color:#7387a0}
+@media(max-width:620px){#foot .fs1{flex-direction:column;align-items:flex-start}#foot .flinks{display:grid;grid-template-columns:1fr 1fr;gap:0 16px;width:100%}#foot .fs2{gap:0 16px}}
+header .mpanel [data-go=pro]{border:0!important;background:none!important;padding:11px 0!important;min-height:0!important;font-size:1.02rem!important;font-weight:600!important;border-radius:0!important;color:var(--ink)!important}
+@media(max-width:599px){#nPro{display:none!important}}
 </style>
 </head>
 <body>
 <div class="demo">DEMO</div>
 <header><div class="wrap">
   <button class="logo" id="home" type="button"><span class="mk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11 12 4l9 7"/><path d="M5.5 9.5V20h13V9.5"/><path d="m9.5 14.5 2 2 3.5-4"/></svg></span><span>Specialistul<span class="tld">.md</span></span></button>
+  <nav class="hlinks" id="hlinks" aria-label="Meniu"></nav>
   <nav class="hnav">
     <button class="hbtn" type="button" id="nPro">Sunt meșter</button>
     <div class="lng" role="group" aria-label="Limba / Язык"><button type="button" id="ro" aria-pressed="true">RO</button><button type="button" id="ru" aria-pressed="false">RU</button></div>
+    <button class="mbtn" type="button" id="mbtn" aria-expanded="false" aria-controls="mpanel" aria-label="Meniu"><span class="mbi" aria-hidden="true"><i></i><i></i><i></i></span></button>
   </nav>
-</div></header>
+</div><div class="mpanel" id="mpanel" hidden></div></header>
 <main id="app" aria-live="polite"></main>
 <div id="lb" hidden><button type="button" class="lbx" data-lbc aria-label="Închide">×</button><button type="button" class="lbn lbp" data-lbs="-1" aria-label="Înapoi">‹</button><img alt=""><button type="button" class="lbn" data-lbs="1" aria-label="Înainte">›</button><p></p></div>
 <footer id="foot"></footer>
@@ -1020,7 +1050,7 @@ const plansH=()=>{const y=S.bill==='y',Y=t('plansY');return `<div class="plans">
 const I=k=>`<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${P[k]||P.other}</svg>`;
 
 const T={
-ro:{billL:'Cum plătești',billM:'Lunar',billY:'Anual',billTag:'2 luni gratis',plansY:[['333 lei','pe lună, plătit o dată pe an: 3.990 lei','Economisești 798 lei pe an'],['583 lei','pe lună, TVA inclus, plătit o dată pe an: 6.990 lei','Economisești 1.398 lei pe an'],['1.166 lei','pe lună, TVA inclus, plătit o dată pe an: 13.990 lei','Economisești 2.798 lei pe an']],askQ:'Descrie lucrarea',askL:'Ce trebuie făcut? Scrie cu cuvintele tale.',askPh:'De ex.: vreau să montez o ușă la balcon și să repar pragul',askTop:'Cerere de ofertă',errTxt:'Scrie pe scurt ce lucrare ai.',mfH:'Primele 3 luni sunt gratuite',mfP:'Te înscrii azi și nu plătești nimic 3 luni. Primești cereri de la clienți încă din prima lună, iar abonamentul începe abia din luna a 4-a.',mkH:'Noi aducem clienții. Tu faci lucrarea.',mkP:'Avem o echipă de marketing care face reclamă în fiecare zi, pe internet și pe rețelele sociale. Așa ajungem la foarte mulți oameni cu casă sau apartament din toată Moldova, care caută exact meseria ta.',mkL:['Reclama o plătim noi, nu tu','Oameni din localitățile alese de tine','Tu doar răspunzi la telefon'],pFree:'Primele 3 luni: 0 lei',pAfter:' (din luna a 4-a)',planBR:'Încep gratuit cu PRO',pHeroB:'Vezi abonamentele',pSub:'Plătești o sumă fixă pe lună, fără comision. Clienții din zona ta te sună direct.',pChips:['Sumă fixă pe lună, fără comision','Cereri direct pe telefon','Clienți doar din zona ta'],
+ro:{billL:'Cum plătești',billM:'Lunar',billY:'Anual',billTag:'2 luni gratis',plansY:[['333 lei','pe lună, plătit o dată pe an: 3.990 lei','Economisești 798 lei pe an'],['583 lei','pe lună, TVA inclus, plătit o dată pe an: 6.990 lei','Economisești 1.398 lei pe an'],['1.166 lei','pe lună, TVA inclus, plătit o dată pe an: 13.990 lei','Economisești 2.798 lei pe an']],askQ:'Descrie lucrarea',askL:'Ce trebuie făcut? Scrie cu cuvintele tale.',askPh:'De ex.: vreau să montez o ușă la balcon și să repar pragul',askTop:'Cerere de ofertă',errTxt:'Scrie pe scurt ce lucrare ai.',mSvc:'Servicii',mMenu:'Meniu',mfH:'Primele 3 luni sunt gratuite',mfP:'Te înscrii azi și nu plătești nimic 3 luni. Primești cereri de la clienți încă din prima lună, iar abonamentul începe abia din luna a 4-a.',mkH:'Noi aducem clienții. Tu faci lucrarea.',mkP:'Avem o echipă de marketing care face reclamă în fiecare zi, pe internet și pe rețelele sociale. Așa ajungem la foarte mulți oameni cu casă sau apartament din toată Moldova, care caută exact meseria ta.',mkL:['Reclama o plătim noi, nu tu','Oameni din localitățile alese de tine','Tu doar răspunzi la telefon'],pFree:'Primele 3 luni: 0 lei',pAfter:' (din luna a 4-a)',planBR:'Încep gratuit cu PRO',pHeroB:'Vezi abonamentele',pSub:'Plătești o sumă fixă pe lună, fără comision. Clienții din zona ta te sună direct.',pChips:['Sumă fixă pe lună, fără comision','Cereri direct pe telefon','Clienți doar din zona ta'],
 pBenH:'De ce meșterii aleg Specialistul.md',pBenP:'Noi aducem clienții. Tu te ocupi de ce știi mai bine: lucrarea.',
 pBen:[['coin','Sumă fixă, oricâte lucrări','Primești și o mie de lucrări, plătești tot 399 lei.'],['users','Clienți din zona ta','Doar lucrările și localitățile alese de tine.'],['phone','Cereri direct pe telefon','Lucrarea, adresa și numărul clientului, într-un mesaj.'],['shield','Profil verificat','Poze, păreri și semnul „Meșter verificat”. Clienții te sună primul.']],
 pStepsH:'Cum începi',pSteps:[['Te înscrii','Serviciile, zona și câteva poze. 5 minute.'],['Te verificăm','Actele și lucrările, în câteva ore.'],['Primești clienți','Cererile vin direct pe telefon.']],
@@ -1062,7 +1092,7 @@ proH:'Tu lucrezi. Noi îți umplem agenda cu clienți.',proP:'Cereri noi din zon
 plans:[['Meșter PRO','399 lei','pe lună',['Cereri nelimitate','Semnul „Meșter verificat”','Primul în listă în zona ta','Profil cu poze']],['Firmă','699 lei','pe lună, TVA inclus',['Tot ce are Meșter PRO','Până la 5 tipuri de servicii','3 conturi pentru echipă','Galerie cu lucrări']],['Firmă Plus','1.399 lei','pe lună, TVA inclus',['Tot ce are Firmă','Primești întâi cererile mari','Promovare pe sezon','Om de legătură dedicat']]],
 popular:'Cel mai ales',planB:'Aleg acest plan',proSentH:'Gata, ești înscris!',proSent:'Te sunăm în câteva ore ca să verificăm actele și să-ți facem profilul. Primele 3 luni sunt gratuite.',proSub:'Întrebări? 022 555 555 · info@specialistul.md'
 },
-ru:{billL:'Как платить',billM:'Помесячно',billY:'За год',billTag:'2 мес. бесплатно',plansY:[['333 лей','в месяц при оплате за год: 3 990 лей','Экономия 798 лей в год'],['583 лей','в месяц, с НДС, при оплате за год: 6 990 лей','Экономия 1 398 лей в год'],['1 166 лей','в месяц, с НДС, при оплате за год: 13 990 лей','Экономия 2 798 лей в год']],askQ:'Опишите работу',askL:'Что нужно сделать? Напишите своими словами.',askPh:'Напр.: нужно установить балконную дверь и починить порог',askTop:'Запрос предложений',errTxt:'Коротко опишите, какая работа нужна.',mfH:'Первые 3 месяца бесплатно',mfP:'Регистрируетесь сегодня и 3 месяца ничего не платите. Заявки от клиентов приходят уже в первый месяц, а подписка начинается только с 4-го месяца.',mkH:'Мы приводим клиентов. Вы делаете работу.',mkP:'У нас есть команда маркетинга, которая каждый день размещает рекламу в интернете и соцсетях. Так мы доходим до очень многих владельцев домов и квартир по всей Молдове, которым нужна именно ваша работа.',mkL:['Рекламу оплачиваем мы, а не вы','Люди из выбранных вами населённых пунктов','Вам остаётся только отвечать на звонки'],pFree:'Первые 3 месяца: 0 лей',pAfter:' (с 4-го месяца)',planBR:'Начать бесплатно с PRO',pHeroB:'Смотреть тарифы',pSub:'Фиксированная сумма в месяц, без комиссии. Клиенты из вашего района звонят напрямую.',pChips:['Фиксированная сумма, без комиссии','Заявки прямо на телефон','Клиенты только из вашего района'],
+ru:{billL:'Как платить',billM:'Помесячно',billY:'За год',billTag:'2 мес. бесплатно',plansY:[['333 лей','в месяц при оплате за год: 3 990 лей','Экономия 798 лей в год'],['583 лей','в месяц, с НДС, при оплате за год: 6 990 лей','Экономия 1 398 лей в год'],['1 166 лей','в месяц, с НДС, при оплате за год: 13 990 лей','Экономия 2 798 лей в год']],askQ:'Опишите работу',askL:'Что нужно сделать? Напишите своими словами.',askPh:'Напр.: нужно установить балконную дверь и починить порог',askTop:'Запрос предложений',errTxt:'Коротко опишите, какая работа нужна.',mSvc:'Услуги',mMenu:'Меню',mfH:'Первые 3 месяца бесплатно',mfP:'Регистрируетесь сегодня и 3 месяца ничего не платите. Заявки от клиентов приходят уже в первый месяц, а подписка начинается только с 4-го месяца.',mkH:'Мы приводим клиентов. Вы делаете работу.',mkP:'У нас есть команда маркетинга, которая каждый день размещает рекламу в интернете и соцсетях. Так мы доходим до очень многих владельцев домов и квартир по всей Молдове, которым нужна именно ваша работа.',mkL:['Рекламу оплачиваем мы, а не вы','Люди из выбранных вами населённых пунктов','Вам остаётся только отвечать на звонки'],pFree:'Первые 3 месяца: 0 лей',pAfter:' (с 4-го месяца)',planBR:'Начать бесплатно с PRO',pHeroB:'Смотреть тарифы',pSub:'Фиксированная сумма в месяц, без комиссии. Клиенты из вашего района звонят напрямую.',pChips:['Фиксированная сумма, без комиссии','Заявки прямо на телефон','Клиенты только из вашего района'],
 pBenH:'Почему мастера выбирают Specialistul.md',pBenP:'Мы приводим клиентов. Вы делаете то, что умеете лучше всего: работу.',
 pBen:[['coin','Фиксированная сумма','Хоть тысяча заказов — платите всё те же 399 лей.'],['users','Клиенты из вашего района','Только выбранные вами работы и населённые пункты.'],['phone','Заявки прямо на телефон','Работа, адрес и номер клиента в одном сообщении.'],['shield','Проверенный профиль','Фото, отзывы и значок «Проверенный мастер». Вам звонят первыми.']],
 pStepsH:'Как начать',pSteps:[['Регистрируетесь','Услуги, район и несколько фото. 5 минут.'],['Мы проверяем','Документы и работы, за несколько часов.'],['Получаете клиентов','Заявки приходят прямо на телефон.']],
@@ -1477,12 +1507,12 @@ const render=(anim)=>{
   document.documentElement.lang=lang;
   document.title=(S.v==='home'?'':S.v==='doc'?(t('dT')[S.doc]+' · '):(S.cat&&S.v!=='pro'?cat()[lang]+' · ':''))+'Specialistul.md';
   document.getElementById('nPro').textContent=t('nPro');
-  const fl=(k,txt)=>`<button type="button" data-doc="${k}">${txt}</button>`;
-  document.getElementById('foot').innerHTML=`<div class="wrap fgrid"><div class="fcol fmain"><b class="flogo">Specialistul<span>.md</span></b><p>${t('fAbout')}</p><a class="fig" href="https://www.instagram.com/specialistul.md/" target="_blank" rel="noopener">${I('insta')}@specialistul.md</a></div>
-<div class="fcol"><h4>${t('fCli')}</h4><button type="button" data-fhome="cats">${t('fAll')}</button><button type="button" data-fhome="how">${t('nHow')}</button>${fl('about',t('dT').about)}</div>
-<div class="fcol"><h4>${t('fPro')}</h4><button type="button" data-go="pro">${t('nPro')}</button><button type="button" data-fpro="1">${t('fPlans')}</button></div>
-<div class="fcol"><h4>${t('fCon')}</h4><a href="mailto:${MAIL}">${I('mail')}${MAIL}</a><a href="https://www.instagram.com/specialistul.md/" target="_blank" rel="noopener">${I('insta')}Instagram</a>${fl('contact',t('fWrite'))}</div></div>
-<div class="wrap fbot"><span>© ${new Date().getFullYear()} Specialistul.md. ${t('fRights')}</span><span class="flegal">${fl('terms',t('dT').terms)}${fl('privacy',t('dT').privacy)}${fl('cookies',t('dT').cookies)}</span><span class="fnote">${t('fNote')}</span></div>`;
+  const NAVL=()=>`<button type="button" data-fhome="cats">${t('fAll')}</button><button type="button" data-fhome="how">${t('nHow')}</button>${fl('about',t('dT').about)}<button type="button" data-go="pro">${t('nPro')}</button><button type="button" data-fpro="1">${t('fPlans')}</button>${fl('contact',t('fWrite'))}`;
+const fl=(k,txt)=>`<button type="button" data-doc="${k}">${txt}</button>`;
+  document.getElementById('foot').innerHTML=`<div class="wrap fs1"><b class="flogo">Specialistul<span>.md</span></b><nav class="flinks">${NAVL()}</nav></div><div class="wrap fs2"><span>© ${new Date().getFullYear()} Specialistul.md</span>${fl('terms',t('dT').terms)}${fl('privacy',t('dT').privacy)}${fl('cookies',t('dT').cookies)}<a href="mailto:${MAIL}">${MAIL}</a><a href="https://www.instagram.com/specialistul.md/" target="_blank" rel="noopener">Instagram</a></div><p class="wrap fnote">${t('fNote')}</p>`;
+  document.getElementById('hlinks').innerHTML=`<button type="button" data-fhome="cats">${t('mSvc')}</button><button type="button" data-fhome="how">${t('nHow')}</button>${fl('about',t('dT').about)}`;
+  document.getElementById('mpanel').innerHTML=`<div class="wrap"><div class="mgrp"><p>${t('fCli')}</p><button type="button" data-fhome="cats">${t('fAll')}</button><button type="button" data-fhome="how">${t('nHow')}</button>${fl('about',t('dT').about)}</div><div class="mgrp"><p>${t('fPro')}</p><button type="button" data-go="pro">${t('nPro')}</button><button type="button" data-fpro="1">${t('fPlans')}</button></div><div class="mgrp"><p>${t('fCon')}</p>${fl('contact',t('fWrite'))}<a href="mailto:${MAIL}">${MAIL}</a></div></div>`;
+  document.getElementById('mbtn').setAttribute('aria-label',t('mMenu'));
   document.getElementById('ro').setAttribute('aria-pressed',lang==='ro');
   document.getElementById('ru').setAttribute('aria-pressed',lang==='ru');
   bindSearch();bindTown();reveal();
@@ -1557,6 +1587,9 @@ const valid=n=>{
 document.addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b)return;
   const d=b.dataset;
+  const mp=document.getElementById('mpanel'),mb=document.getElementById('mbtn');
+  if(b.id==='mbtn'){const o=mp.hidden;mp.hidden=!o;mb.setAttribute('aria-expanded',o);return}
+  if(mp&&!mp.hidden){mp.hidden=true;mb.setAttribute('aria-expanded','false')}
   if(b.id==='home'){S={town:S.town};return go('home')}
   if(b.id==='nPro')return go('pro');
   if(b.id==='nHow'){if(S.v!=='home')return go('home','how');document.getElementById('how').scrollIntoView();return}
@@ -1588,6 +1621,8 @@ if(d.cat)return openCat(d.cat,!!b.closest('.ai'));
   if(d.lbc!==undefined){lbClose();return}
   if(d.plan!==undefined)return openSgn(+d.plan);
 });
+document.addEventListener('click',e=>{const mp=document.getElementById('mpanel');if(mp&&!mp.hidden&&!e.target.closest('header')){mp.hidden=true;document.getElementById('mbtn').setAttribute('aria-expanded','false')}});
+document.addEventListener('keydown',e=>{const mp=document.getElementById('mpanel');if(e.key==='Escape'&&mp&&!mp.hidden){mp.hidden=true;const b=document.getElementById('mbtn');b.setAttribute('aria-expanded','false');b.focus()}});
 render(true);
 }
 </script>
