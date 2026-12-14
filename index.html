@@ -708,16 +708,6 @@ main.flow .bar{height:4px}
 .whyl .ic .i{width:26px;height:26px}
 .whyl h3{font-weight:600}
 .whyl p{color:var(--mute)}
-/* banda pentru mesteri: deschisa, simpla */
-.proband{background:var(--alt)!important;color:var(--ink)!important;padding-block:clamp(40px,7vw,72px)}
-.proband h2{color:var(--ink)!important;font-weight:600}
-.proband p{color:var(--mute)!important}
-.proband .btn{background:var(--navy);color:#fff}
-/* subsol deschis */
-footer{background:#fff!important;color:var(--mute)!important;border-top:1px solid var(--line)!important}
-footer a,footer button{color:var(--ink)!important}
-footer h3,footer h4,footer b,footer strong{color:var(--ink)!important}
-footer .tld{color:var(--mute)!important}
 /* lista: mai putin zgomot */
 .lf>span{display:none}
 .offer .btn{background:#fff!important;border:1px solid var(--ink)!important;color:var(--ink)!important}
@@ -762,6 +752,50 @@ footer .tld{color:var(--mute)!important}
 .plans{grid-template-columns:minmax(0,1fr)!important}
 .plan:nth-child(3){grid-column:auto!important}
 }
+
+/* ===== v6: culoare peste stilul aerisit ===== */
+:root{--warm:#f7f3ec}
+h1,h2{font-weight:800!important;color:var(--navy)}
+/* hero galben */
+.hsearch{background:var(--yel)!important}
+.hsearch h1{color:var(--navy)!important;font-weight:800!important;letter-spacing:-.035em}
+.hsearch .sub{color:var(--navy)!important;opacity:.85;font-weight:500}
+.hsearch .sbox{background:linear-gradient(#fff,#fff) padding-box,conic-gradient(from var(--ang),var(--navy) 0deg,var(--navy) 250deg,#fff 300deg,var(--navy) 360deg) border-box!important;box-shadow:0 18px 40px -22px rgb(17 45 78/.55)!important}
+.hlock,.hstats span{color:var(--navy)!important;opacity:.8}
+.hstats b{color:var(--navy)!important;font-weight:800}
+.hcue{color:var(--navy)!important;opacity:.6}
+/* servicii */
+.gchip[aria-pressed=true]{color:var(--navy)!important}
+.gchip::after{background:var(--yel)!important;height:4px!important}
+.gchip .i{color:var(--navy)}
+.card .tx small{display:block!important;color:var(--yel)!important;font-weight:700}
+.moreb{background:var(--navy)!important;color:#fff!important;border:0!important}
+/* cum functioneaza: cald, cu cercuri galbene */
+.how2{background:var(--warm)!important;border-top:0!important}
+.hsteps .n{width:44px!important;height:44px!important;border-radius:50%!important;background:var(--yel)!important;color:var(--navy)!important;font-size:1.1rem!important;font-weight:800!important;margin-bottom:12px!important}
+.hsteps .n::before{content:none!important}
+.hsteps li h3,.whyl h3,.plist h3{color:var(--navy);font-weight:700!important}
+/* de ce: iconite in cercuri galbene */
+.whyl .ic,.plist>li>.i{display:inline-flex!important;align-items:center;justify-content:center;width:48px!important;height:48px!important;border-radius:14px!important;background:#fff3cf!important;color:var(--navy)!important;padding:12px!important;margin-bottom:12px!important;box-sizing:border-box}
+.whyl .ic .i{width:24px;height:24px}
+/* lista */
+.offer .btn{background:var(--yel)!important;border:0!important;color:var(--navy)!important}
+.pro .q{background:var(--warm)!important;padding:8px 12px!important;border-radius:10px!important;font-style:normal!important;color:var(--ink)!important}
+.pros .pro .ptop2 h3::before{color:var(--mute)}
+.sortp[aria-pressed=true]{background:var(--navy)!important;border-color:var(--navy)!important;color:#fff!important}
+/* pagina pentru mesteri */
+.phero{background:var(--yel)!important}
+.phero h1{color:var(--navy)!important}
+.phero .psub,.phero p,.phero .eyb{color:var(--navy)!important;opacity:.85}
+.gdot{background:#11703f}
+.plan.rec{border:2px solid var(--navy)!important;background:#fffaf0!important}
+.plan .tag{background:var(--yel)!important;color:var(--navy)!important}
+.plan .pr{color:var(--navy)!important}
+.plan li .i{color:#1f9d55!important}
+.pben{background:var(--warm)!important;border-top:0!important}
+.psteps{border-top:0!important}
+.pfaq{background:var(--warm)!important;border-top:0!important}
+.pfaq summary{color:var(--navy)}
 </style>
 </head>
 <body>
