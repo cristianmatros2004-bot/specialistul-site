@@ -836,7 +836,8 @@ const aiHtml=q=>{const r=aiPick(q),w=S.town||'Chișinău';let h=`<div class="ai"
   <div class="nav"><button class="btn" type="button" data-cat="${c.id}">${t('aiReq')} ${I('arrow')}</button><button class="btn ln" type="button" data-catlist="${c.id}">${t('aiAll')(c.n)}</button></div>`;
   const alt=r.slice(1,3).filter(o=>o.sc*4>=r[0].sc*3);if(alt.length)h+=`<p class="alt2">${t('aiAlt')} ${alt.map(o=>`<button type="button" class="chipb" data-cat="${o.c.id}">${o.c[lang]}</button>`).join('')}</p>`}
   return h+'</div></div></div>'};
-const intl=ph=>'+373'+ph.replace(/\D/g,'').replace(/^0/,'');
+/* DEMO: numar inexistent (in Moldova niciun numar nu incepe cu 0 dupa +373). Pune numerele reale cand le ai. */
+const intl=ph=>'+37300000000';
 const proRow=p=>`<article class="pro"><div class="ptop2">${avH(p,46)}<div><h3>${esc(p.n)} <span class="vf" title="${t('ver')}">${I('shield')}<span>${t('ver')}</span></span></h3><p class="m"><span class="star">★</span> <b>${String(p.r).replace('.',',')}</b> (${p.rv} ${t('rev')}) · ${p.j} ${t('jobs')}</p></div></div>
 <div class="pw">${p.w.map((f,k)=>`<button type="button" data-lb="${p.w.join(',')}" data-k="${k}" aria-label="${t('wkL')}"><img class="lz" src="img/lucrari/t/${f}.jpg" alt="" loading="lazy" decoding="async" width="240" height="180"></button>`).join('')}</div><div class="zp"><p class="z">${I('pin')}${esc(p.z)}</p><p class="pp">${t('from')} <b>${psy(p.p)} ${t('lei')}</b></p></div>
 <div class="pa"><a class="btn nv" href="tel:${intl(p.ph)}">${I('phone')}${t('callB')}</a><a class="btn ln" href="viber://chat?number=${encodeURIComponent(intl(p.ph))}">${t('viber')}</a></div></article>`;
