@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" as="image" href="img/hero-1200.jpg?v=6" imagesrcset="img/hero-800.jpg?v=6 800w, img/hero-1200.jpg?v=6 1200w, img/hero.jpg?v=6 1600w" imagesizes="(max-width:760px) 92vw, 46vw" fetchpriority="high">
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700;6..12,800;6..12,900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700;6..12,800;6..12,900&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light;--navy:#112d4e;--navy2:#0b1f38;--yel:#ffc629;--yelh:#f2b600;--ink:#14213d;--mute:#5b6474;--line:#e3e6eb;--alt:#f4f6f9;--blue:#1d5fbf;--sel:#eaf1fb;--ok:#14804a;--err:#c0281b}
 *{box-sizing:border-box;min-width:0}
@@ -228,7 +228,7 @@ dialog[open]{animation:pop .25s cubic-bezier(.2,.7,.2,1)}dialog[open]::backdrop{
 .alt{margin:26px 0 0;color:var(--mute);border-top:1px solid var(--line);padding-top:14px}
 .sum .linkb{font-size:.95rem;grid-column:2;grid-row:1/3}.sum dt{grid-column:1;font-size:.92rem}.sum dd{grid-column:1;font-size:1.08rem}
 #cats h2{margin-bottom:.8em}
-h1,h2,.stmt p{font-family:Fraunces,Georgia,"Times New Roman",serif;font-weight:600;letter-spacing:-.015em}
+h1,h2,.stmt p{font-family:"Nunito Sans",system-ui,sans-serif;font-weight:900;letter-spacing:-.025em}
 .hero2{padding:0}.hero2>.wrap{max-width:none;padding:0}
 .hero2 .frame{position:relative;overflow:hidden;min-height:600px;display:flex;align-items:flex-end;color:#fff;background:var(--navy)}
 .hero2 .frame>img{position:absolute;top:0;right:0;width:62%;height:100%;object-fit:cover;object-position:center 50%}
@@ -549,6 +549,21 @@ a.btn{text-decoration:none}
 .hph{aspect-ratio:16/10;border-radius:20px}
 .hph img{height:100%;object-position:45% 60%}
 }
+.pro .bdg{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0}
+.bdg span{display:inline-flex;align-items:center;gap:5px;font-size:.78rem;font-weight:800;padding:4px 9px;border-radius:999px;line-height:1.2}
+.bdg .i{width:14px;height:14px}
+.b-on{background:#e6f6ec;color:#11703f}.b-on i{width:7px;height:7px;border-radius:50%;background:#1fa35a;box-shadow:0 0 0 3px rgb(31 163 90/.2)}
+.b-fast{background:#fff3d1;color:#7a5200}
+.b-ver{background:#e8eef7;color:var(--navy)}
+.pro .q{margin:2px 0;background:var(--alt);border-radius:10px;padding:8px 12px;font-size:.88rem;line-height:1.4;color:var(--ink)}
+.pro .q{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:6px 10px;font-size:.85rem}
+.pro .q cite{font-style:normal;font-weight:800;color:var(--mute)}
+.pro .pa{grid-template-columns:1fr 1fr auto}
+.pro .pa .wkb{width:46px;padding:0}
+.pro .pa .wkb .i{width:20px;height:20px}
+.pro{gap:5px}
+.wkl{display:inline-flex;align-items:center;gap:6px;align-self:flex-start;background:none;border:0;padding:2px 0;color:var(--navy);font-weight:800;font-size:.88rem;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.wkl .i{width:16px;height:16px}
 </style>
 </head>
 <body>
@@ -567,7 +582,7 @@ a.btn{text-decoration:none}
 <dialog id="dlg"><span class="dic" id="dlgIc"></span><h3 id="dlgH"></h3><p id="dlgTop"></p><p class="num" id="dlgNum"></p><p id="dlgSub" class="mute"></p><button class="btn nv wide" id="dlgOk" type="button">OK</button></dialog>
 <script>
 {
-const P={
+const P={clock:`<circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>`,
 plumb:'<path d="M4 9h8a3 3 0 0 1 3 3v1h3a2 2 0 0 1 2 2v1"/><path d="M4 6v6"/><path d="M8 6V3h4"/><path d="M20 19.5c0 1-.7 1.5-1.5 1.5S17 20.5 17 19.5s1.5-2.5 1.5-2.5S20 18.5 20 19.5z"/>',
 boiler:'<rect x="5" y="3" width="14" height="15" rx="2"/><path d="M8 18v3M16 18v3M12 18v3"/><path d="M12 7.5c1.5 1.7 2 2.8 2 3.8a2 2 0 0 1-4 0c0-1 .5-2.1 2-3.8z"/>',
 roof:'<path d="M2 12 12 4l10 8"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/>',
@@ -624,7 +639,7 @@ ftrust:'Gratuit și fără cont. Numărul îl văd doar meșterii care îți tri
 sumH:'Verifică cererea',sumP:'Dacă totul este corect, apasă „Trimit cererea”.',
 sCat:'Serviciul',sWhat:'Lucrarea',sWhere:'Unde',sWhen:'Când',sPhone:'Telefon',
 doneH:'Cererea a fost trimisă',doneP:'Meșterii din zona ta au primit cererea și îți trimit prețul lor. Compară ofertele și alege-o pe cea mai bună.',doneP2:'Meșterii care au primit cererea',newReq:'Fac altă cerere',
-ver:'Meșter verificat',rev:'păreri',jobs:'lucrări',callB:'Sun',viber:'Viber',
+ver:'Verificat',bOn:'Disponibil azi',bFast:'Răspunde rapid',wkSee:n=>`Vezi ${n} lucrări`,qs:['A venit în aceeași zi. Recomand!','Prețul exact cum a zis.','Serios și foarte curat.','Rapid și fără bătăi de cap.','Punctual și politicos.'],qn:['Ana','Victor','Elena','Sergiu','Maria','Andrei','Natalia'],rev:'păreri',jobs:'lucrări',callB:'Sun',viber:'Viber',
 dlgCall:'Sună la acest număr:',dlgViber:'Scrie pe Viber la numărul:',dlgSub:'Spune că l-ai găsit pe Specialistul.md.',
 listN:n=>`${n} de meșteri verificați`,listP2:'Sună direct la meșterul care îți place sau la 2–3 meșteri și compară prețurile.',lfL:'Arată întâi meșterii din:',allMd:'Toată Moldova',
 offH:'Nu știi pe cine să alegi?',offP:'Trimite o singură cerere și primește oferte de la mai mulți meșteri.',offB:'Cer oferte de la toți',
@@ -666,7 +681,7 @@ ftrust:'Бесплатно и без аккаунта. Номер видят т�
 sumH:'Проверьте заявку',sumP:'Если всё верно, нажмите «Отправить заявку».',
 sCat:'Услуга',sWhat:'Работа',sWhere:'Где',sWhen:'Когда',sPhone:'Телефон',
 doneH:'Заявка отправлена',doneP:'Мастера из вашего района получили заявку и пришлют свою цену. Сравните предложения и выберите лучшее.',doneP2:'Мастера, получившие заявку',newReq:'Новая заявка',
-ver:'Проверенный мастер',rev:'отзывов',jobs:'работ',callB:'Позвонить',viber:'Viber',
+ver:'Проверен',bOn:'Свободен сегодня',bFast:'Отвечает быстро',wkSee:n=>`Смотреть ${n} работы`,qs:['Приехал в тот же день!','Цена как и договорились.','Серьёзный и аккуратный.','Быстро и без хлопот.','Пунктуальный и вежливый.'],qn:['Анна','Виктор','Елена','Сергей','Мария','Андрей','Наталья'],rev:'отзывов',jobs:'работ',callB:'Позвонить',viber:'Viber',
 dlgCall:'Позвоните по этому номеру:',dlgViber:'Напишите в Viber на номер:',dlgSub:'Скажите, что нашли его на Specialistul.md.',
 listN:n=>`${n} проверенных мастеров`,listP2:'Позвоните мастеру, который вам понравился, или 2–3 мастерам и сравните цены.',lfL:'Сначала мастера из:',allMd:'Вся Молдова',
 offH:'Не знаете, кого выбрать?',offP:'Отправьте одну заявку и получите предложения от нескольких мастеров.',offB:'Получить предложения от всех',
@@ -870,9 +885,12 @@ const aiHtml=q=>{const r=aiPick(q),w=S.town||'Chișinău';let h=`<div class="ai"
   return h+'</div></div></div>'};
 /* DEMO: numar inexistent (in Moldova niciun numar nu incepe cu 0 dupa +373). Pune numerele reale cand le ai. */
 const intl=ph=>'+37300000000';
-const proRow=p=>`<article class="pro"><div class="ptop2">${avH(p,46)}<div><h3>${esc(p.n)} <span class="vf" title="${t('ver')}">${I('shield')}<span>${t('ver')}</span></span></h3><p class="m"><span class="star">★</span> <b>${String(p.r).replace('.',',')}</b> (${p.rv} ${t('rev')}) · ${p.j} ${t('jobs')}</p></div></div>
-<div class="pw">${p.w.map((f,k)=>`<button type="button" data-lb="${p.w.join(',')}" data-k="${k}" aria-label="${t('wkL')}"><img class="lz" src="img/lucrari/t/${f}.jpg" alt="" loading="lazy" decoding="async" width="240" height="180"></button>`).join('')}</div><div class="zp"><p class="z">${I('pin')}${esc(p.z)}</p><p class="pp">${t('from')} <b>${psy(p.p)} ${t('lei')}</b></p></div>
-<div class="pa"><a class="btn nv" href="tel:${intl(p.ph)}">${I('phone')}${t('callB')}</a><a class="btn ln" href="viber://chat?number=${encodeURIComponent(intl(p.ph))}">${t('viber')}</a></div></article>`;
+const ph=n=>[...n].reduce((h,c)=>(h*31+c.charCodeAt(0))>>>0,7);
+const proRow=p=>`<article class="pro"><div class="ptop2">${avH(p,46)}<div><h3>${esc(p.n)}</h3><p class="m"><span class="star">★</span> <b>${String(p.r).replace('.',',')}</b> (${p.rv} ${t('rev')}) · ${p.j} ${t('jobs')}</p></div></div>
+<div class="bdg">${(ph(p.n)>>>2)%3!==2?`<span class="b-on"><i></i>${t('bOn')}</span>`:''}${ph(p.n)%2===0?`<span class="b-fast">${I('clock')}${t('bFast')}</span>`:''}<span class="b-ver">${I('shield')}${t('ver')}</span></div>
+<blockquote class="q"><cite>${esc(t('qn')[(ph(p.n)>>>3)%t('qn').length])}:</cite> „${esc(t('qs')[(ph(p.n)>>>1)%t('qs').length])}”</blockquote>
+<div class="zp"><p class="z">${I('pin')}${esc(p.z)}</p><p class="pp">${t('from')} <b>${psy(p.p)} ${t('lei')}</b></p></div>
+<div class="pa"><a class="btn nv" href="tel:${intl(p.ph)}">${I('phone')}${t('callB')}</a><a class="btn ln" href="viber://chat?number=${encodeURIComponent(intl(p.ph))}">${t('viber')}</a><button class="btn ln wkb" type="button" data-lb="${p.w.join(',')}" data-k="0" aria-label="${t('wkSee')(p.w.length)}" title="${t('wkSee')(p.w.length)}">${I('grid')}</button></div></article>`;
 const opts=(key,list)=>`<div class="opts">${list.map((o,i)=>`<button class="opt" type="button" data-pick="${key}" data-val="${i}" aria-pressed="${S[key]===i}">${esc(o)}</button>`).join('')}</div>`;
 let lastPct=0;
 const step=(n,prev,body,to,extra='')=>`<div class="wrap page"><div class="ptop">${back(prev)}<p class="prog">${cat()[lang]} · ${t('step')(n,4)}</p></div><div class="bar"><i style="width:${lastPct}%" data-w="${n*25}"></i></div>${body}<p class="err" id="err" role="alert"></p><div class="nav"><button class="btn nv" type="button" data-next="${to}">${t('next')} ${I('arrow')}</button></div>${extra}<p class="ftrust">${I('shield')}${t('ftrust')}</p></div>`;
