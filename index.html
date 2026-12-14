@@ -9,7 +9,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27%3E%3Crect width=%2724%27 height=%2724%27 rx=%276%27 fill=%27%23ffc629%27/%3E%3Cpath d=%27M5 12 12 6l7 6M7 11v7h10v-7%27 fill=%27none%27 stroke=%27%23112d4e%27 stroke-width=%272.2%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preload" as="image" href="img/hero-1200.jpg?v=6" imagesrcset="img/hero-800.jpg?v=6 800w, img/hero-1200.jpg?v=6 1200w, img/hero.jpg?v=6 1600w" imagesizes="100vw" fetchpriority="high">
+<link rel="preload" as="image" href="img/hero-1200.jpg?v=6" imagesrcset="img/hero-800.jpg?v=6 800w, img/hero-1200.jpg?v=6 1200w, img/hero.jpg?v=6 1600w" imagesizes="(max-width:760px) 92vw, 46vw" fetchpriority="high">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700;6..12,800;6..12,900&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light;--navy:#112d4e;--navy2:#0b1f38;--yel:#ffc629;--yelh:#f2b600;--ink:#14213d;--mute:#5b6474;--line:#e3e6eb;--alt:#f4f6f9;--blue:#1d5fbf;--sel:#eaf1fb;--ok:#14804a;--err:#c0281b}
@@ -517,6 +517,38 @@ a.btn{text-decoration:none}
 .offer .btn{width:100%;min-height:46px}
 .pro .pa .btn{min-height:42px}
 }
+/* v3: hero luminos, titlu gros la stanga, poza in card */
+.hsearch{background:var(--yel);color:var(--navy);min-height:0;display:block;overflow:hidden}
+.hsearch::before{display:none}
+.hgrid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:clamp(24px,4vw,56px);align-items:center;padding-block:clamp(36px,6vw,72px)}
+.hsearch .hin{position:static;max-width:none;text-align:left;padding:0;width:auto}
+.hsearch h1{font-family:"Nunito Sans",system-ui,sans-serif;font-weight:900;letter-spacing:-.03em;color:var(--navy);text-shadow:none;font-size:clamp(2.2rem,4.2vw,3.3rem);line-height:1.04;margin:0 0 14px;text-wrap:balance}
+.hsearch .sub{margin:0 0 22px;font-size:1.15rem;white-space:normal}
+.hsearch .sub b{color:var(--navy);font-weight:700;text-shadow:none}
+.hsearch .sbox{box-shadow:0 18px 40px -22px rgb(17 45 78/.55);border:2px solid var(--navy)}
+.hsearch .sbox{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.hsearch .sbox .btn{background:var(--navy);color:#fff;grid-column:1/-1}
+.hsearch .sbox .btn:hover{background:#0b2240}
+.hpills{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 0;padding:0}
+.hpills li{display:inline-flex;align-items:center;gap:6px;background:rgb(255 255 255/.55);border-radius:999px;padding:6px 12px 6px 9px;font-weight:800;font-size:.88rem;color:var(--navy)}
+.hpills .i{width:17px;height:17px}
+.hph{margin:0;border-radius:24px;overflow:hidden;aspect-ratio:4/3.4;box-shadow:0 26px 50px -30px rgb(17 45 78/.7);background:#e9b91f}
+.hph img{position:static;width:100%;height:100%;object-fit:cover;object-position:45% 55%;display:block}
+.enter .hsearch .hph{animation:rise .7s .12s cubic-bezier(.2,.7,.2,1) both}
+.svc{border-top:0}
+@media(max-width:760px){
+.hsearch{min-height:0;display:block}
+.hgrid{grid-template-columns:minmax(0,1fr);gap:20px;padding-block:26px 22px}
+.hsearch .hin{padding:0}
+.hsearch h1{font-size:clamp(1.7rem,8.4vw,2.3rem);text-wrap:balance}
+.hsearch .sub{font-size:clamp(.84rem,4.2vw,1rem);margin-bottom:16px;white-space:nowrap;letter-spacing:-.01em}
+.hsearch .sbox{grid-template-columns:minmax(0,1fr)}
+.sel select,.sbox .btn{min-height:54px}
+.hpills{gap:6px;margin-top:12px}
+.hpills li{font-size:.8rem;padding:5px 10px 5px 8px}
+.hph{aspect-ratio:16/10;border-radius:20px}
+.hph img{height:100%;object-position:45% 60%}
+}
 </style>
 </head>
 <body>
@@ -569,7 +601,7 @@ fAbout:'Meșteri verificați din toată Moldova, într-un singur loc.',fCli:'Pen
 dT:{terms:'Termeni și condiții',privacy:'Politica de confidențialitate',cookies:'Politica de cookie-uri',about:'Despre noi',contact:'Contact'},docNote:'',
 nHow:'Cum funcționează',nPro:'Sunt meșter',fNote:'Prototip. Meșterii, telefoanele și prețurile sunt exemple.',
 h1:'Meșteri verificați pentru gospodăria ta',sub:'<b>Cei mai buni specialiști, într-un singur loc.</b>',trust:'Gratuit și fără cont. Durează un minut.',orList:'Vrei să alegi singur?',edit:'Schimbă',
-sPh:'Ce serviciu cauți?',aiPh:'Descrie problema, de ex.: „curge apa la baie”',locPh:'Localitatea',locSel:'Alege localitatea',sCatPh:'Alege serviciul',sGo:'Caută',hNote:'500+ meșteri verificați · 29 de servicii · Gratuit pentru clienți',raG:'Sat sau comună (alege raionul)',raO:r=>`Alt sat din r. ${r}`,sBtn:'Găsește meșteri',sErr:'Scrie ce problemă ai sau alege un serviciu de mai jos.',
+sPh:'Ce serviciu cauți?',aiPh:'Descrie problema, de ex.: „curge apa la baie”',locPh:'Localitatea',locSel:'Alege localitatea',sCatPh:'Alege serviciul',sGo:'Caută',heroAlt:'Instalator zâmbitor repară o chiuvetă',hNote:'500+ meșteri verificați · 29 de servicii · Gratuit pentru clienți',raG:'Sat sau comună (alege raionul)',raO:r=>`Alt sat din r. ${r}`,sBtn:'Găsește meșteri',sErr:'Scrie ce problemă ai sau alege un serviciu de mai jos.',
 aiTh:'Caut meșterii potriviți…',aiOk:(c,n,w)=>`Pentru asta îți trebuie: <b>${c}</b>. Avem ${n} de meșteri verificați. Cei mai potriviți pentru ${w}:`,aiNo:'Nu am înțeles exact ce meșter îți trebuie. Alege serviciul mai jos sau descrie altfel problema.',aiAlt:'Poate cauți și:',aiReq:'Cer oferte de la toți',aiAll:n=>`Văd toți meșterii (${n})`,
 otherO:'Altele',otherL:'Descrie pe scurt (nu este obligatoriu)',otherPh:'Scrie ce lucrare ai',selfH:'Preferi să alegi singur meșterul?',selfP:n=>`Vezi toți cei ${n} de meșteri, cu prețuri și păreri, și îi suni direct.`,moreC:n=>`Vezi toate cele ${n} de servicii`,askH:'Nu găsești serviciul?',askP:'Spune-ne ce lucrare ai și primești oferte.',askB:'Cere ofertă',
 chips:['Gratuit pentru clienți','Fără cont','Durează un minut'],
@@ -611,7 +643,7 @@ fAbout:'Проверенные мастера со всей Молдовы в о
 dT:{terms:'Условия использования',privacy:'Политика конфиденциальности',cookies:'Политика cookie',about:'О нас',contact:'Контакты'},docNote:'Документ пока доступен только на румынском языке.',
 nHow:'Как это работает',nPro:'Я мастер',fNote:'Прототип. Мастера, телефоны и цены — примеры.',
 h1:'Проверенные мастера для вашего дома и двора',sub:'<b>Лучшие специалисты в одном месте.</b>',trust:'Бесплатно и без аккаунта. Займёт минуту.',orList:'Хотите выбрать сами?',edit:'Изменить',
-sPh:'Какая услуга нужна?',aiPh:'Опишите проблему, напр.: «течёт вода в ванной»',locPh:'Населённый пункт',locSel:'Выберите населённый пункт',sCatPh:'Выберите услугу',sGo:'Найти',hNote:'500+ проверенных мастеров · 29 услуг · Бесплатно для клиентов',raG:'Село (выберите район)',raO:r=>`Другое село, р-н ${r}`,sBtn:'Найти мастеров',sErr:'Напишите, какая у вас проблема, или выберите услугу ниже.',
+sPh:'Какая услуга нужна?',aiPh:'Опишите проблему, напр.: «течёт вода в ванной»',locPh:'Населённый пункт',locSel:'Выберите населённый пункт',sCatPh:'Выберите услугу',sGo:'Найти',heroAlt:'Улыбающийся сантехник чинит раковину',hNote:'500+ проверенных мастеров · 29 услуг · Бесплатно для клиентов',raG:'Село (выберите район)',raO:r=>`Другое село, р-н ${r}`,sBtn:'Найти мастеров',sErr:'Напишите, какая у вас проблема, или выберите услугу ниже.',
 aiTh:'Ищу подходящих мастеров…',aiOk:(c,n,w)=>`Вам нужен: <b>${c}</b>. У нас ${n} проверенных мастеров. Самые подходящие для ${w}:`,aiNo:'Не совсем понял, какой мастер нужен. Выберите услугу ниже или опишите проблему иначе.',aiAlt:'Возможно, вы ищете:',aiReq:'Получить предложения от всех',aiAll:n=>`Все мастера (${n})`,
 otherO:'Другое',otherL:'Коротко опишите (не обязательно)',otherPh:'Напишите, какая работа нужна',selfH:'Хотите выбрать мастера сами?',selfP:n=>`Смотрите всех ${n} мастеров с ценами и отзывами и звоните напрямую.`,moreC:n=>`Показать все ${n} услуг`,askH:'Не нашли услугу?',askP:'Опишите работу и получите предложения.',askB:'Запросить',
 chips:['Бесплатно для клиентов','Без аккаунта','Займёт минуту'],
@@ -845,7 +877,7 @@ const opts=(key,list)=>`<div class="opts">${list.map((o,i)=>`<button class="opt"
 let lastPct=0;
 const step=(n,prev,body,to,extra='')=>`<div class="wrap page"><div class="ptop">${back(prev)}<p class="prog">${cat()[lang]} · ${t('step')(n,4)}</p></div><div class="bar"><i style="width:${lastPct}%" data-w="${n*25}"></i></div>${body}<p class="err" id="err" role="alert"></p><div class="nav"><button class="btn nv" type="button" data-next="${to}">${t('next')} ${I('arrow')}</button></div>${extra}<p class="ftrust">${I('shield')}${t('ftrust')}</p></div>`;
 const views={
-home:()=>{const g=S.grp||'all';return `<section class="hsearch"><img src="img/hero-1200.jpg?v=6" srcset="img/hero-800.jpg?v=6 800w, img/hero-1200.jpg?v=6 1200w, img/hero.jpg?v=6 1600w" sizes="100vw" alt="" width="1600" height="1200" fetchpriority="high" decoding="async"><div class="wrap hin"><h1>${t('h1')}</h1><p class="sub">${t('sub')}</p><form class="sbox" id="sbox" novalidate><label class="sel"><span class="sic">${I('pin')}</span><select id="sLoc" aria-label="${t('locSel')}">${townOpts(S.town,true)}</select></label><label class="sel"><span class="sic">${I('grid')}</span><select id="sCat" aria-label="${t('sCatPh')}"><option value="">${t('sCatPh')}</option>${cats.map(c=>`<option value="${c.id}">${esc(c[lang])}</option>`).join('')}</select></label><button class="btn" type="submit">${I('search')} ${t('sGo')}</button></form><p class="hnote">${t('hNote')}</p></div></section>
+home:()=>{const g=S.grp||'all';return `<section class="hsearch"><div class="wrap hgrid"><div class="hin"><h1>${t('h1')}</h1><p class="sub">${t('sub')}</p><form class="sbox" id="sbox" novalidate><label class="sel"><span class="sic">${I('pin')}</span><select id="sLoc" aria-label="${t('locSel')}">${townOpts(S.town,true)}</select></label><label class="sel"><span class="sic">${I('grid')}</span><select id="sCat" aria-label="${t('sCatPh')}"><option value="">${t('sCatPh')}</option>${cats.map(c=>`<option value="${c.id}">${esc(c[lang])}</option>`).join('')}</select></label><button class="btn" type="submit">${I('search')} ${t('sGo')}</button></form><ul class="hpills">${t('hNote').split(' · ').map((x,i)=>`<li>${I(['users','grid','check'][i])}${x}</li>`).join('')}</ul></div><figure class="hph"><img src="img/hero-1200.jpg?v=6" srcset="img/hero-800.jpg?v=6 800w, img/hero-1200.jpg?v=6 1200w, img/hero.jpg?v=6 1600w" sizes="(max-width:760px) 92vw, 46vw" alt="${t('heroAlt')}" width="1600" height="1200" fetchpriority="high" decoding="async"></figure></div></section>
 <section class="svc" id="cats"><div class="wrap"><h2>${t('popH')}</h2>
 <div class="gchips" role="group" aria-label="${t('grpL')}">${Object.keys(GI).map(k=>`<button class="gchip" type="button" data-grp="${k}" aria-pressed="${g===k}">${I(GI[k])}${t('grp')[k]}</button>`).join('')}</div>
 <div id="cwrap">${gCards(g)}</div></div></section>
