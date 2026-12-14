@@ -674,6 +674,82 @@ ol.pros{list-style:none;counter-reset:pr;display:block!important;max-width:760px
 /* animatii de aparitie */
 .rv{transition:opacity .6s cubic-bezier(.2,.7,.2,1),transform .6s cubic-bezier(.2,.7,.2,1)}
 @media(prefers-reduced-motion:reduce){.hbg img,.hsearch .sbox,.hcue{animation:none}}
+
+/* ===== v5: si mai minimalist ===== */
+.sec,.svc,.how2{padding-block:clamp(48px,8vw,96px)}
+.wrap{padding-inline:20px}
+/* home: carduri doar cu nume */
+.card .tx small{display:none}
+.card .tx{padding:14px!important}
+/* cum functioneaza / de ce: liste simple, fara chenare */
+.how2{background:#fff!important;border-top:1px solid var(--line)}
+.hsteps,.psteps .hsteps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:28px 40px;margin:8px 0 28px}
+.hsteps li{background:none!important;border:0!important;border-radius:0!important;padding:0!important;display:block}
+.hsteps .n{display:inline-flex;align-items:center;justify-content:center;width:auto!important;height:auto!important;background:none!important;color:var(--mute)!important;font-size:.9rem;font-weight:600;border-radius:0;margin:0 0 6px;box-shadow:none!important}
+.hsteps .n::before{content:"0"}
+.hsteps li h3{font-size:1.15rem;font-weight:600;margin:0 0 4px}
+.hsteps li p{color:var(--mute);margin:0}
+.sec[style*="var(--alt)"]{border-top:1px solid var(--line)}
+.whyl{gap:28px 40px!important}
+.whyl li{display:block!important;border:0!important;padding:0!important;background:none!important;border-radius:0!important}
+.whyl .ic{background:none!important;width:auto!important;height:auto!important;padding:0;margin-bottom:8px;color:var(--ink)}
+.whyl .ic .i{width:26px;height:26px}
+.whyl h3{font-weight:600}
+.whyl p{color:var(--mute)}
+/* banda pentru mesteri: deschisa, simpla */
+.proband{background:var(--alt)!important;color:var(--ink)!important;padding-block:clamp(40px,7vw,72px)}
+.proband h2{color:var(--ink)!important;font-weight:600}
+.proband p{color:var(--mute)!important}
+.proband .btn{background:var(--navy);color:#fff}
+/* subsol deschis */
+footer{background:#fff!important;color:var(--mute)!important;border-top:1px solid var(--line)!important}
+footer a,footer button{color:var(--ink)!important}
+footer h3,footer h4,footer b,footer strong{color:var(--ink)!important}
+footer .tld{color:var(--mute)!important}
+/* lista: mai putin zgomot */
+.lf>span{display:none}
+.offer .btn{background:#fff!important;border:1px solid var(--ink)!important;color:var(--ink)!important}
+.offer{background:none!important;padding:0!important;margin:12px 0 0!important}
+.b-ver{display:none!important}
+.pro .bdg:empty{display:none}
+.pro .q{background:none!important;padding:0!important;color:var(--mute);font-style:italic}
+.pro .q cite{font-style:normal;color:var(--ink);font-weight:600}
+.pro .zp .z{color:var(--mute)}
+/* pagina pentru mesteri */
+.phero{padding-block:clamp(36px,7vw,88px)!important}
+.phero .wrap>div{max-width:680px}
+.phero .eyb{display:flex;align-items:baseline;gap:8px;margin:18px 0 14px;color:var(--mute);font-weight:600;font-size:.92rem}
+.gdot{position:relative;top:-1px;width:8px;height:8px;border-radius:50%;background:#1fa35a;box-shadow:0 0 0 4px rgb(31 163 90/.18);animation:pulse 2s ease-in-out infinite;flex:none}
+@keyframes pulse{50%{box-shadow:0 0 0 7px rgb(31 163 90/0)}}
+.phero h1{font-size:clamp(2.1rem,8vw,3.4rem)!important;line-height:1.06;letter-spacing:-.03em;margin:0 0 12px}
+.phero .psub{font-size:1.1rem;line-height:1.55;margin:0 0 26px}
+.ppill{display:none!important}
+#plans{border-top:0}
+#plans h2,#plans .lead,.pben h2,.psteps h2,.pfaq h2{text-align:left!important;margin-inline:0!important;max-width:none}
+.pfaq .wrap{max-width:none}
+.plans{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:16px!important;max-width:none}
+.plan{border:1px solid var(--line)!important;border-radius:20px!important;padding:26px!important;box-shadow:none!important;background:#fff}
+.plan.rec{border:2px solid var(--navy)!important}
+.plan .tag{background:var(--navy)!important;color:#fff!important;font-weight:600}
+.plan h3{font-size:1.05rem!important;font-weight:600;color:var(--mute)}
+.plan .pr{font-size:2.2rem!important;font-weight:700;letter-spacing:-.02em;color:var(--ink)}
+.plan .mute{font-size:.88rem!important}
+.plan ul{margin:18px 0 22px;gap:10px}
+.plan li{font-size:.95rem}
+.plan li .i{color:var(--ink)}
+.pben{background:#fff!important;border-top:1px solid var(--line)}
+.plist{list-style:none;margin:8px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:28px 40px}
+.plist li{display:block}
+.plist>li>.i{width:26px;height:26px;margin-bottom:8px;color:var(--ink)}
+.plist h3{font-size:1.1rem;font-weight:600;margin:0 0 4px}
+.plist p{margin:0;color:var(--mute)}
+.psteps{background:#fff!important;border-top:1px solid var(--line)}
+.pfaq{background:#fff!important;border-top:1px solid var(--line)}
+.pfaq summary{font-weight:600!important}
+@media(max-width:760px){
+.plans{grid-template-columns:minmax(0,1fr)!important}
+.plan:nth-child(3){grid-column:auto!important}
+}
 </style>
 </head>
 <body>
@@ -1030,9 +1106,9 @@ list:()=>`<div class="wrap page wide">${back('home')}<h1 style="margin-top:10px"
 <div class="offer"><div><h3>${t('offH')}</h3></div><button class="btn" type="button" data-go="q1">${t('offB')} ${I('arrow')}</button></div>
 <div class="sortb" role="group">${['rec','rate','jobs'].map(k=>`<button type="button" class="sortp" data-sort="${k}" aria-pressed="${(S.sort||'rec')===k}">${t('sortL')[k]}</button>`).join('')}</div>
 <ol class="pros" id="plist">${sortP(catPros()).map(proRow).join('')}</ol></div>`,
-pro:()=>`<section class="phero"><div class="wrap"><div>${back('home')}<span class="ppill">${I('star')}<b>${t('promoH')}</b><span class="pdot">·</span><span>${t('promoP')}</span></span><h1>${t('proH')}</h1><p class="psub">${t('pSub')}</p><button class="btn" type="button" data-scroll="plans">${t('pHeroB')} ${I('arrow')}</button></div></div></section>
-<section class="sec" id="plans"><div class="wrap"><h2>${t('pPlansH')}</h2><p class="lead"><span class="gfree">${t('promoH')}.</span> ${t('pPlansP')}</p><div class="plans">${t('plans').map((p,i)=>`<div class="plan${i===0?' rec':''}">${i===0?`<span class="tag">${t('popular')}</span>`:''}<h3>${p[0]}</h3><div class="pr">${p[1]}</div><div class="mute">${p[2]}</div><ul>${p[3].map(x=>`<li>${I('check')}<span>${x}</span></li>`).join('')}</ul><button class="btn ${i===0?'':'ln'} wide" type="button" data-plan="${i}">${t('planB')}</button></div>`).join('')}</div></div></section>
-<section class="sec pben"><div class="wrap"><h2>${t('pBenH')}</h2><div class="bgrid">${t('pBen').map(([ic,h,x])=>`<div class="bcard"><span class="bic">${I(ic)}</span><h3>${h}</h3><p>${x}</p></div>`).join('')}</div></div></section>
+pro:()=>`<section class="phero"><div class="wrap"><div>${back('home')}<p class="eyb"><i class="gdot"></i>${t('promoH')} · ${t('promoP')}</p><h1>${t('proH')}</h1><p class="psub">${t('pSub')}</p><button class="btn nv" type="button" data-scroll="plans">${t('pHeroB')} ${I('arrow')}</button></div></div></section>
+<section class="sec" id="plans"><div class="wrap"><h2>${t('pPlansH')}</h2><p class="lead">${t('pPlansP')}</p><div class="plans">${t('plans').map((p,i)=>`<div class="plan${i===0?' rec':''}">${i===0?`<span class="tag">${t('popular')}</span>`:''}<h3>${p[0]}</h3><div class="pr">${p[1]}</div><div class="mute">${p[2]}</div><ul>${p[3].map(x=>`<li>${I('check')}<span>${x}</span></li>`).join('')}</ul><button class="btn ${i===0?'nv':'ln'} wide" type="button" data-plan="${i}">${t('planB')}</button></div>`).join('')}</div></div></section>
+<section class="sec pben"><div class="wrap"><h2>${t('pBenH')}</h2><ul class="plist">${t('pBen').map(([ic,h,x])=>`<li>${I(ic)}<div><h3>${h}</h3><p>${x}</p></div></li>`).join('')}</ul></div></section>
 <section class="sec psteps"><div class="wrap"><h2>${t('pStepsH')}</h2><ol class="hsteps">${t('pSteps').map(([h,x])=>(i=>`<li><span class="n">${i+1}</span><div><h3>${h}</h3><p>${x}</p></div></li>`)(t('pSteps').findIndex(y=>y[0]===h))).join('')}</ol></div></section>
 <section class="sec pfaq"><div class="wrap"><h2>${t('pFaqH')}</h2>${t('pFaq').map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join('')}</div></section>
 <section class="proband"><div class="wrap"><h2 style="color:#fff;margin:0">${t('pCtaH')}</h2><button class="btn" type="button" data-scroll="plans">${t('pCtaB')} ${I('arrow')}</button></div></section>`,
