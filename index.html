@@ -807,6 +807,24 @@ ol.pros{grid-template-columns:minmax(0,1fr)}
 .back{font-weight:500;font-size:.92rem}
 .btn.ln,.moreb{box-shadow:none!important}.btn.ln:hover{background:var(--alt)!important}
 .back{color:var(--ink)!important}
+
+/* demo: compact */
+.how3{padding-block:clamp(48px,6vw,72px)}
+.dm{align-items:center;margin:0}
+.dsteps h2{margin:0 0 18px!important}
+.dcta{align-self:flex-start;margin-top:18px}
+.dph{height:520px}
+.dscr.on .dpi:nth-of-type(5){transition-delay:.4s}.dscr.on .dpi:nth-of-type(6){transition-delay:.5s}
+.dscr.on .dpc:nth-of-type(4){transition-delay:.45s}
+.dcall{padding-top:60px}.dcb{margin-top:120px}
+@media(max-width:900px){.dm{gap:20px}.dcta{order:5;align-self:stretch;justify-content:center}.dph{order:4}}
+
+.dstp{position:relative;padding-left:66px!important}
+.dn{position:absolute;left:20px;top:18px;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:.85rem;font-weight:700;background:#e6e9ed;color:#8a94a3;transition:background-color .3s,color .3s}
+.dstp.on .dn{background:var(--navy);color:#fff}
+#dm.idle .dbar i{animation:none!important;width:0}
+@media(max-width:620px){.dstp{padding-left:56px!important}.dn{left:14px;top:14px;width:28px;height:28px}}
+@media(max-width:900px){.dm{gap:6px}.dsteps{display:contents}.dsteps h2{order:0}.dstp{order:1}.dph{order:2;margin-top:18px}.dcta{order:3;margin-top:22px}}
 </style>
 </head>
 <body>
@@ -1128,9 +1146,9 @@ const aiHtml=q=>{const r=aiPick(q),w=S.town||'Chișinău';let h=`<div class="ai"
   return h+'</div></div></div>'};
 /* DEMO: numar inexistent (in Moldova niciun numar nu incepe cu 0 dupa +373). Pune numerele reale cand le ai. */
 const intl=ph=>'+37300000000';
-let DM={t:0,ty:0,i:0};
+let DM={t:0,ty:0,i:0,vis:false,io:null};
 const dmStop=()=>{clearTimeout(DM.t);clearInterval(DM.ty)};
-const dmShow=n=>{const r=document.getElementById('dm');if(!r)return;dmStop();DM.i=n;r.querySelectorAll('.dstp').forEach((b,j)=>{b.classList.toggle('on',j===n);const x=b.querySelector('.dbar i');x.style.animation='none';void x.offsetWidth;x.style.animation=''});r.querySelectorAll('.dscr').forEach((x,j)=>x.classList.toggle('on',j===n));if(n===0){const el=document.getElementById('dtyped'),tx=t('dmTxt');let k=0;el.textContent='';DM.ty=setInterval(()=>{el.textContent=tx.slice(0,++k);if(k>=tx.length)clearInterval(DM.ty)},55)}if(!matchMedia('(prefers-reduced-motion: reduce)').matches)DM.t=setTimeout(()=>dmShow((DM.i+1)%3),5000)};
+const dmShow=n=>{const r=document.getElementById('dm');if(!r)return;dmStop();DM.i=n;r.querySelectorAll('.dstp').forEach((b,j)=>{b.classList.toggle('on',j===n);const x=b.querySelector('.dbar i');x.style.animation='none';void x.offsetWidth;x.style.animation=''});r.querySelectorAll('.dscr').forEach((x,j)=>x.classList.toggle('on',j===n));if(n===0&&DM.vis){const el=document.getElementById('dtyped'),tx=t('dmTxt');let k=0;el.textContent='';DM.ty=setInterval(()=>{el.textContent=tx.slice(0,++k);if(k>=tx.length)clearInterval(DM.ty)},55)}if(n===0&&!DM.vis){const el=document.getElementById('dtyped');if(el)el.textContent=''}if(DM.vis&&!matchMedia('(prefers-reduced-motion: reduce)').matches)DM.t=setTimeout(()=>dmShow((DM.i+1)%3),5000)};
 const sortP=L=>{const k=S.sort||'rec';return k==='rate'?[...L].sort((a,b)=>b.r-a.r||b.rv-a.rv):k==='jobs'?[...L].sort((a,b)=>b.j-a.j):L};
 const ph=n=>[...n].reduce((h,c)=>(h*31+c.charCodeAt(0))>>>0,7);
 const proRow=p=>`<li class="pro"><div class="ptop2">${avH(p,46)}<div><h3>${esc(p.n)}</h3><p class="m"><span class="star">★</span> <b>${String(p.r).replace('.',',')}</b> (${p.rv} ${t('rev')}) · ${p.j} ${t('jobs')}</p></div></div>
@@ -1146,11 +1164,11 @@ home:()=>{const g=S.grp||'all';return `<section class="hsearch"><div class="wrap
 <section class="svc" id="cats"><div class="wrap"><h2>${t('popH')}</h2>
 <div class="gchips" role="group" aria-label="${t('grpL')}">${Object.keys(GI).map(k=>`<button class="gchip" type="button" data-grp="${k}" aria-pressed="${g===k}">${I(GI[k])}${t('grp')[k]}</button>`).join('')}</div>
 <div id="cwrap">${gCards(g)}</div></div></section>
-<section class="sec how3" id="how"><div class="wrap"><h2>${t('howH')}</h2><div class="dm" id="dm"><div class="dsteps">${t('dmS').map((x,i)=>`<button type="button" class="dstp${i===0?' on':''}" data-dm="${i}"><b>${x[0]}</b><span>${x[1]}</span><i class="dbar"><i></i></i></button>`).join('')}</div><div class="dph" aria-hidden="true"><div class="dstat"><span>9:41</span><span>●●● ▮</span></div>
-<div class="dscr on"><div class="dsb"><span class="dar">←</span><span id="dtyped"></span><span class="dcur"></span></div><div class="dlb">${I('pin')}${lang==='ru'?'Кишинёв':'Chișinău'}</div><p class="dpl">${t('dmPop')}</p>${['plumb','elec','boiler','ac'].map((id,i)=>`<div class="dpi${i===0?' hl':''}">${I('search')}${esc(cats.find(x=>x.id===id)[lang])}</div>`).join('')}</div>
-<div class="dscr"><p class="drh">${t('dmRes')}</p><p class="drs">${t('listN')(86)}</p>${[['IR','Ion Rusu','4,9 (87)','249','#3b6e8f',0],['AS','AquaFix SRL','4,8 (98)','249','#2f7d5b',1],['IG','Instal Grup SRL','4,7 (71)','299','#6b4fa0',0]].map(x=>`<div class="dpc"><span class="dav" style="background:${x[4]}">${x[0]}</span><div><b>${x[1]}</b><small>★ ${x[2]} · ${t('from')} ${x[3]} ${t('lei')}</small><em>${x[5]?t('bFast'):t('bOn')}</em></div></div>`).join('')}<span class="dtap"></span></div>
+<section class="sec how3" id="how"><div class="wrap"><div class="dm" id="dm"><div class="dsteps"><h2>${t('howH')}</h2>${t('dmS').map((x,i)=>`<button type="button" class="dstp${i===0?' on':''}" data-dm="${i}"><em class="dn">${i+1}</em><b>${x[0]}</b><span>${x[1]}</span><i class="dbar"><i></i></i></button>`).join('')}<button class="btn nv dcta" type="button" data-scroll="cats">${t('howCta')} ${I('arrow')}</button></div><div class="dph" aria-hidden="true"><div class="dstat"><span>9:41</span><span>●●● ▮</span></div>
+<div class="dscr on"><div class="dsb"><span class="dar">←</span><span id="dtyped"></span><span class="dcur"></span></div><div class="dlb">${I('pin')}${lang==='ru'?'Кишинёв':'Chișinău'}</div><p class="dpl">${t('dmPop')}</p>${['plumb','elec','boiler','ac','reno','win'].map((id,i)=>`<div class="dpi${i===0?' hl':''}">${I('search')}${esc(cats.find(x=>x.id===id)[lang])}</div>`).join('')}</div>
+<div class="dscr"><p class="drh">${t('dmRes')}</p><p class="drs">${t('listN')(86)}</p>${[['IR','Ion Rusu','4,9 (87)','249','#3b6e8f',0],['AS','AquaFix SRL','4,8 (98)','249','#2f7d5b',1],['IG','Instal Grup SRL','4,7 (71)','299','#6b4fa0',0],['CE','Canal Expert SRL','4,7 (61)','299','#3d5a73',0]].map(x=>`<div class="dpc"><span class="dav" style="background:${x[4]}">${x[0]}</span><div><b>${x[1]}</b><small>★ ${x[2]} · ${t('from')} ${x[3]} ${t('lei')}</small><em>${x[5]?t('bFast'):t('bOn')}</em></div></div>`).join('')}<span class="dtap"></span></div>
 <div class="dscr"><div class="dcall"><span class="dav">IR</span><b>Ion Rusu</b><small>${t('dmCall')}</small><div class="dcb"><i style="background:#e5484d">✕</i><i style="background:#30a46c">${I('phone')}</i></div></div></div>
-</div></div><button class="btn nv" type="button" data-scroll="cats">${t('howCta')} ${I('arrow')}</button></div></section>
+</div></div></div></section>
 <section class="sec" style="background:var(--alt)"><div class="wrap"><h2>${t('whyH')}</h2><ul class="whyl">${t('whyL').map(x=>`<li><span class="ic">${I(x[0])}</span><div><h3>${x[1]}</h3><p>${x[2]}</p></div></li>`).join('')}</ul></div></section>
 <section class="proband"><div class="wrap"><div><h2 style="color:#fff;margin-bottom:.2em">${t('proBH')}</h2><p>${t('proBP')}</p></div><button class="btn" type="button" data-go="pro">${t('proBB')}</button></div></section>`},
 q1:()=>{const c=cat(),L=c.q[lang].concat(t('otherO'));return step(1,'list',`<h1>${t('q1')}</h1>${opts('what',L).replace(/<\/div>$/,`<input class="f oth" id="whatTxt" aria-label="${t('otherL')}" placeholder="${t('otherPh')}" value="${esc(S.whatTxt||'')}"${S.what===L.length-1?'':' hidden'}></div>`)}`,'q2')},
@@ -1182,7 +1200,7 @@ doc:()=>{const d=DOCS[S.doc]||DOCS.terms;return `<div class="wrap page doc">${ba
 const render=(anim)=>{
   app.classList.remove('enter');
   app.innerHTML=views[S.v]();
-  dmStop();if(app.querySelector('#dm'))dmShow(0);
+  dmStop();if(DM.io)DM.io.disconnect();DM.vis=false;{const r=app.querySelector('#dm');if(r){r.classList.add('idle');dmShow(0);DM.io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&!DM.vis){DM.vis=true;r.classList.remove('idle');dmShow(0)}else if(!e.isIntersecting&&DM.vis){DM.vis=false;dmStop();r.classList.add('idle')}}),{threshold:.55});DM.io.observe(r.querySelector('.dph'))}}
   app.querySelectorAll('img.lz').forEach(im=>{if(im.complete&&im.naturalWidth)im.classList.add('ok')});
   app.classList.toggle('flow',['q1','q2','q3','q4','sum'].includes(S.v));
   if(anim){void app.offsetWidth;app.classList.add('enter')}
