@@ -855,6 +855,10 @@ ol.pros{grid-template-columns:minmax(0,1fr)}
 .ralt button,.rch button{all:unset;cursor:pointer;font-size:.84rem;font-weight:500;color:#334155;border:1px solid #e2e5e9;border-radius:999px;padding:4px 11px}
 .ralt button:hover,.rch button:hover{border-color:var(--navy)}
 @media(max-width:620px){.rnav .btn{flex:1 1 100%}}
+
+/* telefon: fara zoom automat la apasarea pe campuri si fara miscare laterala */
+html,body{overflow-x:clip}
+@media(max-width:900px){input,select,textarea,.sin input,.sel select,#lfilt,.f{font-size:16px!important}}
 </style>
 </head>
 <body>
@@ -1033,7 +1037,7 @@ terms:{t:'Termeni și condiții',draft:1,b:`<p>Ultima actualizare: [data]</p>
 <h2>13. Contact</h2><p>Pentru întrebări: <a href="mailto:${MAIL}">${MAIL}</a>.</p>`},
 privacy:{t:'Politica de confidențialitate',draft:1,b:`<p>Ultima actualizare: [data]</p>
 <h2>1. Cine prelucrează datele</h2><p>Operatorul datelor este ${FIRMA}. Prelucrăm datele conform Legii nr. 133/2011 privind protecția datelor cu caracter personal. Contact: <a href="mailto:${MAIL}">${MAIL}</a>.</p>
-<h2>2. Ce date colectăm</h2><ul><li><b>De la clienți:</b> numărul de telefon, numele (dacă îl scrii), localitatea, serviciul și descrierea lucrării.</li><li><b>De la meșteri:</b> numele, telefonul, zona de lucru, serviciile, datele din acte (buletin, IDNO), poze cu lucrări, datele de facturare.</li><li><b>Date tehnice:</b> tipul dispozitivului, browserul și limba aleasă, necesare ca site-ul să funcționeze.</li></ul>
+<h2>2. Ce date colectăm</h2><ul><li><b>De la clienți:</b> numărul de telefon, numele (dacă îl scrii), localitatea, serviciul și descrierea lucrării.</li><li><b>Din căutare:</b> când căutarea nu înțelege ce ai scris, păstrăm textul căutării (fără numere de telefon), limba și localitatea aleasă. Nu păstrăm cine a scris. Le folosim doar ca să îmbunătățim căutarea și le ștergem după cel mult 12 luni.</li><li><b>De la meșteri:</b> numele, telefonul, zona de lucru, serviciile, datele din acte (buletin, IDNO), poze cu lucrări, datele de facturare.</li><li><b>Date tehnice:</b> tipul dispozitivului, browserul și limba aleasă, necesare ca site-ul să funcționeze.</li></ul>
 <h2>3. De ce le folosim</h2><ul><li>ca să trimitem cererea ta meșterilor potriviți și ca ei să te poată suna;</li><li>ca să verificăm meșterii și să administrăm abonamentele;</li><li>ca să răspundem la mesaje și reclamații;</li><li>ca să facem statistici generale (de ex. în ce localități se cer cele mai multe lucrări), fără să identificăm persoane;</li><li>ca să respectăm obligațiile legale (de ex. contabilitate).</li></ul>
 <h2>4. Temeiul legal</h2><p>Consimțământul tău, executarea serviciului cerut, obligațiile legale și interesul nostru legitim de a face Platforma sigură și utilă.</p>
 <h2>5. Cui transmitem datele</h2><ul><li>Meșterilor potriviți din zona ta: ei văd lucrarea și localitatea, iar numărul de telefon îl văd doar cei care îți trimit o ofertă.</li><li>Furnizorilor care ne ajută tehnic (găzduirea site-ului, trimiterea mesajelor), doar cât e necesar și cu obligație de confidențialitate.</li><li>Autorităților, doar când legea o cere.</li></ul><p>Nu vindem datele și nu le folosim pentru reclame de la alte firme.</p>
@@ -1137,7 +1141,7 @@ const pros=PR.map((x,i)=>({n:x[0],c:x[1],r:x[2],rv:x[3],j:x[4],z:x[5],p:x[6],img
 let lang='ro',S={v:'home'};
 const LB={el:document.getElementById('lb'),a:[],k:0};
 document.addEventListener('submit',e=>{if(e.target.id!=='sbox')return;e.preventDefault();const l=document.getElementById('sLoc').value,q=document.getElementById('hq').value.trim();if(l)S.town=l;const d=document.getElementById('hdrop');if(d)d.hidden=true;
- if(q){S.hq=q;const h=document.getElementById('hres');h.innerHTML=resH(q);document.getElementById('hq').blur();const rb=h.getBoundingClientRect();if(rb.bottom>innerHeight)scrollBy({top:Math.min(rb.bottom-innerHeight+24,rb.top-80),behavior:'smooth'});return}const cw=document.getElementById('cats');if(cw)cw.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})});
+ if(q){S.hq=q;const h=document.getElementById('hres');h.innerHTML=resH(q);logMiss(q,SM.pick(q));document.getElementById('hq').blur();const rb=h.getBoundingClientRect();if(rb.bottom>innerHeight)scrollBy({top:Math.min(rb.bottom-innerHeight+24,rb.top-80),behavior:'smooth'});return}const cw=document.getElementById('cats');if(cw)cw.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})});
 document.addEventListener('load',e=>{const im=e.target;if(im.tagName==='IMG'&&im.classList.contains('lz'))im.classList.add('ok')},true);
 document.addEventListener('error',e=>{const im=e.target;if(im.tagName==='IMG')im.classList.add('ok')},true);
 {let x0=null;LB.el.addEventListener('touchstart',e=>{x0=e.touches[0].clientX},{passive:true});
@@ -1271,6 +1275,11 @@ const hRow=c=>`<button type="button" class="hdi" data-cat="${c.id}"><img src="im
 const dropH=q=>{const p=SM.pick(q),r=p.r.slice(0,3).map(o=>cats.find(c=>c.id===o.id)).filter(Boolean);
   if(!r.length)return q.trim().length>=4?`<p class="hdh">${t('hqNo')}</p><button type="button" class="hdl" data-scroll="cats">${t('hqAll')} ${I('arrow')}</button>`:'';
   return `<p class="hdh">${t('hqDet')}</p>${r.map(hRow).join('')}`};
+/* frazele pe care cautarea nu le intelege: se trimit intr-un tabel Google (LOG_URL), ca sa adaugam cuvintele care lipsesc */
+const LOG_URL='';
+const logMiss=(q,p)=>{if(p.sure)return;const d={q:q.replace(/\d[\d\s().+-]{5,}\d/g,'[nr]').slice(0,200),lang,town:S.town||'',top:p.r.slice(0,3).map(o=>o.id).join(' '),tip:p.r.length?'nesigur':'negasit'};
+  try{const L=JSON.parse(localStorage.getItem('smMiss')||'[]');L.push(d);localStorage.setItem('smMiss',JSON.stringify(L.slice(-30)))}catch(e){}
+  if(LOG_URL)fetch(LOG_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:JSON.stringify(d),keepalive:true}).catch(()=>{})};
 const resRow=p=>`<div class="rpr">${avH(p,40)}<div><b>${esc(p.n)}</b><small><span class="star">★</span> ${String(p.r).replace('.',',')} (${p.rv}) · ${t('from')} ${psy(p.p)} ${t('lei')}</small></div><a class="btn sm" href="tel:${intl(p.ph)}">${I('phone')}${t('callB')}</a></div>`;
 const resH=q=>{const p=SM.pick(q),r=p.r.map(o=>cats.find(c=>c.id===o.id)).filter(Boolean),w=S.town||'Chișinău';
   if(!r.length)return `<div class="hres"><p class="rq">„${esc(q)}”</p><p>${t('hqNo')}</p><div class="rch">${cats.slice(0,8).map(c=>`<button type="button" data-cat="${c.id}">${esc(c[lang])}</button>`).join('')}</div></div>`;
