@@ -932,6 +932,50 @@ html,body{overflow-x:clip}
 .page .askta{display:block;width:100%;box-sizing:border-box;min-height:140px;resize:vertical;line-height:1.5;font:inherit;padding:14px 16px}
 @media(min-width:700px){.page .opts.o3{grid-template-columns:repeat(3,minmax(0,1fr))}.page .opts.tlist{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:699px){.page .opts.tlist{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px}.page .tlist .opt{justify-content:center;text-align:center;padding:10px 6px!important;font-size:.9rem!important;min-height:48px!important}.page .tlist .opt::before{display:none!important}.page .tlist .opt[aria-pressed="true"]{background:var(--navy)!important;color:#fff!important;border-color:var(--navy)!important}}
+/* v10: pagina mesteri, un singur stil */
+.ppg{--pw:1080px}
+.ppg .pps{padding:clamp(40px,6vw,72px) 0;background:#fff}
+.ppg .pps.ppalt{background:#f5f7f9}
+.ppg .ppw{max-width:var(--pw);margin:0 auto;padding:0 20px;text-align:left}
+.ppg h1{font-size:clamp(2rem,4.2vw,2.9rem);line-height:1.1;letter-spacing:-.02em;margin:14px 0 12px;color:var(--ink);max-width:760px}
+.ppg h2{font-size:clamp(1.5rem,2.8vw,2.05rem);line-height:1.2;letter-spacing:-.01em;margin:0 0 8px!important;color:var(--ink);text-align:left!important}
+.ppg h3{font-size:1.05rem;line-height:1.3;margin:0 0 4px;color:var(--ink)}
+.ppg .ppl{font-size:1.05rem;line-height:1.55;color:#526072;margin:0;max-width:640px}
+.ppg p{font-size:.97rem;line-height:1.5;color:#526072;margin:0}
+.ppg .pphero{padding-top:20px;padding-bottom:clamp(36px,5vw,56px)}
+.ppg .pphero .back{color:var(--navy)}
+.ppg .mfree2{margin-top:26px;max-width:760px;border-radius:14px;overflow:hidden;background:var(--yel);box-shadow:0 14px 30px -20px rgb(11 37 64/.6)}
+.ppg .mfr1{display:flex;gap:16px;align-items:flex-start;padding:20px 22px}
+.ppg .mfr1 .mfi{flex:none;width:52px;height:52px;border-radius:12px;background:var(--navy);display:grid;place-items:center}
+.ppg .mfr1 .mfi .i{width:28px;height:28px;color:var(--yel)}
+.ppg .mfr1 b{display:block;font-size:clamp(1.3rem,3vw,1.6rem);font-weight:800;line-height:1.15;color:var(--navy)}
+.ppg .mfr1 p{color:var(--navy);font-size:1rem;margin-top:6px}
+.ppg .mleft{display:flex;align-items:center;gap:10px;background:var(--navy);color:#fff;font-weight:700;font-size:1.05rem;padding:13px 22px}
+.ppg .mleft .gdot{width:10px;height:10px;border-radius:50%;background:#ff6b3d;box-shadow:0 0 0 0 rgb(255 107 61/.7);animation:mlp 1.8s ease-out infinite;flex:none}
+@keyframes mlp{70%{box-shadow:0 0 0 9px rgb(255 107 61/0)}100%{box-shadow:0 0 0 0 rgb(255 107 61/0)}}
+@media(prefers-reduced-motion:reduce){.ppg .mleft .gdot{animation:none}}
+.ppg #plans .bill{margin-top:20px}
+.ppg #plans .plans{max-width:none;margin:34px 0 0;gap:20px}
+.ppg .ppben{list-style:none;margin:28px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.ppg .ppben li{background:#fff;border:1px solid #e3e7ec;border-radius:12px;padding:18px}
+.ppg .ppi{display:grid;place-items:center;width:42px;height:42px;border-radius:10px;background:var(--navy);margin-bottom:12px}
+.ppg .ppi .i{width:22px;height:22px;color:var(--yel)}
+.ppg .ppst{list-style:none;margin:28px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.ppg .ppst li{display:flex;gap:14px;align-items:flex-start}
+.ppg .ppn{flex:none;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--navy);color:#fff;font-weight:700;font-size:.95rem}
+.ppg .ppfaq{margin-top:20px;max-width:760px;border-top:1px solid #dfe4ea}
+.ppg .ppfaq details{border-bottom:1px solid #dfe4ea}
+.ppg .ppfaq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:16px 0;font-weight:600;font-size:1rem;color:var(--ink)}
+.ppg .ppfaq summary::-webkit-details-marker{display:none}
+.ppg .ppfaq summary::after{content:"+";font-size:1.4rem;font-weight:400;color:#526072;line-height:1}
+.ppg .ppfaq details[open] summary::after{content:"−"}
+.ppg .ppfaq details p{padding:0 0 16px}
+.ppg .ppcta{background:var(--navy)}
+.ppg .ppcta .ppw{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.ppg .ppcta h2{color:#fff;margin:0!important}
+.ppg .ppcb{background:var(--yel)!important;color:var(--navy)!important;border:0!important;font-weight:700}
+@media(max-width:980px){.ppg .ppben{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){.ppg .ppben,.ppg .ppst{grid-template-columns:minmax(0,1fr)}.ppg .ppben{gap:10px}.ppg .ppben li{display:flex;gap:14px;padding:14px}.ppg .ppben .ppi{margin:0;flex:none}.ppg .mfr1{padding:18px}.ppg .mleft{padding:12px 18px;font-size:1rem}.ppg .ppcta .ppw{flex-direction:column;align-items:flex-start}.ppg .ppcb{width:100%;justify-content:center}}
 </style>
 </head>
 <body>
@@ -981,7 +1025,7 @@ pBenH:'De ce meșterii aleg Specialistul.md',pBenP:'Noi aducem clienții. Tu te 
 pBen:[['coin','Sumă fixă, oricâte lucrări','Primești și o mie de lucrări, plătești tot 399 lei.'],['users','Clienți din zona ta','Doar lucrările și localitățile alese de tine.'],['phone','Cereri direct pe telefon','Lucrarea, adresa și numărul clientului, într-un mesaj.'],['shield','Profil verificat','Poze, păreri și semnul „Meșter verificat”. Clienții te sună primul.']],
 pStepsH:'Cum începi',pSteps:[['Te înscrii','Serviciile, zona și câteva poze. 5 minute.'],['Te verificăm','Actele și lucrările, în câteva ore.'],['Primești clienți','Cererile vin direct pe telefon.']],
 pPlansH:'Alege abonamentul',pPlansP:'Fără comision și fără costuri ascunse.',
-pFaqH:'Întrebări frecvente',pFaq:[['Plătesc comision din lucrare?','Nu. Plătești doar abonamentul. Prețul lucrării îl stabilești direct cu clientul.'],['Ce acte îmi trebuie?','Buletinul de identitate. Pentru firme și extrasul din registru (IDNO). Dacă ai autorizații (de ex. pentru gaz sau electricitate), le adaugi în profil.'],['Primesc factură?','Da. Firmele primesc factură fiscală cu TVA pentru fiecare lună.'],['Cum plătesc?','Cu cardul sau prin transfer bancar, o dată pe lună.']],
+pFaqH:'Întrebări frecvente',pFaq:[['Plătesc comision din lucrare?','Nu. Plătești doar abonamentul. Prețul lucrării îl stabilești direct cu clientul.'],['Ce acte îmi trebuie?','Buletinul de identitate. Pentru firme și extrasul din registru (IDNO). Dacă ai autorizații (de ex. pentru gaz sau electricitate), le adaugi în profil.'],['Primesc factură?','Da. Firmele primesc factură fiscală cu TVA pentru fiecare lună.'],['Cum plătesc?','Cu cardul sau prin transfer bancar, lunar sau o dată pe an. Plata pe un an îți dă 2 luni gratis.']],
 pCtaH:'Gata să primești mai mulți clienți?',pCtaB:'Mă înscriu',
 fAbout:'Meșteri verificați din toată Moldova, într-un singur loc.',fCli:'Pentru clienți',fPro:'Pentru meșteri',fCon:'Contact',fAll:'Toate serviciile',fPlans:'Abonamente',fWrite:'Scrie-ne',fRights:'Toate drepturile rezervate.',
 dT:{terms:'Termeni și condiții',privacy:'Politica de confidențialitate',cookies:'Politica de cookie-uri',about:'Despre noi',contact:'Contact'},docNote:'',
@@ -1023,7 +1067,7 @@ pBenH:'Почему мастера выбирают Specialistul.md',pBenP:'Мы
 pBen:[['coin','Фиксированная сумма','Хоть тысяча заказов — платите всё те же 399 лей.'],['users','Клиенты из вашего района','Только выбранные вами работы и населённые пункты.'],['phone','Заявки прямо на телефон','Работа, адрес и номер клиента в одном сообщении.'],['shield','Проверенный профиль','Фото, отзывы и значок «Проверенный мастер». Вам звонят первыми.']],
 pStepsH:'Как начать',pSteps:[['Регистрируетесь','Услуги, район и несколько фото. 5 минут.'],['Мы проверяем','Документы и работы, за несколько часов.'],['Получаете клиентов','Заявки приходят прямо на телефон.']],
 pPlansH:'Выберите подписку',pPlansP:'Без комиссии и скрытых платежей.',
-pFaqH:'Частые вопросы',pFaq:[['Я плачу комиссию с работы?','Нет. Вы платите только подписку. Цену работы вы договариваете с клиентом напрямую.'],['Какие нужны документы?','Удостоверение личности. Для фирм — выписка из реестра (IDNO). Если есть разрешения (например, на газ или электричество), добавьте их в профиль.'],['Я получу счёт?','Да. Фирмы получают налоговую накладную с НДС за каждый месяц.'],['Как оплатить?','Картой или банковским переводом, раз в месяц.']],
+pFaqH:'Частые вопросы',pFaq:[['Я плачу комиссию с работы?','Нет. Вы платите только подписку. Цену работы вы договариваете с клиентом напрямую.'],['Какие нужны документы?','Удостоверение личности. Для фирм — выписка из реестра (IDNO). Если есть разрешения (например, на газ или электричество), добавьте их в профиль.'],['Я получу счёт?','Да. Фирмы получают налоговую накладную с НДС за каждый месяц.'],['Как оплатить?','Картой или банковским переводом, помесячно или раз в год. При оплате за год — 2 месяца бесплатно.']],
 pCtaH:'Готовы получать больше клиентов?',pCtaB:'Зарегистрироваться',
 fAbout:'Проверенные мастера со всей Молдовы в одном месте.',fCli:'Клиентам',fPro:'Мастерам',fCon:'Контакты',fAll:'Все услуги',fPlans:'Подписки',fWrite:'Напишите нам',fRights:'Все права защищены.',
 dT:{terms:'Условия использования',privacy:'Политика конфиденциальности',cookies:'Политика cookie',about:'О нас',contact:'Контакты'},docNote:'Документ пока доступен только на румынском языке.',
@@ -1412,13 +1456,13 @@ list:()=>`<div class="wrap page wide">${back('home')}<h1 style="margin-top:10px"
 <div class="offer"><div><h3>${t('offH')}</h3></div><button class="btn" type="button" data-go="q1">${t('offB')} ${I('arrow')}</button></div>
 <div class="sortb" role="group">${['rec','rate','jobs'].map(k=>`<button type="button" class="sortp" data-sort="${k}" aria-pressed="${(S.sort||'rec')===k}">${t('sortL')[k]}</button>`).join('')}</div>
 <ol class="pros" id="plist">${sortP(catPros()).map(proRow).join('')}</ol></div>`,
-pro:()=>`<section class="phero"><div class="wrap"><div>${back('home')}<h1>${t('proH')}</h1><p class="psub">${t('pSub')}</p><div class="mfree"><span class="mfi">${I('gift')}</span><div><b>${t('mfH')}</b><p>${t('mfP')}</p><small><i class="gdot"></i>${t('promoP')}</small></div></div></div></div></section>
-<section class="sec mmk"><div class="wrap"><div class="mmkc"><span class="mmki">${I('mega')}</span><h2>${t('mkH')}</h2><p>${t('mkP')}</p><ul>${t('mkL').map(x=>`<li>${I('check')}<span>${x}</span></li>`).join('')}</ul></div></div></section>
-<section class="sec pben"><div class="wrap"><h2>${t('pBenH')}</h2><ul class="plist">${t('pBen').map(([ic,h,x])=>`<li>${I(ic)}<div><h3>${h}</h3><p>${x}</p></div></li>`).join('')}</ul></div></section>
-<section class="sec" id="plans"><div class="wrap"><h2>${t('pPlansH')}</h2><p class="lead">${t('pPlansP')}</p><div class="bill" role="group" aria-label="${t('billL')}"><button type="button" data-bill="m" aria-pressed="${S.bill!=='y'}">${t('billM')}</button><button type="button" data-bill="y" aria-pressed="${S.bill==='y'}">${t('billY')} <em>${t('billTag')}</em></button></div><div id="plansBox">${plansH()}</div></div></section>
-<section class="sec psteps"><div class="wrap"><h2>${t('pStepsH')}</h2><ol class="hsteps">${t('pSteps').map(([h,x])=>(i=>`<li><span class="n">${i+1}</span><div><h3>${h}</h3><p>${x}</p></div></li>`)(t('pSteps').findIndex(y=>y[0]===h))).join('')}</ol></div></section>
-<section class="sec pfaq"><div class="wrap"><h2>${t('pFaqH')}</h2>${t('pFaq').map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join('')}</div></section>
-<section class="proband"><div class="wrap"><h2 style="color:#fff;margin:0">${t('pCtaH')}</h2><button class="btn" type="button" data-scroll="plans">${t('pCtaB')} ${I('arrow')}</button></div></section>`,
+pro:()=>`<div class="ppg">
+<section class="pps pphero"><div class="ppw">${back('home')}<h1>${t('proH')}</h1><p class="ppl">${t('pSub')}</p><div class="mfree2"><div class="mfr1"><span class="mfi">${I('gift')}</span><div><b>${t('mfH')}</b><p>${t('mfP')}</p></div></div><div class="mleft"><i class="gdot"></i>${t('promoP')}</div></div></div></section>
+<section class="pps" id="plans"><div class="ppw"><h2>${t('pPlansH')}</h2><p class="ppl">${t('pPlansP')}</p><div class="bill" role="group" aria-label="${t('billL')}"><button type="button" data-bill="m" aria-pressed="${S.bill!=='y'}">${t('billM')}</button><button type="button" data-bill="y" aria-pressed="${S.bill==='y'}">${t('billY')} <em>${t('billTag')}</em></button></div><div id="plansBox">${plansH()}</div></div></section>
+<section class="pps ppalt"><div class="ppw"><h2>${t('mkH')}</h2><p class="ppl">${t('mkP')}</p><ul class="ppben">${t('pBen').map(([ic,h,x])=>`<li><span class="ppi">${I(ic)}</span><div><h3>${h}</h3><p>${x}</p></div></li>`).join('')}</ul></div></section>
+<section class="pps"><div class="ppw"><h2>${t('pStepsH')}</h2><ol class="ppst">${t('pSteps').map(([h,x],i)=>`<li><span class="ppn">${i+1}</span><div><h3>${h}</h3><p>${x}</p></div></li>`).join('')}</ol></div></section>
+<section class="pps ppalt"><div class="ppw"><h2>${t('pFaqH')}</h2><div class="ppfaq">${t('pFaq').map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join('')}</div></div></section>
+<section class="pps ppcta"><div class="ppw"><h2>${t('pCtaH')}</h2><button class="btn ppcb" type="button" data-scroll="plans">${t('pCtaB')} ${I('arrow')}</button></div></section></div>`,
 doc:()=>{const d=DOCS[S.doc]||DOCS.terms;return `<div class="wrap page doc">${back('home')}<h1>${t('dT')[S.doc]||d.t}</h1>${t('docNote')?`<p class="dnote">${t('docNote')}</p>`:''}${d.draft?`<p class="draft">Model provizoriu. Textul trebuie verificat de un jurist și completat cu datele firmei înainte de lansare.</p>`:''}${d.b}</div>`}
 };
 
