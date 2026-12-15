@@ -1217,6 +1217,14 @@ header .logo .tld{display:inline}
 @media(max-width:380px){header .logo>span:last-child{font-size:.9rem}header .logo .mk{width:30px;height:30px}header #nPro.hbtn{padding:0 9px!important;font-size:.74rem!important}header .hnav{gap:6px}}
 .hsearch #hres,.hsearch .hdrop{color:var(--ink)}
 .hsearch #hres .mute,.hsearch #hres small{color:var(--mute)}
+
+/* v19: telefon - fara coloana goala, albastru si sub bara Safari */
+@media(max-width:900px){
+.hgrid:has(.dmh){grid-template-columns:minmax(0,1fr)!important;gap:0!important}
+.hsearch .hin{max-width:560px!important;margin-inline:auto!important}
+.hsearch{min-height:calc(100svh - 64px)!important}
+@supports(height:100lvh){.hsearch{min-height:calc(100lvh - 64px)!important}.hcue{bottom:calc(100lvh - 100svh + 16px)}}
+}
 </style>
 </head>
 <body>
