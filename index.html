@@ -1315,6 +1315,13 @@ header{background:#e9f1fb!important;border-bottom-color:#d7e3f2!important}
 .why2{background:linear-gradient(180deg,#edf3fb 0,#dfeaf7 160px,#dfeaf7 100%)!important}
 .pwave{background:#dfeaf7}
 header .lng{background:#fff}
+
+/* v26: pe telefon hero acopera tot ecranul (si sub bara Safari) */
+@media(max-width:900px){
+.hsearch{min-height:calc(100vh - 64px)!important}
+@supports(height:100lvh){.hsearch{min-height:calc(100lvh - 64px)!important}.hcue{bottom:calc(100lvh - 100svh + 20px)!important}}
+.hwave{height:90px}
+}
 </style>
 </head>
 <body>
