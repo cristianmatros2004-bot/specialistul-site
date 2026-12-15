@@ -1542,7 +1542,7 @@ const dropH=q=>{const p=SM.pick(q),r=p.r.slice(0,3).map(o=>cats.find(c=>c.id===o
 /* frazele pe care cautarea nu le intelege: se trimit intr-un tabel Google (LOG_URL), ca sa adaugam cuvintele care lipsesc */
 const LOG_URL='';
 /* cautare cu AI (Cloudflare Worker). Gol = doar cautarea locala */
-const AI_URL='';
+const AI_URL='https://specialistul-cautare.cristianmatros2004.workers.dev';
 const aiFetch=async q=>{if(!AI_URL)return null;const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),5000);
   try{const r=await fetch(AI_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({q}),signal:ac.signal});if(!r.ok)return null;const d=await r.json();if(!Array.isArray(d.ids))return null;return{r:d.ids.map(id=>({id})),sure:d.ids.length===1,ai:true}}catch(e){return null}finally{clearTimeout(tm)}};
 let AIQ=0;
