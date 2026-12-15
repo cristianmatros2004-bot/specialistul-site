@@ -1189,10 +1189,37 @@ header .mpanel [data-go=pro]{border:0!important;background:none!important;paddin
 @keyframes hcue{0%,100%{transform:translateY(0)}50%{transform:translateY(6px)}}
 @media(prefers-reduced-motion:reduce){.hcue{animation:none}}
 @media(max-width:900px){.hsearch{min-height:calc(100svh - 89px)!important;border-radius:0 0 28px 28px;padding-bottom:64px}.hcue{bottom:16px}}
+
+/* v18: fara banda demo, hero centrat pe telefon, poze lucrari pe card */
+.hsearch{min-height:calc(100svh - 65px)!important}
+.fdemo{opacity:.7}
+.pwk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:4px;max-width:560px}
+.pwi{all:unset;cursor:pointer;display:block;aspect-ratio:4/3;border-radius:10px;overflow:hidden;background:#eef2f6}
+.pwi img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .3s}
+.pwi:hover img{transform:scale(1.05)}
+.pwi:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+@media(max-width:900px){.hsearch{min-height:calc(100svh - 64px)!important}}
+@media(max-width:620px){
+.hsearch .hin{text-align:center!important;margin-inline:auto}
+.hsearch .heb{margin-inline:auto}
+.hsearch .sub{margin-inline:auto}
+.hsearch #sbox{grid-template-columns:minmax(0,1fr)!important;text-align:left}
+.hsearch #sbox .scat,.hsearch #sbox .sloc{grid-column:1/-1}
+.hsearch #sbox .btn{grid-column:1/-1;width:100%;justify-content:center;margin-top:6px}
+.hin>.hall{justify-content:center;text-align:center}
+.hin>.hall span{flex:none}
+.hsearch .htrust{justify-content:center;flex-direction:column;align-items:center}
+header #nPro.hbtn{display:inline-flex!important;min-height:36px!important;padding:0 12px!important;font-size:.8rem!important;background:var(--yel)!important;border-color:var(--yel)!important;color:var(--navy)!important;font-weight:800!important}
+header .lng button[aria-pressed=true]{display:none}
+header .lng{padding:2px}
+header .logo .tld{display:inline}
+}
+@media(max-width:380px){header .logo>span:last-child{font-size:.9rem}header .logo .mk{width:30px;height:30px}header #nPro.hbtn{padding:0 9px!important;font-size:.74rem!important}header .hnav{gap:6px}}
+.hsearch #hres,.hsearch .hdrop{color:var(--ink)}
+.hsearch #hres .mute,.hsearch #hres small{color:var(--mute)}
 </style>
 </head>
 <body>
-<div class="demo">DEMO</div>
 <header><div class="wrap">
   <button class="logo" id="home" type="button"><span class="mk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11 12 4l9 7"/><path d="M5.5 9.5V20h13V9.5"/><path d="m9.5 14.5 2 2 3.5-4"/></svg></span><span>Specialistul<span class="tld">.md</span></span></button>
   <nav class="hlinks" id="hlinks" aria-label="Meniu"></nav>
@@ -1514,7 +1541,7 @@ const miniRow=p=>`<div class="mr">${avH(p,44)}<div><b>${esc(p.n)}</b><span><span
 const aiHtml=q=>{const r=aiPick(q),w=S.town||'Chișinău';let h=`<div class="ai"><p class="me">${esc(q)}</p><div class="bot"><span class="bi">${I('chat')}</span><div class="bt">`;
   if(!r.length)h+=`<p>${t('aiNo')}</p><div>${cats.slice(0,8).map(c=>`<button type="button" class="chipb" data-cat="${c.id}">${c[lang]}</button>`).join('')}</div>`;
   else{const c=r[0].c;h+=`<p>${t('aiOk')(c[lang],c.n,esc(w))}</p><div class="mini">${prosFor(c.id,w).slice(0,3).map(miniRow).join('')}</div>
-  <div class="nav"><button class="btn" type="button" data-cat="${c.id}">${t('aiReq')} ${I('arrow')}</button><button class="btn ln" type="button" data-catlist="${c.id}">${t('aiAll')(c.n)}</button></div>`;
+  <div class="nav"><button class="btn" type="button" data-catlist="${c.id}">${t('aiAll')(c.n)} ${I('arrow')}</button></div>`;
   const alt=r.slice(1,3).filter(o=>o.sc*4>=r[0].sc*3);if(alt.length)h+=`<p class="alt2">${t('aiAlt')} ${alt.map(o=>`<button type="button" class="chipb" data-cat="${o.c.id}">${o.c[lang]}</button>`).join('')}</p>`}
   return h+'</div></div></div>'};
 /* Cautare dupa problema: cuvinte cheie + greseli de tipar.
@@ -1629,7 +1656,7 @@ const resH=(q,p0)=>{const p=p0||SM.pick(q),r=p.r.map(o=>cats.find(c=>c.id===o.id
   if(!r.length)return `<div class="hres"><p class="rq">„${esc(q)}”</p><p>${t('hqNo')}</p><div class="rch">${cats.slice(0,8).map(c=>`<button type="button" data-cat="${c.id}">${esc(c[lang])}</button>`).join('')}</div></div>`;
   const c=r[0],alt=p.sure?[]:r.slice(1,3);
   return `<div class="hres"><p class="rq">„${esc(q)}”</p><p class="rh">${t('resH')(esc(c[lang]),esc(w.split(' – ')[0]))}</p><div class="rpros">${prosFor(c.id,w).sort((a,b)=>(b.c[0]===c.id)-(a.c[0]===c.id)).slice(0,3).map(resRow).join('')}</div>
-  <div class="rnav"><button class="btn nv" type="button" data-cat="${c.id}">${t('aiReq')} ${I('arrow')}</button><button class="btn ln" type="button" data-catlist="${c.id}">${t('resAll')(c.n)}</button></div>
+  <div class="rnav"><button class="btn nv" type="button" data-catlist="${c.id}">${t('resAll')(c.n)} ${I('arrow')}</button></div>
   ${alt.length?`<p class="ralt">${t('resAlt')} ${alt.map(o=>`<button type="button" data-cat="${o.id}">${esc(o[lang])}</button>`).join('')}</p>`:''}</div>`};
 let HQ=0;
 document.addEventListener('input',e=>{if(e.target.id!=='hq')return;clearTimeout(HQ);const v=e.target.value;HQ=setTimeout(()=>{const d=document.getElementById('hdrop');if(!d)return;const h=v.trim().length>=2?dropH(v):'';d.innerHTML=h;d.hidden=!h},120)});
@@ -1656,7 +1683,7 @@ const proRow=p=>`<li class="pro"><div class="ptop2">${avH(p,46)}<div><h3>${esc(p
 <div class="bdg">${(ph(p.n)>>>2)%3!==2?`<span class="b-on"><i></i>${t('bOn')}</span>`:''}${ph(p.n)%2===0?`<span class="b-fast">${I('clock')}${t('bFast')}</span>`:''}<span class="b-ver">${I('shield')}${t('ver')}</span></div>
 <blockquote class="q"><cite>${esc(t('qn')[(ph(p.n)>>>3)%t('qn').length])}:</cite> „${esc(t('qs')[(ph(p.n)>>>1)%t('qs').length])}”</blockquote>
 <div class="zp"><p class="z">${I('pin')}${esc(p.z)}</p><p class="pp">${t('from')} <b>${psy(p.p)} ${t('lei')}</b></p></div>
-<div class="pa"><a class="btn nv" href="tel:${intl(p.ph)}">${I('phone')}${t('callB')}</a><a class="btn ln" href="viber://chat?number=${encodeURIComponent(intl(p.ph))}">${t('viber')}</a><button class="btn ln wkb" type="button" data-lb="${p.w.join(',')}" data-k="0" aria-label="${t('wkSee')(p.w.length)}" title="${t('wkSee')(p.w.length)}">${I('grid')}</button></div></li>`;
+<div class="pwk">${p.w.slice(0,3).map((f,k)=>`<button type="button" class="pwi" data-lb="${p.w.join(',')}" data-k="${k}" aria-label="${t('wkSee')(p.w.length)}"><img src="img/lucrari/t/${f}.jpg" alt="" loading="lazy"></button>`).join('')}</div><div class="pa"><a class="btn nv" href="tel:${intl(p.ph)}">${I('phone')}${t('callB')}</a><a class="btn ln" href="viber://chat?number=${encodeURIComponent(intl(p.ph))}">${t('viber')}</a></div></li>`;
 const opts=(key,list)=>`<div class="opts">${list.map((o,i)=>`<button class="opt" type="button" data-pick="${key}" data-val="${i}" aria-pressed="${S[key]===i}">${esc(o)}</button>`).join('')}</div>`;
 let lastPct=0;
 const step=(n,prev,body,to,extra='')=>`<div class="wrap page"><div class="ptop">${back(prev)}<p class="prog">${S.ask?t('askTop'):cat()[lang]} · ${t('step')(n,4)}</p></div><div class="bar"><i style="width:${lastPct}%" data-w="${n*25}"></i></div>${body}<p class="err" id="err" role="alert"></p><div class="nav"><button class="btn nv" type="button" data-next="${to}">${t('next')} ${I('arrow')}</button></div>${extra}<p class="ftrust">${I('shield')}${t('ftrust')}</p></div>`;
@@ -1681,7 +1708,6 @@ done:()=>`<div class="wrap page"><div class="okb"><span class="c">${I('check')}<
 <div class="nav" style="margin-top:26px"><button class="btn ln" type="button" data-go="home">${t('newReq')}</button></div></div>`,
 list:()=>`<div class="wrap page wide">${back('home')}<h1 style="margin-top:10px">${cat()[lang]}</h1><p class="mute"><b style="color:var(--ink)">${t('listN')(cat().n)}</b></p>
 <label class="lf"><span>${t('lfL')}</span><select id="lfilt"><option value="">${t('allMd')}</option>${townOpts(S.town).replace(/ selected/,S.town?' selected':'')}</select></label>
-<div class="offer"><div><h3>${t('offH')}</h3></div><button class="btn" type="button" data-go="q1">${t('offB')} ${I('arrow')}</button></div>
 <div class="sortb" role="group">${['rec','rate','jobs'].map(k=>`<button type="button" class="sortp" data-sort="${k}" aria-pressed="${(S.sort||'rec')===k}">${t('sortL')[k]}</button>`).join('')}</div>
 <ol class="pros" id="plist">${sortP(catPros()).map(proRow).join('')}</ol></div>`,
 pro:()=>`<div class="ppg">
