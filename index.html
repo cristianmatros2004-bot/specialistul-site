@@ -1226,36 +1226,31 @@ header .logo .tld{display:inline}
 @supports(height:100lvh){.hsearch{min-height:calc(100lvh - 64px)!important}.hcue{bottom:calc(100lvh - 100svh + 16px)}}
 }
 
-/* varianta: toata pagina albastra (?tema=albastru) */
-html.tb.tbh,html.tb.tbh body{background:#0b2540}
-html.tb.tbh main,html.tb.tbh #foot{--ink:#fff;--mute:#b3c2d4;--line:rgb(255 255 255/.12);--alt:#0e2c4c;color:#fff}
-html.tb.tbh .hsearch{--ink:#0b1220;--mute:#5b6576;--line:#e6e8eb;border-radius:0!important;box-shadow:none!important}
-html.tb.tbh header{background:#0b2540!important;border-bottom:1px solid rgb(255 255 255/.1)!important;box-shadow:none!important}
-html.tb.tbh header .logo,html.tb.tbh header .hlinks button,html.tb.tbh header .hlinks a{color:#fff!important}
-html.tb.tbh header .tld{color:#8ea3bb!important}
-html.tb.tbh header .lng{background:transparent!important;border-color:rgb(255 255 255/.25)!important}
-html.tb.tbh header .lng button{color:#cfdbea!important}
-html.tb.tbh header .lng button[aria-pressed=true]{background:#fff!important;color:#0b2540!important}
-html.tb.tbh header .mbtn{background:transparent!important;border-color:rgb(255 255 255/.25)!important;color:#fff!important}
-html.tb.tbh header .mbi i{background:#fff!important}
-html.tb.tbh header #nPro{background:var(--yel)!important;border-color:var(--yel)!important;color:#0b2540!important}
-html.tb.tbh .why2{background:#0e2c4c}
-html.tb.tbh .w2l li{background:rgb(255 255 255/.05);border-color:rgb(255 255 255/.1)}
-html.tb.tbh .w2l li:hover{box-shadow:0 18px 36px -24px rgb(0 0 0/.6)}
-html.tb.tbh .w2i{background:var(--yel);color:#0b2540}
-html.tb.tbh .w2l li:nth-child(even) .w2i{background:#fff;color:#0b2540}
-html.tb.tbh .w2c .btn{background:var(--yel)!important;color:#0b2540!important;border-color:var(--yel)!important}
-html.tb.tbh .proband{background:#081a2e}
-html.tb.tbh header .mk{background:var(--yel)!important}
-html.tb.tbh header .mk svg{stroke:#0b2540!important}
-html.tb.tbh .proband .btn{background:var(--yel)!important;color:#0b2540!important;border-color:var(--yel)!important}
-html.tb.tbh .svc{background:transparent!important}
-html.tb.tbh .gchip{background:rgb(255 255 255/.06)!important;border-color:rgb(255 255 255/.18)!important;color:#dbe5f0!important}
-html.tb.tbh .gchip[aria-pressed=true],html.tb.tbh .gchip.on{background:var(--yel)!important;border-color:var(--yel)!important;color:#0b2540!important}
-html.tb.tbh .moreb{background:transparent!important;border-color:rgb(255 255 255/.3)!important;color:#fff!important}
-html.tb.tbh .card:hover{background:rgb(255 255 255/.05)!important}
-html.tb.tbh .hsearch{background:radial-gradient(900px 520px at 88% 8%,#1f5791 0,transparent 62%),#0b2540!important}
-html.tb.tbh .hsearch::after{-webkit-mask-image:linear-gradient(#000 70%,transparent);mask-image:linear-gradient(#000 70%,transparent)}
+
+/* v20: valuri si treceri albastru-alb, mai mult albastru */
+.hsearch{border-radius:0!important;box-shadow:none!important;background:radial-gradient(900px 520px at 88% 8%,#1f5791 0,transparent 62%),#0b2540!important}
+.hsearch::after{-webkit-mask-image:linear-gradient(#000 60%,transparent);mask-image:linear-gradient(#000 60%,transparent)}
+.hwave{position:relative;z-index:1;height:110px;margin-top:-1px;line-height:0;background:linear-gradient(180deg,#e7eff9 0,#fff 100%)}
+.hwave svg{display:block;width:100%;height:100%}
+.hwave path{fill:#0b2540}
+.svc{position:relative}
+.svc h2::before{content:"";display:block;width:44px;height:4px;border-radius:4px;background:var(--yel);margin-bottom:14px}
+.why2{background:linear-gradient(180deg,#fff 0,#e9f1fa 180px,#e9f1fa 100%)!important}
+.w2l li{border-color:#d6e2f0}
+.w2i{box-shadow:0 8px 18px -10px rgb(11 37 64/.6)}
+.w2h h2::before{content:"";display:block;width:44px;height:4px;border-radius:4px;background:var(--yel);margin:0 auto 14px}
+.pwave{height:80px;line-height:0;background:#e9f1fa;margin-bottom:-1px}
+.pwave svg{display:block;width:100%;height:100%}
+.pwave path{fill:#0b2540}
+.proband{background:#0b2540!important;padding-top:28px!important}
+.moreb{background:var(--navy)!important;color:#fff!important;border-color:var(--navy)!important}
+.moreb:hover{background:#163a63!important}
+.gchip[aria-pressed=true]{background:var(--navy)!important;border-color:var(--navy)!important;color:#fff!important}
+.card .ph{box-shadow:0 0 0 2px #fff,0 0 0 3px #d6e2f0}
+@media(max-width:900px){.hwave{height:130px}.pwave{height:56px}.hcue{bottom:16px!important}.hsearch{min-height:calc(100svh - 64px)!important}}
+.svc{border-top:0!important}
+.pwave{margin-bottom:-2px;position:relative;z-index:1}
+.hsearch::before{display:none!important}
 </style>
 </head>
 <body>
@@ -1274,7 +1269,6 @@ html.tb.tbh .hsearch::after{-webkit-mask-image:linear-gradient(#000 70%,transpar
 <dialog id="sgn"><form id="sgf" novalidate><button type="button" class="sgx" id="sgx" aria-label="Închide">×</button><h3 id="sgH"></h3><p class="sgp" id="sgP"></p><label class="l" for="sgName" id="sgLn"></label><input class="f" id="sgName" autocomplete="name"><label class="l" for="sgPhone" id="sgLp"></label><input class="f" id="sgPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="0__ ___ ___"><label class="l" for="sgSvc" id="sgLs"></label><select class="f" id="sgSvc"></select><label class="l" for="sgTown" id="sgLt"></label><input class="f" id="sgTown"><p class="err" id="sgErr" role="alert"></p><button class="btn wide" type="submit" id="sgB"></button><p class="mute sgnote" id="sgNote"></p></form></dialog>
 <dialog id="dlg"><span class="dic" id="dlgIc"></span><h3 id="dlgH"></h3><p id="dlgTop"></p><p class="num" id="dlgNum"></p><p id="dlgSub" class="mute"></p><button class="btn nv wide" id="dlgOk" type="button">OK</button></dialog>
 <script>
-if(/[?&]tema=albastru/.test(location.search)){document.documentElement.classList.add('tb');try{sessionStorage.setItem('tb','1')}catch(e){}}else{try{if(sessionStorage.getItem('tb'))document.documentElement.classList.add('tb')}catch(e){}}
 {
 const P={chev:`<path d="m9 6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>`,lock:`<rect x="5" y="11" width="14" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="2"/>`,clock:`<circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>`,
 plumb:'<path d="M4 9h8a3 3 0 0 1 3 3v1h3a2 2 0 0 1 2 2v1"/><path d="M4 6v6"/><path d="M8 6V3h4"/><path d="M20 19.5c0 1-.7 1.5-1.5 1.5S17 20.5 17 19.5s1.5-2.5 1.5-2.5S20 18.5 20 19.5z"/>',
@@ -1728,12 +1722,12 @@ const opts=(key,list)=>`<div class="opts">${list.map((o,i)=>`<button class="opt"
 let lastPct=0;
 const step=(n,prev,body,to,extra='')=>`<div class="wrap page"><div class="ptop">${back(prev)}<p class="prog">${S.ask?t('askTop'):cat()[lang]} · ${t('step')(n,4)}</p></div><div class="bar"><i style="width:${lastPct}%" data-w="${n*25}"></i></div>${body}<p class="err" id="err" role="alert"></p><div class="nav"><button class="btn nv" type="button" data-next="${to}">${t('next')} ${I('arrow')}</button></div>${extra}<p class="ftrust">${I('shield')}${t('ftrust')}</p></div>`;
 const views={
-home:()=>{const g=S.grp||'all';return `<section class="hsearch"><div class="wrap hgrid"><div class="hin"><span class="heb">${I('shield')}${t('hEb')}</span><h1>${t('h1')}</h1><p class="sub">${t('sub')}</p><form class="sbox" id="sbox" novalidate><label class="sin scat"><span class="sic">${I('search')}</span><input id="hq" type="text" autocomplete="off" enterkeyhint="search" placeholder="${t('hqPh')}" aria-label="${t('hqPh')}" value="${esc(S.hq||'')}"></label><label class="sel sloc"><span class="sic">${I('pin')}</span><select id="sLoc" aria-label="${t('locSel')}">${townOpts(S.town,'s')}</select></label><button class="btn" type="submit">${t('sGo')}</button><div class="hdrop" id="hdrop" hidden></div></form><div id="hres" aria-live="polite">${S.hq?resH(S.hq):''}</div><button type="button" class="hall" data-allsvc="1">${I('grid')}<span>${t('hAll')}</span>${I('arrow')}</button><div class="htrust"><span>${I('lock')}${t('hLock')}</span><span>${I('check')}${t('hFree')}</span></div></div><div class="dmh idle" id="dmh"><div class="dhs">${t('dmS').map((x,i)=>`<button type="button" class="dstp${i===0?' on':''}" data-dm="${i}"><em class="dn">${i+1}</em><b>${x[0]}</b><i class="dbar"><i></i></i></button>`).join('')}</div>${dphH()}</div></div><button type="button" class="hcue" data-fhome="cats" aria-label="${t('fAll')}">${I('down')}</button></section>
+home:()=>{const g=S.grp||'all';return `<section class="hsearch"><div class="wrap hgrid"><div class="hin"><span class="heb">${I('shield')}${t('hEb')}</span><h1>${t('h1')}</h1><p class="sub">${t('sub')}</p><form class="sbox" id="sbox" novalidate><label class="sin scat"><span class="sic">${I('search')}</span><input id="hq" type="text" autocomplete="off" enterkeyhint="search" placeholder="${t('hqPh')}" aria-label="${t('hqPh')}" value="${esc(S.hq||'')}"></label><label class="sel sloc"><span class="sic">${I('pin')}</span><select id="sLoc" aria-label="${t('locSel')}">${townOpts(S.town,'s')}</select></label><button class="btn" type="submit">${t('sGo')}</button><div class="hdrop" id="hdrop" hidden></div></form><div id="hres" aria-live="polite">${S.hq?resH(S.hq):''}</div><button type="button" class="hall" data-allsvc="1">${I('grid')}<span>${t('hAll')}</span>${I('arrow')}</button><div class="htrust"><span>${I('lock')}${t('hLock')}</span><span>${I('check')}${t('hFree')}</span></div></div><div class="dmh idle" id="dmh"><div class="dhs">${t('dmS').map((x,i)=>`<button type="button" class="dstp${i===0?' on':''}" data-dm="${i}"><em class="dn">${i+1}</em><b>${x[0]}</b><i class="dbar"><i></i></i></button>`).join('')}</div>${dphH()}</div></div><button type="button" class="hcue" data-fhome="cats" aria-label="${t('fAll')}">${I('down')}</button></section><div class="hwave" aria-hidden="true"><svg viewBox="0 0 1440 120" preserveAspectRatio="none"><path d="M0 0H1440V64C1100 136 340 136 0 64Z"/></svg></div>
 <section class="svc" id="cats"><div class="wrap"><h2>${t('popH')}</h2>
 <div class="gchips" role="group" aria-label="${t('grpL')}">${Object.keys(GI).map(k=>`<button class="gchip" type="button" data-grp="${k}" aria-pressed="${g===k}">${I(GI[k])}${t('grp')[k]}</button>`).join('')}</div>
 <div id="cwrap">${gCards(g)}</div></div></section>
 <section class="sec why2" id="how"><div class="wrap"><div class="w2h"><h2>${t('whyH')}</h2><p>${t('whyP')}</p></div><ul class="w2l">${t('whyL').map(x=>`<li><span class="w2i">${I(x[0])}</span><h3>${x[1]}</h3><p>${x[2]}</p></li>`).join('')}</ul><div class="w2c"><button class="btn" type="button" data-findbox="1">${t('w2Cta')} ${I('arrow')}</button></div></div></section>
-<section class="proband"><div class="wrap"><div><h2 style="color:#fff;margin-bottom:.2em">${t('proBH')}</h2><p>${t('proBP')}</p></div><button class="btn" type="button" data-go="pro">${t('proBB')}</button></div></section>`},
+<div class="pwave" aria-hidden="true"><svg viewBox="0 0 1440 90" preserveAspectRatio="none"><path d="M0 90V54C340 -6 1100 -6 1440 54V90Z"/></svg></div><section class="proband"><div class="wrap"><div><h2 style="color:#fff;margin-bottom:.2em">${t('proBH')}</h2><p>${t('proBP')}</p></div><button class="btn" type="button" data-go="pro">${t('proBB')}</button></div></section>`},
 q1:()=>{const c=cat(),L=c.q[lang].concat(t('otherO'));if(S.ask)return step(1,'home',`<h1>${t('askQ')}</h1><label class="l" for="whatTxt">${t('askL')}</label><textarea class="f askta" id="whatTxt" rows="5" maxlength="600" placeholder="${t('askPh')}">${esc(S.whatTxt||'')}</textarea>`,'q2');return step(1,'list',`<h1>${t('q1')}</h1>${opts('what',L).replace(/<\/div>$/,`<input class="f oth" id="whatTxt" aria-label="${t('otherL')}" placeholder="${t('otherPh')}" value="${esc(S.whatTxt||'')}"${S.what===L.length-1?'':' hidden'}></div>`)}`,'q2')},
 q2:()=>step(2,'q1',`<h1>${t('q2')}</h1><p class="tg">${t('popT')}</p><div class="opts tlist">${POP.map(x=>`<button class="opt" type="button" data-town="${esc(x)}" aria-pressed="${S.town===x}">${esc(x)}</button>`).join('')}</div><label class="l" for="town">${t('townL')}</label><select class="f" id="town">${townOpts(S.town,true).replace(/<option( selected)?>([^<]*)<\/option>/g,(m,x,v)=>POP.includes(v)?'':m)}</select>`,'q3'),
 q3:()=>step(3,'q2',`<h1>${t('q3')}</h1>${opts('when',t('whenO')).replace('class="opts"','class="opts o3"')}`,'q4'),
@@ -1760,7 +1754,7 @@ pro:()=>`<div class="ppg">
 doc:()=>{const d=DOCS[S.doc]||DOCS.terms;return `<div class="wrap page doc">${back('home')}<h1>${t('dT')[S.doc]||d.t}</h1>${t('docNote')?`<p class="dnote">${t('docNote')}</p>`:''}${d.draft?`<p class="draft">Model provizoriu. Textul trebuie verificat de un jurist și completat cu datele firmei înainte de lansare.</p>`:''}${d.b}</div>`}
 };
 
-const render=(anim)=>{document.documentElement.classList.toggle('tbh',S.v==='home');
+const render=(anim)=>{
   app.classList.remove('enter');
   app.innerHTML=views[S.v]();
   hvStop();if(document.getElementById('hviz'))HV.t=setTimeout(()=>hvRun(1),2400);
