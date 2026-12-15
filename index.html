@@ -1343,6 +1343,14 @@ header{background:#f4f8fd!important;border-bottom-color:#e2eaf4!important}
 @supports(height:100lvh){.hsearch{min-height:calc(100lvh + 24px)!important}}
 .hsearch .hcue{bottom:auto!important;top:calc(100svh - 64px - 104px)!important}
 }
+
+/* v30: mai putin gol sub sageata pe telefon */
+@media(max-width:900px){
+.hsearch{padding-bottom:150px!important}
+@supports(height:100lvh){.hsearch .hcue{top:calc(100lvh - 64px - 112px)!important}}
+.hwave{height:24px!important}
+}
+@media(max-width:900px){.hsearch{min-height:calc(100vh - 40px)!important}@supports(height:100lvh){.hsearch{min-height:calc(100lvh - 40px)!important}.hsearch .hcue{top:calc(100lvh - 64px - 104px)!important}}}
 </style>
 </head>
 <body>
