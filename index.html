@@ -1336,6 +1336,13 @@ header{background:#f4f8fd!important;border-bottom-color:#e2eaf4!important}
 .hwave{height:56px!important}
 .pwave{height:48px!important}
 @media(max-width:900px){.hwave{height:32px!important}.pwave{height:28px!important}}
+
+/* v29: pe telefon albastrul trece sigur de marginea de jos (sub bara Safari) */
+@media(max-width:900px){
+.hsearch{min-height:calc(100vh + 24px)!important;padding-bottom:210px!important}
+@supports(height:100lvh){.hsearch{min-height:calc(100lvh + 24px)!important}}
+.hsearch .hcue{bottom:auto!important;top:calc(100svh - 64px - 104px)!important}
+}
 </style>
 </head>
 <body>
