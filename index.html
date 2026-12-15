@@ -1351,6 +1351,18 @@ header{background:#f4f8fd!important;border-bottom-color:#e2eaf4!important}
 .hwave{height:24px!important}
 }
 @media(max-width:900px){.hsearch{min-height:calc(100vh - 40px)!important}@supports(height:100lvh){.hsearch{min-height:calc(100lvh - 40px)!important}.hsearch .hcue{top:calc(100lvh - 64px - 104px)!important}}}
+
+/* v31: pe telefon hero mai inalt decat ecranul real + spatiere mai aerisita */
+@media(max-width:900px){
+.hsearch{min-height:calc(max(100lvh, var(--sh,100lvh)) + 20px)!important;padding-top:28px!important;padding-bottom:170px!important}
+.hsearch .heb{margin-bottom:22px!important}
+.hsearch h1{margin:0 0 20px!important}
+.hsearch .sub{margin:0 0 32px!important}
+.hsearch #sbox{margin-bottom:18px!important}
+.hsearch .hall{margin-bottom:28px!important}
+.hsearch .htrust{gap:12px!important}
+.hsearch .hcue{top:auto!important;bottom:calc(max(100lvh, var(--sh,100lvh)) - 100svh + 120px)!important}
+}
 </style>
 </head>
 <body>
@@ -1369,6 +1381,8 @@ header{background:#f4f8fd!important;border-bottom-color:#e2eaf4!important}
 <dialog id="sgn"><form id="sgf" novalidate><button type="button" class="sgx" id="sgx" aria-label="Închide">×</button><h3 id="sgH"></h3><p class="sgp" id="sgP"></p><label class="l" for="sgName" id="sgLn"></label><input class="f" id="sgName" autocomplete="name"><label class="l" for="sgPhone" id="sgLp"></label><input class="f" id="sgPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="0__ ___ ___"><label class="l" for="sgSvc" id="sgLs"></label><select class="f" id="sgSvc"></select><label class="l" for="sgTown" id="sgLt"></label><input class="f" id="sgTown"><p class="err" id="sgErr" role="alert"></p><button class="btn wide" type="submit" id="sgB"></button><p class="mute sgnote" id="sgNote"></p></form></dialog>
 <dialog id="dlg"><span class="dic" id="dlgIc"></span><h3 id="dlgH"></h3><p id="dlgTop"></p><p class="num" id="dlgNum"></p><p id="dlgSub" class="mute"></p><button class="btn nv wide" id="dlgOk" type="button">OK</button></dialog>
 <script>
+try{if(matchMedia('(max-width:900px)').matches){document.documentElement.style.setProperty('--sh',Math.max(screen.height,innerHeight)+'px')}}catch(e){}
+
 {
 const P={chev:`<path d="m9 6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>`,lock:`<rect x="5" y="11" width="14" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="2"/>`,clock:`<circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>`,
 plumb:'<path d="M4 9h8a3 3 0 0 1 3 3v1h3a2 2 0 0 1 2 2v1"/><path d="M4 6v6"/><path d="M8 6V3h4"/><path d="M20 19.5c0 1-.7 1.5-1.5 1.5S17 20.5 17 19.5s1.5-2.5 1.5-2.5S20 18.5 20 19.5z"/>',
