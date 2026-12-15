@@ -1225,6 +1225,37 @@ header .logo .tld{display:inline}
 .hsearch{min-height:calc(100svh - 64px)!important}
 @supports(height:100lvh){.hsearch{min-height:calc(100lvh - 64px)!important}.hcue{bottom:calc(100lvh - 100svh + 16px)}}
 }
+
+/* varianta: toata pagina albastra (?tema=albastru) */
+html.tb.tbh,html.tb.tbh body{background:#0b2540}
+html.tb.tbh main,html.tb.tbh #foot{--ink:#fff;--mute:#b3c2d4;--line:rgb(255 255 255/.12);--alt:#0e2c4c;color:#fff}
+html.tb.tbh .hsearch{--ink:#0b1220;--mute:#5b6576;--line:#e6e8eb;border-radius:0!important;box-shadow:none!important}
+html.tb.tbh header{background:#0b2540!important;border-bottom:1px solid rgb(255 255 255/.1)!important;box-shadow:none!important}
+html.tb.tbh header .logo,html.tb.tbh header .hlinks button,html.tb.tbh header .hlinks a{color:#fff!important}
+html.tb.tbh header .tld{color:#8ea3bb!important}
+html.tb.tbh header .lng{background:transparent!important;border-color:rgb(255 255 255/.25)!important}
+html.tb.tbh header .lng button{color:#cfdbea!important}
+html.tb.tbh header .lng button[aria-pressed=true]{background:#fff!important;color:#0b2540!important}
+html.tb.tbh header .mbtn{background:transparent!important;border-color:rgb(255 255 255/.25)!important;color:#fff!important}
+html.tb.tbh header .mbi i{background:#fff!important}
+html.tb.tbh header #nPro{background:var(--yel)!important;border-color:var(--yel)!important;color:#0b2540!important}
+html.tb.tbh .why2{background:#0e2c4c}
+html.tb.tbh .w2l li{background:rgb(255 255 255/.05);border-color:rgb(255 255 255/.1)}
+html.tb.tbh .w2l li:hover{box-shadow:0 18px 36px -24px rgb(0 0 0/.6)}
+html.tb.tbh .w2i{background:var(--yel);color:#0b2540}
+html.tb.tbh .w2l li:nth-child(even) .w2i{background:#fff;color:#0b2540}
+html.tb.tbh .w2c .btn{background:var(--yel)!important;color:#0b2540!important;border-color:var(--yel)!important}
+html.tb.tbh .proband{background:#081a2e}
+html.tb.tbh header .mk{background:var(--yel)!important}
+html.tb.tbh header .mk svg{stroke:#0b2540!important}
+html.tb.tbh .proband .btn{background:var(--yel)!important;color:#0b2540!important;border-color:var(--yel)!important}
+html.tb.tbh .svc{background:transparent!important}
+html.tb.tbh .gchip{background:rgb(255 255 255/.06)!important;border-color:rgb(255 255 255/.18)!important;color:#dbe5f0!important}
+html.tb.tbh .gchip[aria-pressed=true],html.tb.tbh .gchip.on{background:var(--yel)!important;border-color:var(--yel)!important;color:#0b2540!important}
+html.tb.tbh .moreb{background:transparent!important;border-color:rgb(255 255 255/.3)!important;color:#fff!important}
+html.tb.tbh .card:hover{background:rgb(255 255 255/.05)!important}
+html.tb.tbh .hsearch{background:radial-gradient(900px 520px at 88% 8%,#1f5791 0,transparent 62%),#0b2540!important}
+html.tb.tbh .hsearch::after{-webkit-mask-image:linear-gradient(#000 70%,transparent);mask-image:linear-gradient(#000 70%,transparent)}
 </style>
 </head>
 <body>
@@ -1243,6 +1274,7 @@ header .logo .tld{display:inline}
 <dialog id="sgn"><form id="sgf" novalidate><button type="button" class="sgx" id="sgx" aria-label="Închide">×</button><h3 id="sgH"></h3><p class="sgp" id="sgP"></p><label class="l" for="sgName" id="sgLn"></label><input class="f" id="sgName" autocomplete="name"><label class="l" for="sgPhone" id="sgLp"></label><input class="f" id="sgPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="0__ ___ ___"><label class="l" for="sgSvc" id="sgLs"></label><select class="f" id="sgSvc"></select><label class="l" for="sgTown" id="sgLt"></label><input class="f" id="sgTown"><p class="err" id="sgErr" role="alert"></p><button class="btn wide" type="submit" id="sgB"></button><p class="mute sgnote" id="sgNote"></p></form></dialog>
 <dialog id="dlg"><span class="dic" id="dlgIc"></span><h3 id="dlgH"></h3><p id="dlgTop"></p><p class="num" id="dlgNum"></p><p id="dlgSub" class="mute"></p><button class="btn nv wide" id="dlgOk" type="button">OK</button></dialog>
 <script>
+if(/[?&]tema=albastru/.test(location.search)){document.documentElement.classList.add('tb');try{sessionStorage.setItem('tb','1')}catch(e){}}else{try{if(sessionStorage.getItem('tb'))document.documentElement.classList.add('tb')}catch(e){}}
 {
 const P={chev:`<path d="m9 6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>`,lock:`<rect x="5" y="11" width="14" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="2"/>`,clock:`<circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>`,
 plumb:'<path d="M4 9h8a3 3 0 0 1 3 3v1h3a2 2 0 0 1 2 2v1"/><path d="M4 6v6"/><path d="M8 6V3h4"/><path d="M20 19.5c0 1-.7 1.5-1.5 1.5S17 20.5 17 19.5s1.5-2.5 1.5-2.5S20 18.5 20 19.5z"/>',
@@ -1728,7 +1760,7 @@ pro:()=>`<div class="ppg">
 doc:()=>{const d=DOCS[S.doc]||DOCS.terms;return `<div class="wrap page doc">${back('home')}<h1>${t('dT')[S.doc]||d.t}</h1>${t('docNote')?`<p class="dnote">${t('docNote')}</p>`:''}${d.draft?`<p class="draft">Model provizoriu. Textul trebuie verificat de un jurist și completat cu datele firmei înainte de lansare.</p>`:''}${d.b}</div>`}
 };
 
-const render=(anim)=>{
+const render=(anim)=>{document.documentElement.classList.toggle('tbh',S.v==='home');
   app.classList.remove('enter');
   app.innerHTML=views[S.v]();
   hvStop();if(document.getElementById('hviz'))HV.t=setTimeout(()=>hvRun(1),2400);
