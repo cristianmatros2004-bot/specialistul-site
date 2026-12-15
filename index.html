@@ -1107,6 +1107,8 @@ header .mpanel [data-go=pro]{border:0!important;background:none!important;paddin
 .ppg #plans h2,.ppg #plans .ppw>h2{text-align:center!important;width:100%}
 
 @media(min-width:901px){.ppg .ppben{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+.ppg .ppcta h2{max-width:22em}
 </style>
 </head>
 <body>
@@ -1159,7 +1161,7 @@ pBen:[['coin','Sumă fixă, oricâte lucrări','Primești și o mie de lucrări,
 pStepsH:'Cum începi',pSteps:[['Te înscrii','Serviciile, zona și câteva poze. 5 minute.'],['Te verificăm','Actele și lucrările, în câteva ore.'],['Primești clienți','Cererile vin direct pe telefon.']],
 pPlansH:'Alege abonamentul',pPlansP:'Fără comision și fără costuri ascunse.',
 pFaqH:'Întrebări frecvente',pFaq:[['Plătesc comision din lucrare?','Nu. Plătești doar abonamentul. Prețul lucrării îl stabilești direct cu clientul.'],['Ce acte îmi trebuie?','Buletinul de identitate. Pentru firme și extrasul din registru (IDNO). Dacă ai autorizații (de ex. pentru gaz sau electricitate), le adaugi în profil.'],['Primesc factură?','Da. Firmele primesc factură fiscală cu TVA pentru fiecare lună.'],['Cum plătesc?','Cu cardul sau prin transfer bancar, lunar sau o dată pe an. Plata pe un an îți dă 2 luni gratis.']],
-pCtaH:'Gata să primești mai mulți clienți?',pCtaB:'Mă înscriu',
+vH:'Locul unde clienții caută primul',vP:'Vrem ca Specialistul.md să fie locul la care se gândește oricine are o problemă în casă. Nimeni să nu mai caute pe Google „meșter acoperiș” sau „electrician Chișinău”: intră pe Specialistul.md și găsește tot ce are nevoie, într-un singur loc. Iar tu ești acolo.',vBen:[['grid','Totul într-un singur loc','De la un robinet care curge până la un acoperiș nou: 29 de servicii, o singură platformă.'],['star','Clienții au încredere','Văd recenzii, poze cu lucrări și semnul „Meșter verificat”. Aleg mai ușor și sună mai repede.'],['home','Revin de fiecare dată','Un client mulțumit se întoarce pentru următoarea lucrare din casă și te recomandă mai departe.']],pCtaH:'Ești gata de mai mulți clienți? Noi îți umplem calendarul.',pCtaB:'Mă înscriu',
 fAbout:'Meșteri verificați din toată Moldova, într-un singur loc.',fCli:'Pentru clienți',fPro:'Pentru meșteri',fCon:'Contact',fAll:'Toate serviciile',fPlans:'Abonamente',fWrite:'Scrie-ne',fRights:'Toate drepturile rezervate.',
 dT:{terms:'Termeni și condiții',privacy:'Politica de confidențialitate',cookies:'Politica de cookie-uri',about:'Despre noi',contact:'Contact'},docNote:'',
 nHow:'Cum funcționează',nPro:'Sunt meșter',fNote:'Prototip. Meșterii, telefoanele și prețurile sunt exemple.',
@@ -1201,7 +1203,7 @@ pBen:[['coin','Фиксированная сумма','Хоть тысяча з�
 pStepsH:'Как начать',pSteps:[['Регистрируетесь','Услуги, район и несколько фото. 5 минут.'],['Мы проверяем','Документы и работы, за несколько часов.'],['Получаете клиентов','Заявки приходят прямо на телефон.']],
 pPlansH:'Выберите подписку',pPlansP:'Без комиссии и скрытых платежей.',
 pFaqH:'Частые вопросы',pFaq:[['Я плачу комиссию с работы?','Нет. Вы платите только подписку. Цену работы вы договариваете с клиентом напрямую.'],['Какие нужны документы?','Удостоверение личности. Для фирм — выписка из реестра (IDNO). Если есть разрешения (например, на газ или электричество), добавьте их в профиль.'],['Я получу счёт?','Да. Фирмы получают налоговую накладную с НДС за каждый месяц.'],['Как оплатить?','Картой или банковским переводом, помесячно или раз в год. При оплате за год — 2 месяца бесплатно.']],
-pCtaH:'Готовы получать больше клиентов?',pCtaB:'Зарегистрироваться',
+vH:'Место, где клиенты ищут в первую очередь',vP:'Мы хотим, чтобы Specialistul.md был первым, о чём вспоминают при любой проблеме в доме. Не искать в Google «мастер кровля» или «электрик Кишинёв», а сразу зайти на Specialistul.md и найти всё нужное в одном месте. И вы там уже есть.',vBen:[['grid','Всё в одном месте','От протекающего крана до новой крыши: 29 услуг на одной платформе.'],['star','Клиенты доверяют','Они видят отзывы, фото работ и значок «Проверенный мастер». Выбирают легче и звонят быстрее.'],['home','Возвращаются снова','Довольный клиент приходит за следующей работой по дому и рекомендует вас другим.']],pCtaH:'Готовы к новым клиентам? Мы заполним ваш календарь.',pCtaB:'Зарегистрироваться',
 fAbout:'Проверенные мастера со всей Молдовы в одном месте.',fCli:'Клиентам',fPro:'Мастерам',fCon:'Контакты',fAll:'Все услуги',fPlans:'Подписки',fWrite:'Напишите нам',fRights:'Все права защищены.',
 dT:{terms:'Условия использования',privacy:'Политика конфиденциальности',cookies:'Политика cookie',about:'О нас',contact:'Контакты'},docNote:'Документ пока доступен только на румынском языке.',
 nHow:'Как это работает',nPro:'Я мастер',fNote:'Прототип. Мастера, телефоны и цены — примеры.',
@@ -1596,9 +1598,9 @@ list:()=>`<div class="wrap page wide">${back('home')}<h1 style="margin-top:10px"
 pro:()=>`<div class="ppg">
 <section class="pps pphero"><div class="ppw">${back('home')}<h1>${t('proH')}</h1><p class="ppl">${t('pSub')}</p><div class="mfree2"><div class="mfr1"><span class="mfi">${I('gift')}</span><div><b>${t('mfH')}</b><p>${t('mfP')}</p></div></div><div class="mleft"><i class="gdot"></i>${t('promoP')}</div></div></div></section>
 <section class="pps" id="plans"><div class="ppw"><h2>${t('pPlansH')}</h2><p class="ppl">${t('pPlansP')}</p><div class="bill" role="group" aria-label="${t('billL')}"><button type="button" data-bill="m" aria-pressed="${S.bill!=='y'}">${t('billM')}</button><button type="button" data-bill="y" aria-pressed="${S.bill==='y'}">${t('billY')} <em>${t('billTag')}</em></button></div><div id="plansBox">${plansH()}</div></div></section>
-<section class="pps ppalt"><div class="ppw"><h2>${t('mkH')}</h2><p class="ppl">${t('mkP')}</p><ul class="ppben">${t('pBen').map(([ic,h,x])=>`<li><span class="ppi">${I(ic)}</span><div><h3>${h}</h3><p>${x}</p></div></li>`).join('')}</ul></div></section>
-<section class="pps"><div class="ppw"><h2>${t('pStepsH')}</h2><ol class="ppst">${t('pSteps').map(([h,x],i)=>`<li><span class="ppn">${i+1}</span><div><h3>${h}</h3><p>${x}</p></div></li>`).join('')}</ol></div></section>
-<section class="pps ppalt"><div class="ppw"><h2>${t('pFaqH')}</h2><div class="ppfaq">${t('pFaq').map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join('')}</div></div></section>
+<section class="pps ppalt"><div class="ppw"><h2>${t('mkH')}</h2><p class="ppl">${t('mkP')}</p><ul class="ppben">${t('pBen').map(([ic,h,x])=>`<li><span class="ppi">${I(ic)}</span><div><h3>${h}</h3><p>${x}</p></div></li>`).join('')}</ul></div></section><section class="pps ppvis"><div class="ppw"><h2>${t('vH')}</h2><p class="ppl">${t('vP')}</p><ul class="ppben">${t('vBen').map(([ic,h,x])=>`<li><span class="ppi">${I(ic)}</span><div><h3>${h}</h3><p>${x}</p></div></li>`).join('')}</ul></div></section>
+<section class="pps ppalt"><div class="ppw"><h2>${t('pStepsH')}</h2><ol class="ppst">${t('pSteps').map(([h,x],i)=>`<li><span class="ppn">${i+1}</span><div><h3>${h}</h3><p>${x}</p></div></li>`).join('')}</ol></div></section>
+<section class="pps"><div class="ppw"><h2>${t('pFaqH')}</h2><div class="ppfaq">${t('pFaq').map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join('')}</div></div></section>
 <section class="pps ppcta"><div class="ppw"><h2>${t('pCtaH')}</h2><button class="btn ppcb" type="button" data-scroll="plans">${t('pCtaB')} ${I('arrow')}</button></div></section></div>`,
 doc:()=>{const d=DOCS[S.doc]||DOCS.terms;return `<div class="wrap page doc">${back('home')}<h1>${t('dT')[S.doc]||d.t}</h1>${t('docNote')?`<p class="dnote">${t('docNote')}</p>`:''}${d.draft?`<p class="draft">Model provizoriu. Textul trebuie verificat de un jurist și completat cu datele firmei înainte de lansare.</p>`:''}${d.b}</div>`}
 };
