@@ -1572,7 +1572,20 @@ header .lng button{min-width:40px!important;min-height:40px!important;color:#334
 /* v54: subtitlurile de secțiune pe un rând pe calculator, echilibrate pe telefon */
 .w2h{max-width:860px!important}
 .w2h p{text-wrap:balance}
-@media(min-width:901px){.w2h p{white-space:nowrap}}
+
+
+/* v55: Servicii – butonul „Vezi toate” coboară spre capătul secțiunii */
+@media(min-width:901px){
+#cats{display:flex;flex-direction:column}
+#cats>.wrap{flex:1;display:flex;flex-direction:column;width:100%}
+#cats #cwrap{flex:1;display:flex;flex-direction:column}
+#cats .moreb{margin-top:auto!important;margin-bottom:8px!important;align-self:center;position:relative;top:0}
+#cats #cgrid{margin-bottom:28px}
+}
+
+/* v56: 12 servicii vizibile înainte de „Vezi toate” */
+.cards.c9 .card:nth-child(n+10){display:flex!important}
+.cards.c9 .card:nth-child(n+13){display:none!important}
 </style>
 </head>
 <body>
@@ -1783,7 +1796,7 @@ contact:{t:'Contact',b:`<p>Îți răspundem de luni până vineri, de obicei în
 };
 const psy=n=>n>=100&&n%50===0?n-1:n;
 const cardH=c=>`<button class="card" type="button" data-cat="${c.id}"><span class="ph"><img class="lz" src="img/s/${c.img}.webp" alt="" loading="lazy" decoding="async" width="440" height="330" style="object-position:${c.pos}"></span><span class="tx"><b>${c[lang]}</b><small>${t('mN')(c.n)}</small><span class="cpr">${t('from')} ${psy(c.from)} ${t('lei')}</span></span><span class="cgo">${I('chev')}</span></button>`;
-const gCards=g=>{const L=g==='all'?(S.allOpen?cats:cats.slice(0,9)):GR[g].map(id=>cats.find(c=>c.id===id));return `<div class="cards${g==='all'&&!S.allOpen?' c9':''}" id="cgrid">${L.map(cardH).join('')}${g==='all'&&S.allOpen?`<button class="card askc" type="button" data-ask="1"><span class="ph">${I('chat')}</span><span class="tx"><b>${t('askH')}</b><small>${t('askP')}</small></span><span class="askgo">${t('askB')} ${I('arrow')}</span></button>`:''}</div>${g==='all'&&!S.allOpen?`<button class="btn ln moreb" type="button" data-more="1">${t('moreC')(cats.length)} ${I('down')}</button>`:''}`};
+const gCards=g=>{const L=g==='all'?(S.allOpen?cats:cats.slice(0,12)):GR[g].map(id=>cats.find(c=>c.id===id));return `<div class="cards${g==='all'&&!S.allOpen?' c9':''}" id="cgrid">${L.map(cardH).join('')}${g==='all'&&S.allOpen?`<button class="card askc" type="button" data-ask="1"><span class="ph">${I('chat')}</span><span class="tx"><b>${t('askH')}</b><small>${t('askP')}</small></span><span class="askgo">${t('askB')} ${I('arrow')}</span></button>`:''}</div>${g==='all'&&!S.allOpen?`<button class="btn ln moreb" type="button" data-more="1">${t('moreC')(cats.length)} ${I('down')}</button>`:''}`};
 const RA=['Anenii Noi','Basarabeasca','Briceni','Cahul','Cantemir','Călărași','Căușeni','Cimișlia','Criuleni','Dondușeni','Drochia','Dubăsari','Edineț','Fălești','Florești','Glodeni','Hîncești','Ialoveni','Leova','Nisporeni','Ocnița','Orhei','Rezina','Rîșcani','Sîngerei','Soroca','Strășeni','Șoldănești','Ștefan Vodă','Taraclia','Telenești','Ungheni','UTA Găgăuzia'];
 const TW={chi:['Chișinău','Chișinău – Botanica','Chișinău – Buiucani','Chișinău – Centru','Chișinău – Ciocana','Chișinău – Râșcani','Durlești','Codru','Stăuceni','Ghidighici','Vatra','Trușeni','Cricova','Grătiești','Băcioi','Bubuieci','Budești','Colonița','Tohatin','Sîngera','Vadul lui Vodă','Ciorescu','Condrița','Cruzești','Ialoveni','Dănceni','Cojușna','Strășeni','Anenii Noi','Criuleni'],
 city:['Bălți','Orhei','Cahul','Ungheni','Soroca','Comrat','Hîncești','Căușeni','Edineț','Florești','Drochia','Călărași','Sîngerei','Fălești','Nisporeni','Rîșcani','Glodeni','Ștefan Vodă','Cimișlia','Leova','Rezina','Telenești','Briceni','Ocnița','Dondușeni','Șoldănești','Basarabeasca','Taraclia','Ceadîr-Lunga','Vulcănești']};
