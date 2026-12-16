@@ -7,9 +7,22 @@
 <meta name="robots" content="noindex">
 <meta name="description" content="Găsește un meșter verificat în Moldova: instalatori, electricieni, zugravi și altele.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%277%27 fill=%27%230b2540%27/%3E%3Cpath d=%27M8 15.5 16 9l8 6.5V23a1 1 0 0 1-1 1H9a1 1 0 0 1-1-1z%27 fill=%27none%27 stroke=%27%23ffc629%27 stroke-width=%272.4%27 stroke-linejoin=%27round%27/%3E%3Cpath d=%27M12.6 17.6l2.4 2.4 4.4-4.4%27 fill=%27none%27 stroke=%27%23ffc629%27 stroke-width=%272.4%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<meta name="theme-color" content="#0b2540">
+<link rel="canonical" href="https://specialistul.md/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Specialistul.md">
+<meta property="og:title" content="Specialistul.md – meșteri verificați din toată Moldova">
+<meta property="og:description" content="Instalatori, electricieni, renovări și altele. Gratuit pentru clienți.">
+<meta property="og:url" content="https://specialistul.md/">
+<meta property="og:image" content="https://specialistul.md/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ro_MD">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'"><noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"></noscript>
 <style>
 :root{color-scheme:light;--navy:#112d4e;--navy2:#0b1f38;--yel:#ffc629;--yelh:#f2b600;--ink:#14213d;--mute:#5b6474;--line:#e3e6eb;--alt:#f4f6f9;--blue:#1d5fbf;--sel:#eaf1fb;--ok:#14804a;--err:#c0281b}
 *{box-sizing:border-box;min-width:0}
@@ -1452,6 +1465,15 @@ header #nPro.hbtn:hover{background:#ffd34f!important;border-color:#ffd34f!import
 /* v43: formular email + alt serviciu */
 #sgf .sgol{margin-top:14px}
 #sgSvc{max-height:300px;overflow-y:auto;padding:2px 2px 6px;mask-image:linear-gradient(#000 88%,transparent)}
+
+/* v44: optimizare – contrast, butoane mai mari, fără verde */
+:root{--green:var(--navy);--greenh:#123a63}
+.tld,.logo .tld,header .logo .tld{color:#5f6a7b!important}
+#foot .tld{color:#9fb0c6!important}
+#foot .fnote,.fnote{color:#a3b3c8!important}
+#foot .flinks button,#foot .fs2 button,#foot .fs2 a{min-height:40px!important}
+header .lng button{min-width:40px!important;min-height:40px!important;color:#334155}
+.gchip{min-height:40px!important}
 </style>
 </head>
 <body>
@@ -1535,7 +1557,7 @@ ver:'Verificat',bOn:'Disponibil azi',sortL:{rec:'Recomandați',rate:'Cea mai bun
 dlgCall:'Sună la acest număr:',dlgViber:'Scrie pe Viber la numărul:',dlgSub:'Spune că l-ai găsit pe Specialistul.md.',
 listN:n=>`${n} de meșteri verificați`,listP2:'Sună direct la meșterul care îți place sau la 2–3 meșteri și compară prețurile.',lfL:'Arată întâi meșterii din:',allMd:'Toată Moldova',
 offH:'Nu știi pe cine să alegi?',offP:'Trimite o singură cerere și primește oferte de la mai mulți meșteri.',offB:'Cer oferte de la toți',
-proH:'Mai multe lucrări,<br>fără să‑ți cauți clienți.',proP:'Cereri noi, direct pe telefon. Plătești o sumă fixă pe lună, fără comision, oricâte lucrări primești.',wkL:'Vezi lucrarea',sgH:'Înscrie-te',sgName:'Nume sau firmă',sgPhone:'Telefon',sgSvc:'Ce servicii faci',sgSvcH:'Alege toate meseriile tale.',sgMail:'Email',sgErrMail:'Scrie un email corect.',sgOther:'Nu ți-ai găsit serviciul?',sgOtherPh:'Scrie aici ce mai faci',sgThen:'apoi',sgErrSv:'Alege cel puțin un serviciu.',sgTown:'Localitatea',sgTownPh:'ex. Chișinău, Ialoveni',sgB:'Trimite',sgFree:'Prima lună gratuită',sgErr:'Completează numele și un număr de telefon corect.',sgNote:'Te sunăm în câteva ore.',promoT:'Ofertă de lansare',promoH:'Prima lună gratuită',promoP:'Au mai rămas câteva locuri.',launch:'Platforma e nouă: prima lună e gratuită pentru toți meșterii care se înscriu acum.',
+proH:'Mai multe lucrări,<br>fără să‑ți cauți clienți.',proP:'Cereri noi, direct pe telefon. Plătești o sumă fixă pe lună, fără comision, oricâte lucrări primești.',wkL:'Vezi lucrarea',sgH:'Înscrie-te',sgName:'Nume sau firmă',sgPhone:'Telefon',sgSvc:'Ce servicii faci',sgSvcH:'Alege toate meseriile tale.',sgPers:'Nume și prenume',sgPersPh:'ex. Ion Rusu',sgFirm:'Denumirea firmei',sgFirmPh:'ex. Construct Grup SRL',sgMail:'Email',sgErrMail:'Scrie un email corect.',sgOther:'Nu ți-ai găsit serviciul?',sgOtherPh:'Scrie aici ce mai faci',sgThen:'apoi',sgErrSv:'Alege cel puțin un serviciu.',sgTown:'Localitatea',sgTownPh:'ex. Chișinău, Ialoveni',sgB:'Trimite',sgFree:'Prima lună gratuită',sgErr:'Completează numele și un număr de telefon corect.',sgNote:'Te sunăm în câteva ore.',promoT:'Ofertă de lansare',promoH:'Prima lună gratuită',promoP:'Au mai rămas câteva locuri.',launch:'Platforma e nouă: prima lună e gratuită pentru toți meșterii care se înscriu acum.',
 plans:[['Meșter PRO','399 lei','pe lună',['Toate cererile pentru meseria ta','Zero comision din lucrări','Preț fix, oricât de mult lucrezi','Clienții te sună direct pe telefon']],['Firmă','799 lei','pe lună, TVA inclus',['Tot ce are Meșter PRO','Până la 5 tipuri de servicii','3 conturi pentru echipă','Galerie cu lucrări']],['Firmă Plus','1.399 lei','pe lună, TVA inclus',['Tot ce are Firmă','Primești întâi cererile mari','Promovare pe sezon','Om de legătură dedicat']]],
 popular:'Cel mai ales',planB:'Aleg acest plan',proSentH:'Gata, ești înscris!',proSent:'Te sunăm în câteva ore ca să verificăm actele și să-ți facem profilul. Prima lună e gratuită.',proSub:'Întrebări? 022 555 555 · info@specialistul.md'
 },
@@ -1577,7 +1599,7 @@ ver:'Проверен',bOn:'Свободен сегодня',sortL:{rec:'Рек�
 dlgCall:'Позвоните по этому номеру:',dlgViber:'Напишите в Viber на номер:',dlgSub:'Скажите, что нашли его на Specialistul.md.',
 listN:n=>`${n} проверенных мастеров`,listP2:'Позвоните мастеру, который вам понравился, или 2–3 мастерам и сравните цены.',lfL:'Сначала мастера из:',allMd:'Вся Молдова',
 offH:'Не знаете, кого выбрать?',offP:'Отправьте одну заявку и получите предложения от нескольких мастеров.',offB:'Получить предложения от всех',
-proH:'Больше заказов —<br>без поиска клиентов.',proP:'Новые заявки прямо на телефон. Фиксированная сумма в месяц, без комиссии, сколько бы заказов вы ни получили.',wkL:'Посмотреть работу',sgH:'Регистрация',sgName:'Имя или фирма',sgPhone:'Телефон',sgSvc:'Какие услуги вы делаете',sgSvcH:'Отметьте все ваши специальности.',sgMail:'Email',sgErrMail:'Укажите правильный email.',sgOther:'Не нашли свою услугу?',sgOtherPh:'Напишите, что ещё вы делаете',sgThen:'затем',sgErrSv:'Выберите хотя бы одну услугу.',sgTown:'Населённый пункт',sgTownPh:'напр. Кишинёв, Яловены',sgB:'Отправить',sgFree:'Первый месяц бесплатно',sgErr:'Укажите имя и правильный номер телефона.',sgNote:'Мы позвоним в течение нескольких часов.',promoT:'Предложение при запуске',promoH:'Первый месяц бесплатно',promoP:'Осталось несколько мест.',launch:'Платформа новая: первый месяц бесплатно для всех мастеров, которые регистрируются сейчас.',
+proH:'Больше заказов —<br>без поиска клиентов.',proP:'Новые заявки прямо на телефон. Фиксированная сумма в месяц, без комиссии, сколько бы заказов вы ни получили.',wkL:'Посмотреть работу',sgH:'Регистрация',sgName:'Имя или фирма',sgPhone:'Телефон',sgSvc:'Какие услуги вы делаете',sgSvcH:'Отметьте все ваши специальности.',sgPers:'Имя и фамилия',sgPersPh:'напр. Иван Русу',sgFirm:'Название компании',sgFirmPh:'напр. Construct Grup SRL',sgMail:'Email',sgErrMail:'Укажите правильный email.',sgOther:'Не нашли свою услугу?',sgOtherPh:'Напишите, что ещё вы делаете',sgThen:'затем',sgErrSv:'Выберите хотя бы одну услугу.',sgTown:'Населённый пункт',sgTownPh:'напр. Кишинёв, Яловены',sgB:'Отправить',sgFree:'Первый месяц бесплатно',sgErr:'Укажите имя и правильный номер телефона.',sgNote:'Мы позвоним в течение нескольких часов.',promoT:'Предложение при запуске',promoH:'Первый месяц бесплатно',promoP:'Осталось несколько мест.',launch:'Платформа новая: первый месяц бесплатно для всех мастеров, которые регистрируются сейчас.',
 plans:[['Мастер PRO','399 лей','в месяц',['Все заявки по вашей профессии','Без комиссии с заказов','Фиксированная цена, сколько бы вы ни работали','Клиенты звонят вам напрямую']],['Фирма','799 лей','в месяц, с НДС',['Всё из Мастер PRO','До 5 видов услуг','3 аккаунта для команды','Галерея работ']],['Фирма Плюс','1 399 лей','в месяц, с НДС',['Первой получает крупные заявки','Сезонное продвижение','Личный менеджер']]],
 popular:'Самый популярный',planB:'Выбрать',proSentH:'Готово, вы записаны!',proSent:'Мы позвоним в течение нескольких часов, чтобы проверить документы и сделать профиль. Первый месяц бесплатно.',proSub:'Вопросы? 022 555 555 · info@specialistul.md'
 }};
@@ -1661,7 +1683,7 @@ contact:{t:'Contact',b:`<p>Îți răspundem de luni până vineri, de obicei în
 <h2>Date de identificare</h2><p>${FIRMA}</p>`}
 };
 const psy=n=>n>=100&&n%50===0?n-1:n;
-const cardH=c=>`<button class="card" type="button" data-cat="${c.id}"><span class="ph"><img class="lz" src="img/${c.img}.jpg" alt="" loading="lazy" decoding="async" width="600" height="450" style="object-position:${c.pos}"></span><span class="tx"><b>${c[lang]}</b><small>${t('mN')(c.n)}</small><span class="cpr">${t('from')} ${psy(c.from)} ${t('lei')}</span></span><span class="cgo">${I('chev')}</span></button>`;
+const cardH=c=>`<button class="card" type="button" data-cat="${c.id}"><span class="ph"><img class="lz" src="img/s/${c.img}.webp" alt="" loading="lazy" decoding="async" width="440" height="330" style="object-position:${c.pos}"></span><span class="tx"><b>${c[lang]}</b><small>${t('mN')(c.n)}</small><span class="cpr">${t('from')} ${psy(c.from)} ${t('lei')}</span></span><span class="cgo">${I('chev')}</span></button>`;
 const gCards=g=>{const L=g==='all'?(S.allOpen?cats:cats.slice(0,9)):GR[g].map(id=>cats.find(c=>c.id===id));return `<div class="cards${g==='all'&&!S.allOpen?' c9':''}" id="cgrid">${L.map(cardH).join('')}${g==='all'&&S.allOpen?`<button class="card askc" type="button" data-ask="1"><span class="ph">${I('chat')}</span><span class="tx"><b>${t('askH')}</b><small>${t('askP')}</small></span><span class="askgo">${t('askB')} ${I('arrow')}</span></button>`:''}</div>${g==='all'&&!S.allOpen?`<button class="btn ln moreb" type="button" data-more="1">${t('moreC')(cats.length)} ${I('down')}</button>`:''}`};
 const RA=['Anenii Noi','Basarabeasca','Briceni','Cahul','Cantemir','Călărași','Căușeni','Cimișlia','Criuleni','Dondușeni','Drochia','Dubăsari','Edineț','Fălești','Florești','Glodeni','Hîncești','Ialoveni','Leova','Nisporeni','Ocnița','Orhei','Rezina','Rîșcani','Sîngerei','Soroca','Strășeni','Șoldănești','Ștefan Vodă','Taraclia','Telenești','Ungheni','UTA Găgăuzia'];
 const TW={chi:['Chișinău','Chișinău – Botanica','Chișinău – Buiucani','Chișinău – Centru','Chișinău – Ciocana','Chișinău – Râșcani','Durlești','Codru','Stăuceni','Ghidighici','Vatra','Trușeni','Cricova','Grătiești','Băcioi','Bubuieci','Budești','Colonița','Tohatin','Sîngera','Vadul lui Vodă','Ciorescu','Condrița','Cruzești','Ialoveni','Dănceni','Cojușna','Strășeni','Anenii Noi','Criuleni'],
@@ -1763,7 +1785,7 @@ const ini=n=>n.split(' ').map(w=>w[0]).slice(0,2).join('');
 const near=(p,w)=>{if(!w)return 0;const b=w.split(' – ')[0];return p.z.includes(b)||/Toată Moldova/.test(p.z)||(TW.chi.includes(w)&&/Chișinău/.test(p.z))?1:0};
 const prosFor=(id,w)=>pros.filter(p=>p.c.includes(id)).sort((a,b)=>near(b,w)-near(a,w)||b.r-a.r||b.rv-a.rv);
 const catPros=()=>prosFor(S.cat,S.town);
-const avH=(p,sz)=>p.img?`<img class="av" src="img/av/${p.img}.jpg" alt="" width="${sz}" height="${sz}">`:`<div class="av" style="background:${p.col}" aria-hidden="true">${esc(ini(p.n))}</div>`;
+const avH=(p,sz)=>p.img?`<img class="av" src="img/av/${p.img}.jpg" alt="" width="${sz}" height="${sz}">`:`<div class="av" style="background:var(--navy)" aria-hidden="true">${esc(ini(p.n))}</div>`;
 const ROC=new Intl.Collator('ro'),abc=a=>[...a].sort(ROC.compare);
 const RCENT=['Ialoveni','Strășeni','Anenii Noi','Criuleni'];
 const LOC={top:TW.chi.filter(x=>x.startsWith('Chișinău')),sub:abc(TW.chi.filter(x=>!x.startsWith('Chișinău')&&!RCENT.includes(x))),city:abc(TW.city.concat(RCENT)),ra:abc(RA)};
@@ -1873,7 +1895,7 @@ const SM=(()=>{
   return{pick,score};
 })();
 
-const hRow=c=>`<button type="button" class="hdi" data-cat="${c.id}"><img src="img/${c.img}.jpg" alt="" width="40" height="40"><span><b>${esc(c[lang])}</b><small>${t('mN')(c.n)}</small><span class="cpr">${t('from')} ${psy(c.from)} ${t('lei')}</span></span><span class="cgo">${I('chev')}</span></button>`;
+const hRow=c=>`<button type="button" class="hdi" data-cat="${c.id}"><img src="img/s/${c.img}.webp" alt="" width="40" height="40" loading="lazy" decoding="async"><span><b>${esc(c[lang])}</b><small>${t('mN')(c.n)}</small><span class="cpr">${t('from')} ${psy(c.from)} ${t('lei')}</span></span><span class="cgo">${I('chev')}</span></button>`;
 const dropH=q=>{const p=SM.pick(q),r=p.r.slice(0,3).map(o=>cats.find(c=>c.id===o.id)).filter(Boolean);
   if(!r.length)return q.trim().length>=4?`<p class="hdh">${t('hqNo')}</p><button type="button" class="hdl" data-scroll="cats">${t('hqAll')} ${I('arrow')}</button>`:'';
   return `<p class="hdh">${t('hqDet')}</p>${r.map(hRow).join('')}`};
@@ -2010,7 +2032,7 @@ const sgn=document.getElementById('sgn');
 const SGX=[['Tâmplărie și mobilă la comandă','Столярка и мебель на заказ'],['Tencuieli și șape','Штукатурка и стяжка'],['Vopsire și decor','Покраска и декор'],['Izolare și hidroizolare','Изоляция и гидроизоляция'],['Demolări și evacuare deșeuri','Демонтаж и вывоз мусора'],['Ventilație','Вентиляция'],['Încălzire în pardoseală','Тёплый пол'],['Șeminee și sobe','Камины и печи'],['Jaluzele și rulouri','Жалюзи и рольставни'],['Porți de garaj și automatizări','Гаражные ворота и автоматика'],['Sisteme de alarmă','Сигнализация'],['Montaj TV și antene','Монтаж ТВ и антенн'],['Reparații calculatoare','Ремонт компьютеров'],['Spălare geamuri','Мойка окон'],['Curățare canapele și covoare','Химчистка диванов и ковров'],['Tapițerie','Перетяжка мебели'],['Tăiere copaci','Спил деревьев'],['Piscine','Бассейны'],['Foraj puțuri','Бурение скважин'],['Montaj bucătării','Сборка кухонь']];
 const openSgn=i=>{const g=x=>document.getElementById(x);const pl=t('plans')[i];sgn.dataset.plan=i;
 g('sgH').textContent=t('sgH')+' · '+pl[0];g('sgP').innerHTML=`<span class="sgfree">${I('gift')}${t('sgFree')}</span><span class="sgpr">${t('sgThen')} <b>${S.bill==='y'?t('plansY')[i][0]:pl[1]}</b> ${S.bill==='y'?t('plansY')[i][1]:pl[2]}</span>`;sgn.dataset.bill=S.bill==='y'?'y':'m';
-g('sgLn').textContent=t('sgName');g('sgLp').textContent=t('sgPhone');g('sgLs').textContent=t('sgSvc');g('sgLt').textContent=t('sgTown');g('sgTown').placeholder=t('sgTownPh');
+{const f=+i>0;g('sgLn').textContent=t(f?'sgFirm':'sgPers');const n=g('sgName');n.placeholder=t(f?'sgFirmPh':'sgPersPh');n.autocomplete=f?'organization':'name';}g('sgLp').textContent=t('sgPhone');g('sgLs').textContent=t('sgSvc');g('sgLt').textContent=t('sgTown');g('sgTown').placeholder=t('sgTownPh');
 g('sgLh').textContent=t('sgSvcH');g('sgSvc').innerHTML=cats.map(c=>`<button type="button" class="sgc" data-sv="${c.id}" aria-pressed="false">${I('check')}${esc(c[lang])}</button>`).join('')+SGX.map((x,k)=>`<button type="button" class="sgc" data-sv="x${k}" aria-pressed="false">${I('check')}${esc(x[lang==='ru'?1:0])}</button>`).join('');g('sgLm').textContent=t('sgMail');g('sgLo').textContent=t('sgOther');g('sgOther').placeholder=t('sgOtherPh');g('sgB').textContent=t('sgB');g('sgNote').textContent=t('sgNote');g('sgErr').textContent='';sgn.showModal();sgn.tabIndex=-1;sgn.focus()};
 document.getElementById('sgx').addEventListener('click',()=>sgn.close());
 document.getElementById('sgSvc').addEventListener('click',e=>{const b=e.target.closest('.sgc');if(!b)return;b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')==='true'?'false':'true')});
