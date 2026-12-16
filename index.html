@@ -1381,6 +1381,44 @@ header{background:#f4f8fd!important;border-bottom-color:#e2eaf4!important}
 .pfree{background:var(--navy)!important;color:#fff!important;padding:7px 14px!important;border-radius:999px!important;width:fit-content!important;font-weight:700!important;font-size:.92rem!important}
 .pfree .i,.pfree svg{color:var(--yel)!important}
 .cpr{width:fit-content!important;align-self:flex-start!important;flex:none!important}
+
+/* v37: formular inscriere nou */
+#sgn{width:min(560px,calc(100vw - 24px));max-height:calc(100dvh - 24px);border:0;border-radius:24px;padding:0;box-shadow:0 40px 80px -30px rgb(11 37 64/.6)}
+#sgn::backdrop{background:rgb(11 37 64/.55);backdrop-filter:blur(3px)}
+#sgf{padding:28px 28px 22px;display:flex;flex-direction:column}
+#sgH{font-size:1.45rem;margin:0 44px 10px 0;color:var(--ink)}
+#sgP{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:0 0 20px;font-size:.95rem;color:var(--mute)}
+.sgfree{display:inline-flex!important;align-items:center;gap:7px;background:var(--navy);color:#fff!important;font-weight:700;padding:6px 12px;border-radius:999px;font-size:.88rem}
+.sgfree .i{color:var(--yel);width:16px;height:16px}
+.sgpr b{color:var(--ink)}
+#sgf .l{font-weight:700;font-size:.92rem;margin:14px 0 6px;color:var(--ink)}
+#sgf .f{height:50px;border:1.5px solid #dbe3ee;border-radius:12px;padding:0 14px;font-size:1rem;background:#f7f9fc;transition:border-color .15s,background .15s;width:100%;box-sizing:border-box}
+#sgf .f:focus{outline:0;border-color:var(--navy);background:#fff}
+.sgh{margin:-2px 0 8px;font-size:.85rem;color:var(--mute)}
+.sgsv{display:flex;flex-wrap:wrap;gap:8px;max-height:196px;overflow:auto;padding:2px;margin:0 -2px}
+.sgc{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:6px;padding:8px 13px;border-radius:999px;border:1.5px solid #dbe3ee;background:#fff;font-size:.9rem;font-weight:500;color:#334155;transition:background .15s,border-color .15s,color .15s}
+.sgc .i{width:0;height:15px;opacity:0;transition:width .15s,opacity .15s}
+.sgc:hover{border-color:var(--navy)}
+.sgc[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}
+.sgc[aria-pressed=true] .i{width:15px;opacity:1;color:var(--yel)}
+.sgc:focus-visible{outline:2px solid var(--navy);outline-offset:2px}
+#sgErr{min-height:1.2em;margin:12px 0 4px}
+#sgB{height:54px;border-radius:14px;font-size:1.05rem;background:var(--yel)!important;color:var(--navy)!important;border:0!important;font-weight:800}
+#sgNote{text-align:center;margin:10px 0 0}
+.sgx{top:20px!important;right:20px!important}
+/* v37: abonamente simetrice */
+.plans{align-items:stretch!important}
+.plan{border:2px solid #e3eaf3!important;transform:none!important}
+.plan.rec{border-color:var(--navy)!important;box-shadow:0 18px 40px -24px rgb(11 37 64/.55)!important}
+.plan .mute{min-height:2.9em}
+.plan ul{flex:1}
+.plan .btn{margin-top:auto}
+.plan li .i{color:var(--navy)!important}
+.psave{background:#eaf1fa!important;color:var(--navy)!important}
+@media(max-width:620px){#sgf{padding:22px 18px 18px}.plan .mute{min-height:0}}
+#sgf .f{max-width:none!important;width:100%!important}
+#sgf #sgB.btn{background:var(--yel)!important;color:var(--navy)!important;border:0!important;font-weight:800!important}
+#sgf #sgB.btn:hover{background:#ffd34f!important}
 </style>
 </head>
 <body>
@@ -1396,7 +1434,7 @@ header{background:#f4f8fd!important;border-bottom-color:#e2eaf4!important}
 <main id="app" aria-live="polite"></main>
 <div id="lb" hidden><button type="button" class="lbx" data-lbc aria-label="Închide">×</button><button type="button" class="lbn lbp" data-lbs="-1" aria-label="Înapoi">‹</button><img alt=""><button type="button" class="lbn" data-lbs="1" aria-label="Înainte">›</button><p></p></div>
 <footer id="foot"></footer>
-<dialog id="sgn"><form id="sgf" novalidate><button type="button" class="sgx" id="sgx" aria-label="Închide">×</button><h3 id="sgH"></h3><p class="sgp" id="sgP"></p><label class="l" for="sgName" id="sgLn"></label><input class="f" id="sgName" autocomplete="name"><label class="l" for="sgPhone" id="sgLp"></label><input class="f" id="sgPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="0__ ___ ___"><label class="l" for="sgSvc" id="sgLs"></label><select class="f" id="sgSvc"></select><label class="l" for="sgTown" id="sgLt"></label><input class="f" id="sgTown"><p class="err" id="sgErr" role="alert"></p><button class="btn wide" type="submit" id="sgB"></button><p class="mute sgnote" id="sgNote"></p></form></dialog>
+<dialog id="sgn"><form id="sgf" novalidate><button type="button" class="sgx" id="sgx" aria-label="Închide">×</button><h3 id="sgH"></h3><p class="sgp" id="sgP"></p><label class="l" for="sgName" id="sgLn"></label><input class="f" id="sgName" autocomplete="name"><label class="l" for="sgPhone" id="sgLp"></label><input class="f" id="sgPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="0__ ___ ___"><p class="l" id="sgLs"></p><p class="sgh" id="sgLh"></p><div class="sgsv" id="sgSvc" role="group" aria-labelledby="sgLs"></div><label class="l" for="sgTown" id="sgLt"></label><input class="f" id="sgTown"><p class="err" id="sgErr" role="alert"></p><button class="btn wide" type="submit" id="sgB"></button><p class="mute sgnote" id="sgNote"></p></form></dialog>
 <dialog id="dlg"><span class="dic" id="dlgIc"></span><h3 id="dlgH"></h3><p id="dlgTop"></p><p class="num" id="dlgNum"></p><p id="dlgSub" class="mute"></p><button class="btn nv wide" id="dlgOk" type="button">OK</button></dialog>
 <script>
 {
@@ -1426,7 +1464,7 @@ const plansH=()=>{const y=S.bill==='y',Y=t('plansY');return `<div class="plans">
 const I=k=>`<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${P[k]||P.other}</svg>`;
 
 const T={
-ro:{billL:'Cum plătești',billM:'Lunar',billY:'Anual',billTag:'2 luni gratis',plansY:[['333 lei','pe lună, plătit o dată pe an: 3.990 lei','Economisești 798 lei pe an'],['583 lei','pe lună, TVA inclus, plătit o dată pe an: 6.990 lei','Economisești 1.398 lei pe an'],['1.166 lei','pe lună, TVA inclus, plătit o dată pe an: 13.990 lei','Economisești 2.798 lei pe an']],askQ:'Descrie lucrarea',askL:'Ce trebuie făcut? Scrie cu cuvintele tale.',askPh:'De ex.: vreau să montez o ușă la balcon și să repar pragul',askTop:'Cerere de ofertă',errTxt:'Scrie pe scurt ce lucrare ai.',mSvc:'Servicii',mMenu:'Meniu',mfH:'Primele 3 luni sunt gratuite',mfP:'Primești clienți 3 luni fără să plătești nimic. Apoi decizi dacă rămâi.',mkH:'Noi aducem clienții. Tu faci lucrarea.',mkP:'Facem reclamă zilnic pentru tine. Tu doar răspunzi la telefon.',mkL:['Reclama o plătim noi, nu tu','Oameni din localitățile alese de tine','Tu doar răspunzi la telefon'],pFree:'Primele 3 luni: 0 lei',pAfter:' (din luna a 4-a)',planBR:'Încep gratuit cu PRO',pHeroB:'Vezi abonamentele',pSub:'Plătești o sumă fixă pe lună, fără comision. Clienții te sună direct.',pChips:['Sumă fixă pe lună, fără comision','Cereri direct pe telefon','Clienți doar din zona ta'],
+ro:{billL:'Cum plătești',billM:'Lunar',billY:'Anual',billTag:'2 luni gratis',plansY:[['333 lei','pe lună, plătit anual: 3.990 lei','Economisești 798 lei pe an'],['583 lei','pe lună cu TVA, plătit anual: 6.990 lei','Economisești 1.398 lei pe an'],['1.166 lei','pe lună cu TVA, plătit anual: 13.990 lei','Economisești 2.798 lei pe an']],askQ:'Descrie lucrarea',askL:'Ce trebuie făcut? Scrie cu cuvintele tale.',askPh:'De ex.: vreau să montez o ușă la balcon și să repar pragul',askTop:'Cerere de ofertă',errTxt:'Scrie pe scurt ce lucrare ai.',mSvc:'Servicii',mMenu:'Meniu',mfH:'Primele 3 luni sunt gratuite',mfP:'Primești clienți 3 luni fără să plătești nimic. Apoi decizi dacă rămâi.',mkH:'Noi aducem clienții. Tu faci lucrarea.',mkP:'Facem reclamă zilnic pentru tine. Tu doar răspunzi la telefon.',mkL:['Reclama o plătim noi, nu tu','Oameni din localitățile alese de tine','Tu doar răspunzi la telefon'],pFree:'Primele 3 luni: 0 lei',pAfter:' (din luna a 4-a)',planBR:'Încep gratuit cu PRO',pHeroB:'Vezi abonamentele',pSub:'Plătești o sumă fixă pe lună, fără comision. Clienții te sună direct.',pChips:['Sumă fixă pe lună, fără comision','Cereri direct pe telefon','Clienți doar din zona ta'],
 pBenH:'De ce meșterii aleg Specialistul.md',pBenP:'Noi aducem clienții. Tu te ocupi de ce știi mai bine: lucrarea.',
 pBen:[['coin','Sumă fixă, oricâte lucrări','Mereu 399 lei pe lună.'],['phone','Cereri direct pe telefon','Lucrarea și numărul clientului.'],['shield','Profil verificat','Clienții te sună primul.']],
 pStepsH:'Cum începi',pSteps:[['Te înscrii','Serviciile, zona și câteva poze. 5 minute.'],['Te verificăm','Actele și lucrările, în câteva ore.'],['Primești clienți','Cererile vin direct pe telefon.']],
@@ -1464,7 +1502,7 @@ ver:'Verificat',bOn:'Disponibil azi',sortL:{rec:'Recomandați',rate:'Cea mai bun
 dlgCall:'Sună la acest număr:',dlgViber:'Scrie pe Viber la numărul:',dlgSub:'Spune că l-ai găsit pe Specialistul.md.',
 listN:n=>`${n} de meșteri verificați`,listP2:'Sună direct la meșterul care îți place sau la 2–3 meșteri și compară prețurile.',lfL:'Arată întâi meșterii din:',allMd:'Toată Moldova',
 offH:'Nu știi pe cine să alegi?',offP:'Trimite o singură cerere și primește oferte de la mai mulți meșteri.',offB:'Cer oferte de la toți',
-proH:'Mai multe lucrări,<br>fără să‑ți cauți clienți.',proP:'Cereri noi din zona ta, direct pe telefon. Plătești o sumă fixă pe lună, fără comision, oricâte lucrări primești.',wkL:'Vezi lucrarea',sgH:'Înscrie-te',sgName:'Nume sau firmă',sgPhone:'Telefon',sgSvc:'Ce servicii faci',sgTown:'Localitatea',sgTownPh:'ex. Chișinău, Ialoveni',sgB:'Trimite',sgFree:'primele 3 luni gratuite',sgErr:'Completează numele și un număr de telefon corect.',sgNote:'Te sunăm în câteva ore.',promoT:'Ofertă de lansare',promoH:'Primele 3 luni gratuite',promoP:'Au mai rămas câteva locuri.',launch:'Platforma e nouă: primele 3 luni sunt gratuite pentru toți meșterii care se înscriu acum.',
+proH:'Mai multe lucrări,<br>fără să‑ți cauți clienți.',proP:'Cereri noi din zona ta, direct pe telefon. Plătești o sumă fixă pe lună, fără comision, oricâte lucrări primești.',wkL:'Vezi lucrarea',sgH:'Înscrie-te',sgName:'Nume sau firmă',sgPhone:'Telefon',sgSvc:'Ce servicii faci',sgSvcH:'Alege toate meseriile tale.',sgThen:'apoi',sgErrSv:'Alege cel puțin un serviciu.',sgTown:'Localitatea',sgTownPh:'ex. Chișinău, Ialoveni',sgB:'Trimite',sgFree:'Primele 3 luni gratuite',sgErr:'Completează numele și un număr de telefon corect.',sgNote:'Te sunăm în câteva ore.',promoT:'Ofertă de lansare',promoH:'Primele 3 luni gratuite',promoP:'Au mai rămas câteva locuri.',launch:'Platforma e nouă: primele 3 luni sunt gratuite pentru toți meșterii care se înscriu acum.',
 plans:[['Meșter PRO','399 lei','pe lună',['Toate cererile pentru meseria ta','Zero comision din lucrări','Preț fix, oricât de mult lucrezi','Clienții te sună direct pe telefon']],['Firmă','699 lei','pe lună, TVA inclus',['Tot ce are Meșter PRO','Până la 5 tipuri de servicii','3 conturi pentru echipă','Galerie cu lucrări']],['Firmă Plus','1.399 lei','pe lună, TVA inclus',['Tot ce are Firmă','Primești întâi cererile mari','Promovare pe sezon','Om de legătură dedicat']]],
 popular:'Cel mai ales',planB:'Aleg acest plan',proSentH:'Gata, ești înscris!',proSent:'Te sunăm în câteva ore ca să verificăm actele și să-ți facem profilul. Primele 3 luni sunt gratuite.',proSub:'Întrebări? 022 555 555 · info@specialistul.md'
 },
@@ -1506,7 +1544,7 @@ ver:'Проверен',bOn:'Свободен сегодня',sortL:{rec:'Рек�
 dlgCall:'Позвоните по этому номеру:',dlgViber:'Напишите в Viber на номер:',dlgSub:'Скажите, что нашли его на Specialistul.md.',
 listN:n=>`${n} проверенных мастеров`,listP2:'Позвоните мастеру, который вам понравился, или 2–3 мастерам и сравните цены.',lfL:'Сначала мастера из:',allMd:'Вся Молдова',
 offH:'Не знаете, кого выбрать?',offP:'Отправьте одну заявку и получите предложения от нескольких мастеров.',offB:'Получить предложения от всех',
-proH:'Больше заказов —<br>без поиска клиентов.',proP:'Новые заявки из вашего района прямо на телефон. Фиксированная сумма в месяц, без комиссии, сколько бы заказов вы ни получили.',wkL:'Посмотреть работу',sgH:'Регистрация',sgName:'Имя или фирма',sgPhone:'Телефон',sgSvc:'Какие услуги вы делаете',sgTown:'Населённый пункт',sgTownPh:'напр. Кишинёв, Яловены',sgB:'Отправить',sgFree:'первые 3 месяца бесплатно',sgErr:'Укажите имя и правильный номер телефона.',sgNote:'Мы позвоним в течение нескольких часов.',promoT:'Предложение при запуске',promoH:'Первые 3 месяца бесплатно',promoP:'Осталось несколько мест.',launch:'Платформа новая: первые 3 месяца бесплатно для всех мастеров, которые регистрируются сейчас.',
+proH:'Больше заказов —<br>без поиска клиентов.',proP:'Новые заявки из вашего района прямо на телефон. Фиксированная сумма в месяц, без комиссии, сколько бы заказов вы ни получили.',wkL:'Посмотреть работу',sgH:'Регистрация',sgName:'Имя или фирма',sgPhone:'Телефон',sgSvc:'Какие услуги вы делаете',sgSvcH:'Отметьте все ваши специальности.',sgThen:'затем',sgErrSv:'Выберите хотя бы одну услугу.',sgTown:'Населённый пункт',sgTownPh:'напр. Кишинёв, Яловены',sgB:'Отправить',sgFree:'Первые 3 месяца бесплатно',sgErr:'Укажите имя и правильный номер телефона.',sgNote:'Мы позвоним в течение нескольких часов.',promoT:'Предложение при запуске',promoH:'Первые 3 месяца бесплатно',promoP:'Осталось несколько мест.',launch:'Платформа новая: первые 3 месяца бесплатно для всех мастеров, которые регистрируются сейчас.',
 plans:[['Мастер PRO','399 лей','в месяц',['Все заявки по вашей профессии','Без комиссии с заказов','Фиксированная цена, сколько бы вы ни работали','Клиенты звонят вам напрямую']],['Фирма','699 лей','в месяц, с НДС',['Всё из Мастер PRO','До 5 видов услуг','3 аккаунта для команды','Галерея работ']],['Фирма Плюс','1 399 лей','в месяц, с НДС',['Первой получает крупные заявки','Сезонное продвижение','Личный менеджер']]],
 popular:'Самый популярный',planB:'Выбрать',proSentH:'Готово, вы записаны!',proSent:'Мы позвоним в течение нескольких часов, чтобы проверить документы и сделать профиль. Первые 3 месяца бесплатно.',proSub:'Вопросы? 022 555 555 · info@specialistul.md'
 }};
@@ -1808,6 +1846,8 @@ const dropH=q=>{const p=SM.pick(q),r=p.r.slice(0,3).map(o=>cats.find(c=>c.id===o
   return `<p class="hdh">${t('hqDet')}</p>${r.map(hRow).join('')}`};
 /* frazele pe care cautarea nu le intelege: se trimit intr-un tabel Google (LOG_URL), ca sa adaugam cuvintele care lipsesc */
 const LOG_URL='';
+/* inscrierile mesterilor: se trimit la adresa asta (de completat cand alegem unde le colectam) */
+const SIGN_URL='';
 /* cautare cu AI (Cloudflare Worker). Gol = doar cautarea locala */
 const AI_URL='https://specialistul-cautare.specialistul-md.workers.dev';
 const aiFetch=async q=>{if(!AI_URL)return null;const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),5000);
@@ -1935,13 +1975,19 @@ const err=m=>{const e=document.getElementById('err');if(e)e.textContent=m};
 const dlg=document.getElementById('dlg');
 const sgn=document.getElementById('sgn');
 const openSgn=i=>{const g=x=>document.getElementById(x);const pl=t('plans')[i];sgn.dataset.plan=i;
-g('sgH').textContent=t('sgH')+' · '+pl[0];g('sgP').innerHTML=`<b>${pl[1]}</b> ${pl[2]} · <span class="sgfree">${t('sgFree')}</span>`;
+g('sgH').textContent=t('sgH')+' · '+pl[0];g('sgP').innerHTML=`<span class="sgfree">${I('gift')}${t('sgFree')}</span><span class="sgpr">${t('sgThen')} <b>${pl[1]}</b> ${pl[2]}</span>`;
 g('sgLn').textContent=t('sgName');g('sgLp').textContent=t('sgPhone');g('sgLs').textContent=t('sgSvc');g('sgLt').textContent=t('sgTown');g('sgTown').placeholder=t('sgTownPh');
-g('sgSvc').innerHTML=cats.map(c=>`<option value="${c.id}">${esc(c[lang])}</option>`).join('');g('sgB').textContent=t('sgB');g('sgNote').textContent=t('sgNote');g('sgErr').textContent='';sgn.showModal();sgn.tabIndex=-1;sgn.focus()};
+g('sgLh').textContent=t('sgSvcH');g('sgSvc').innerHTML=cats.map(c=>`<button type="button" class="sgc" data-sv="${c.id}" aria-pressed="false">${I('check')}${esc(c[lang])}</button>`).join('');g('sgB').textContent=t('sgB');g('sgNote').textContent=t('sgNote');g('sgErr').textContent='';sgn.showModal();sgn.tabIndex=-1;sgn.focus()};
 document.getElementById('sgx').addEventListener('click',()=>sgn.close());
+document.getElementById('sgSvc').addEventListener('click',e=>{const b=e.target.closest('.sgc');if(!b)return;b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')==='true'?'false':'true')});
 sgn.addEventListener('click',e=>{if(e.target===sgn)sgn.close()});
 document.getElementById('sgf').addEventListener('submit',e=>{e.preventDefault();const g=x=>document.getElementById(x);const nm=g('sgName').value.trim(),ph=g('sgPhone').value.replace(/\D/g,'');
+const sv=[...document.querySelectorAll('#sgSvc .sgc[aria-pressed=true]')].map(b=>b.dataset.sv);
 if(nm.length<2||ph.length<8){g('sgErr').textContent=t('sgErr');return}
+if(!sv.length){g('sgErr').textContent=t('sgErrSv');return}
+const d={tip:'inscriere',plan:t('plans')[+sgn.dataset.plan][0],nume:nm,telefon:ph,servicii:sv.map(id=>(cats.find(c=>c.id===id)||{})[lang]||id).join(', '),localitate:g('sgTown').value.trim(),limba:lang,data:new Date().toISOString()};
+try{const L=JSON.parse(localStorage.getItem('smSign')||'[]');L.push(d);localStorage.setItem('smSign',JSON.stringify(L.slice(-20)))}catch(x){}
+if(SIGN_URL)fetch(SIGN_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:JSON.stringify(d),keepalive:true}).catch(()=>{});
 sgn.close();g('sgf').reset();show(t('proSent'),'',t('proSub'),t('proSentH'))});
 const show=(top,num,sub,h)=>{const g=x=>document.getElementById(x);g('dlgTop').textContent=top;g('dlgNum').textContent=num||'';g('dlgNum').hidden=!num;g('dlgSub').textContent=sub===undefined?t('dlgSub'):sub;g('dlgH').textContent=h||'';g('dlgH').hidden=!h;g('dlgIc').innerHTML=h?I('check'):'';g('dlgIc').hidden=!h;dlg.showModal()};
 const save=()=>{const g=id=>document.getElementById(id);if(g('town')&&g('town').value)S.town=g('town').value;if(g('whatTxt'))S.whatTxt=g('whatTxt').value.trim();if(g('phone'))S.phone=g('phone').value.trim();if(g('name'))S.name=g('name').value.trim()};
