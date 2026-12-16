@@ -1875,9 +1875,9 @@ const dropH=q=>{const p=SM.pick(q),r=p.r.slice(0,3).map(o=>cats.find(c=>c.id===o
   if(!r.length)return q.trim().length>=4?`<p class="hdh">${t('hqNo')}</p><button type="button" class="hdl" data-scroll="cats">${t('hqAll')} ${I('arrow')}</button>`:'';
   return `<p class="hdh">${t('hqDet')}</p>${r.map(hRow).join('')}`};
 /* frazele pe care cautarea nu le intelege: se trimit intr-un tabel Google (LOG_URL), ca sa adaugam cuvintele care lipsesc */
-const LOG_URL='';
+const LOG_URL='https://script.google.com/macros/s/AKfycbyhU_YoVTJw63Tu9rUGfCpVUv3P1cCakUfenxmNJH5F7a1DaVTJQX70HTTni1fXyHp2/exec';
 /* inscrierile mesterilor: se trimit la adresa asta (de completat cand alegem unde le colectam) */
-const SIGN_URL='';
+const SIGN_URL='https://script.google.com/macros/s/AKfycbyhU_YoVTJw63Tu9rUGfCpVUv3P1cCakUfenxmNJH5F7a1DaVTJQX70HTTni1fXyHp2/exec';
 /* cautare cu AI (Cloudflare Worker). Gol = doar cautarea locala */
 const AI_URL='https://specialistul-cautare.specialistul-md.workers.dev';
 const aiFetch=async q=>{if(!AI_URL)return null;const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),5000);
