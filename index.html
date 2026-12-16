@@ -1362,6 +1362,25 @@ header{background:#f4f8fd!important;border-bottom-color:#e2eaf4!important}
 .hres .rnav{margin-bottom:4px}
 /* v34 */#sbox :is(input,select,button):focus-visible,#sbox .dd :focus-visible{outline:2px solid var(--navy)!important;outline-offset:-2px!important;box-shadow:none!important}
 #sbox button[type=submit],#sbox .go{white-space:nowrap}
+
+/* v35: servicii in carduri */
+.svc .cards{gap:14px!important}
+.svc .card:not(.askc){background:#fff!important;border:1px solid #e3eaf3!important;border-radius:18px!important;padding:12px 14px 12px 12px!important;box-shadow:0 1px 2px rgb(11 37 64/.04),0 10px 24px -18px rgb(11 37 64/.35)!important;transition:transform .18s,box-shadow .18s,border-color .18s!important;align-items:center!important;gap:16px!important}
+.svc .card:not(.askc):hover{transform:translateY(-3px);border-color:#c9d7e8!important;box-shadow:0 18px 34px -20px rgb(11 37 64/.5)!important}
+.svc .card .ph{width:84px!important;height:84px!important;border-radius:14px!important;box-shadow:none!important;flex:none}
+.svc .card .ph img{border-radius:14px}
+.svc .card .tx b{font-size:1.08rem;color:var(--ink)}
+.svc .card .tx small{display:block;margin:2px 0 6px;color:var(--mute)}
+.cpr{display:inline-block;background:#eaf1fa;color:var(--navy);font-weight:700;font-size:.82rem;padding:3px 10px;border-radius:999px}
+.cgo{margin-left:auto;flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:#f1f5fa;color:var(--navy);transition:background .18s,color .18s}
+.cgo svg{width:18px;height:18px}
+.card:hover .cgo{background:var(--navy);color:#fff}
+.svc .moreb{background:var(--navy)!important;color:#fff!important;border:0!important;border-radius:14px!important;padding:14px 26px!important}
+@media(max-width:620px){.svc .card .ph{width:68px!important;height:68px!important}.svc .cards{gap:10px!important}}
+/* v35: 3 luni gratuite fara verde */
+.pfree{background:var(--navy)!important;color:#fff!important;padding:7px 14px!important;border-radius:999px!important;width:fit-content!important;font-weight:700!important;font-size:.92rem!important}
+.pfree .i,.pfree svg{color:var(--yel)!important}
+.cpr{width:fit-content!important;align-self:flex-start!important;flex:none!important}
 </style>
 </head>
 <body>
@@ -1571,7 +1590,7 @@ contact:{t:'Contact',b:`<p>Îți răspundem de luni până vineri, de obicei în
 <h2>Date de identificare</h2><p>${FIRMA}</p>`}
 };
 const psy=n=>n>=100&&n%50===0?n-1:n;
-const cardH=c=>`<button class="card" type="button" data-cat="${c.id}"><span class="ph"><img class="lz" src="img/${c.img}.jpg" alt="" loading="lazy" decoding="async" width="600" height="450" style="object-position:${c.pos}"></span><span class="tx"><b>${c[lang]}</b><small>${t('mN')(c.n)} · ${t('from')} ${psy(c.from)} ${t('lei')}</small></span>${I('chev')}</button>`;
+const cardH=c=>`<button class="card" type="button" data-cat="${c.id}"><span class="ph"><img class="lz" src="img/${c.img}.jpg" alt="" loading="lazy" decoding="async" width="600" height="450" style="object-position:${c.pos}"></span><span class="tx"><b>${c[lang]}</b><small>${t('mN')(c.n)}</small><span class="cpr">${t('from')} ${psy(c.from)} ${t('lei')}</span></span><span class="cgo">${I('chev')}</span></button>`;
 const gCards=g=>{const L=g==='all'?(S.allOpen?cats:cats.slice(0,9)):GR[g].map(id=>cats.find(c=>c.id===id));return `<div class="cards${g==='all'&&!S.allOpen?' c9':''}" id="cgrid">${L.map(cardH).join('')}${g==='all'&&S.allOpen?`<button class="card askc" type="button" data-ask="1"><span class="ph">${I('chat')}</span><span class="tx"><b>${t('askH')}</b><small>${t('askP')}</small></span><span class="askgo">${t('askB')} ${I('arrow')}</span></button>`:''}</div>${g==='all'&&!S.allOpen?`<button class="btn ln moreb" type="button" data-more="1">${t('moreC')(cats.length)} ${I('down')}</button>`:''}`};
 const RA=['Anenii Noi','Basarabeasca','Briceni','Cahul','Cantemir','Călărași','Căușeni','Cimișlia','Criuleni','Dondușeni','Drochia','Dubăsari','Edineț','Fălești','Florești','Glodeni','Hîncești','Ialoveni','Leova','Nisporeni','Ocnița','Orhei','Rezina','Rîșcani','Sîngerei','Soroca','Strășeni','Șoldănești','Ștefan Vodă','Taraclia','Telenești','Ungheni','UTA Găgăuzia'];
 const TW={chi:['Chișinău','Chișinău – Botanica','Chișinău – Buiucani','Chișinău – Centru','Chișinău – Ciocana','Chișinău – Râșcani','Durlești','Codru','Stăuceni','Ghidighici','Vatra','Trușeni','Cricova','Grătiești','Băcioi','Bubuieci','Budești','Colonița','Tohatin','Sîngera','Vadul lui Vodă','Ciorescu','Condrița','Cruzești','Ialoveni','Dănceni','Cojușna','Strășeni','Anenii Noi','Criuleni'],
@@ -1783,7 +1802,7 @@ const SM=(()=>{
   return{pick,score};
 })();
 
-const hRow=c=>`<button type="button" class="hdi" data-cat="${c.id}"><img src="img/${c.img}.jpg" alt="" width="40" height="40"><span><b>${esc(c[lang])}</b><small>${t('mN')(c.n)} · ${t('from')} ${psy(c.from)} ${t('lei')}</small></span>${I('chev')}</button>`;
+const hRow=c=>`<button type="button" class="hdi" data-cat="${c.id}"><img src="img/${c.img}.jpg" alt="" width="40" height="40"><span><b>${esc(c[lang])}</b><small>${t('mN')(c.n)}</small><span class="cpr">${t('from')} ${psy(c.from)} ${t('lei')}</span></span><span class="cgo">${I('chev')}</span></button>`;
 const dropH=q=>{const p=SM.pick(q),r=p.r.slice(0,3).map(o=>cats.find(c=>c.id===o.id)).filter(Boolean);
   if(!r.length)return q.trim().length>=4?`<p class="hdh">${t('hqNo')}</p><button type="button" class="hdl" data-scroll="cats">${t('hqAll')} ${I('arrow')}</button>`:'';
   return `<p class="hdh">${t('hqDet')}</p>${r.map(hRow).join('')}`};
