@@ -1604,6 +1604,12 @@ header .logo .tm{color:#5f6a7b;opacity:1}
 #sgn.nofb{position:fixed;inset:0;z-index:1000;margin:auto}
 /* v62 Safari: dialog height 0 */
 #sgf{flex:0 1 auto!important}
+/* v63 buton cautare in macheta */
+.dgo{margin-top:8px;background:var(--yel);color:var(--navy);border-radius:12px;min-height:40px;display:flex;align-items:center;justify-content:center;gap:6px;font-size:.82rem;font-weight:800}
+.dgo .i{width:15px;height:15px}
+.dscr.on .dgo{animation:dgoP 8.5s infinite}
+@keyframes dgoP{0%,30%,40%,100%{transform:none}34%{transform:scale(.95)}}
+.dpl{margin-top:14px!important}
 </style>
 </head>
 <body>
@@ -2061,7 +2067,7 @@ const hvStop=()=>{clearTimeout(HV.t);clearInterval(HV.ty)};
 const hvizH=()=>{const x=t('hvS')[0];return `<div class="hviz" id="hviz" aria-hidden="true"><div class="hvmap">${[[18,70],[34,30],[52,78],[70,22],[84,58],[44,52]].map((p,i)=>`<i style="left:${p[0]}%;top:${p[1]}%;animation-delay:${i*.45}s"></i>`).join('')}</div><div class="hvc hvq"><small>${I('pin')}${t('hvNew')} · <span class="hvtown">${x[1]}</span></small><b><span class="hvtx">${x[0]}</span><span class="hvcar"></span></b></div><div class="hvc hvm"><div class="hvin"><span class="hvav">${x[2]}</span><div><b class="hvn">${x[3]}</b><small><span class="hvr">${x[4]}</span> · ★ 4,9</small></div><em>${I('check')}${t('hvOk')}</em></div></div><div class="hvc hvs"><span class="hvstk"><i>IR</i><i>VC</i><i>DP</i></span><b>${t('hvAv')}</b></div></div>`};
 const hvRun=i=>{const r=document.getElementById('hviz');hvStop();if(!r)return;if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;const L=t('hvS'),x=L[i%L.length];HV.i=i;const tx=r.querySelector('.hvtx'),m=r.querySelector('.hvin');r.querySelector('.hvtown').textContent=x[1];m.classList.add('sw');let k=0;tx.textContent='';HV.ty=setInterval(()=>{tx.textContent=x[0].slice(0,++k);if(k>=x[0].length){clearInterval(HV.ty);HV.t=setTimeout(()=>{r.querySelector('.hvav').textContent=x[2];r.querySelector('.hvn').textContent=x[3];r.querySelector('.hvr').textContent=x[4];m.classList.remove('sw');HV.t=setTimeout(()=>hvRun(i+1),2600)},450)}},48)};
 const dphH=()=>`<div class="dph" aria-hidden="true"><div class="dstat"><span>9:41</span><span>●●● ▮</span></div>
-<div class="dscr on"><div class="dsb"><span class="dar">←</span><span class="dtyped"></span><span class="dcur"></span></div><div class="dlb">${I('pin')}${lang==='ru'?'Кишинёв':'Chișinău'}</div><p class="dpl">${t('dmPop')}</p>${['plumb','elec','boiler','ac','reno','win'].map((id,i)=>`<div class="dpi${i===0?' hl':''}">${I('search')}${esc(cats.find(x=>x.id===id)[lang])}</div>`).join('')}</div>
+<div class="dscr on"><div class="dsb"><span class="dar">←</span><span class="dtyped"></span><span class="dcur"></span></div><div class="dlb">${I('pin')}${lang==='ru'?'Кишинёв':'Chișinău'}</div><div class="dgo">${I('search')}${t('sGo')}</div><p class="dpl">${t('dmPop')}</p>${['plumb','elec','boiler','ac','reno','win'].map((id,i)=>`<div class="dpi${i===0?' hl':''}">${I('search')}${esc(cats.find(x=>x.id===id)[lang])}</div>`).join('')}</div>
 <div class="dscr"><p class="drh">${t('dmRes')}</p><p class="drs">${t('listN')(86)}</p>${[['IR','Ion Rusu','4,9 (87)','249','#3b6e8f',0],['AS','AquaFix SRL','4,8 (98)','249','#2f7d5b',1],['IG','Instal Grup SRL','4,7 (71)','299','#6b4fa0',0],['CE','Canal Expert SRL','4,7 (61)','299','#3d5a73',0]].map(x=>`<div class="dpc"><span class="dav" style="background:${x[4]}">${x[0]}</span><div><b>${x[1]}</b><small>★ ${x[2]} · ${t('from')} ${x[3]} ${t('lei')}</small><em>${x[5]?t('bFast'):t('bOn')}</em></div></div>`).join('')}<span class="dtap"></span></div>
 <div class="dscr"><div class="dcall"><span class="dav">IR</span><b>Ion Rusu</b><small>${t('dmCall')}</small><div class="dcb"><i style="background:#e5484d">✕</i><i style="background:#30a46c">${I('phone')}</i></div></div></div>
 </div>`;
