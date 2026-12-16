@@ -1503,6 +1503,14 @@ header .lng button{min-width:40px!important;min-height:40px!important;color:#334
 
 /* v50: butonul, rândurile de încredere și săgeata mai jos pe telefon */
 @media(max-width:900px){.hsearch .hall{margin-top:30px!important}.hsearch .htrust{margin-top:24px!important}.hsearch .hcue{margin-top:22px!important}}
+
+/* v51: pe ecrane tactile, fără „hover” lipit după atingere */
+@media(hover:none){
+.svc .card:hover,.svc .card:not(.askc):hover,.card:hover{transform:none!important;box-shadow:0 1px 2px 0 rgb(11 37 64/.04),0 10px 24px -18px rgb(11 37 64/.35)!important;border-color:#e3eaf3!important;background:#fff!important}
+.card:hover .cgo{background:#f1f5fa!important;color:#0b2540!important}
+.card:hover img{transform:none!important}
+.card:active{background:var(--alt)!important}
+}
 </style>
 </head>
 <body>
