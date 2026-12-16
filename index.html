@@ -1511,6 +1511,68 @@ header .lng button{min-width:40px!important;min-height:40px!important;color:#334
 .card:hover img{transform:none!important}
 .card:active{background:var(--alt)!important}
 }
+
+/* v52: formular de înscriere – redesign */
+#sgn{width:min(640px,calc(100vw - 20px))!important;max-height:calc(100dvh - 20px)!important;padding:0!important;border:0!important;border-radius:22px!important;overflow:hidden!important;background:#fff;box-shadow:0 40px 90px -30px rgb(11 37 64/.65)!important}
+#sgn[open]{display:flex;flex-direction:column}
+#sgf{display:flex!important;flex-direction:column;padding:0!important;min-height:0;max-height:calc(100dvh - 20px);flex:1}
+#sgf .sghd{position:relative;background:radial-gradient(420px 200px at 90% 0,#1e4a7a 0,transparent 70%),var(--navy);color:#fff;padding:22px 64px 20px 26px}
+#sgf .sghd h3{margin:0 0 10px!important;font-size:1.3rem;color:#fff;font-weight:800!important;letter-spacing:-.01em}
+#sgf .sgx{position:absolute;top:14px;right:14px;width:40px;height:40px;border-radius:50%;border:0;background:rgb(255 255 255/.12);color:#fff;font-size:1.4rem;line-height:1;cursor:pointer;display:grid;place-items:center}
+#sgf .sgx:hover{background:rgb(255 255 255/.22)}
+#sgf .sgp{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:0!important;color:#c9d6e6!important}
+#sgf .sgp b{color:#fff!important}
+#sgf .sgfree{display:inline-flex;align-items:center;gap:6px;background:var(--yel)!important;color:var(--navy)!important;font-weight:800;font-size:.86rem;padding:5px 11px;border-radius:999px}
+#sgf .sgfree .i{width:15px;height:15px;color:var(--navy)!important}
+#sgf .sgpr{font-size:.95rem}
+#sgf .sgbd{flex:1 1 auto;min-height:0;overflow-y:auto;padding:6px 26px 18px;overscroll-behavior:contain}
+#sgf .sgsec{display:flex;align-items:center;gap:10px;margin:20px 0 4px;font-weight:800;font-size:1rem;color:var(--ink)}
+#sgf .sgsec em{font-style:normal;width:24px;height:24px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font-size:.8rem;flex:none}
+#sgf .sgcnt{margin-left:auto;font-size:.8rem;font-weight:700;color:var(--navy);background:#eef3f9;border-radius:999px;padding:3px 10px}
+#sgf .sgcnt:empty{display:none}
+#sgf .sgrow{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+#sgf .sgfull{grid-column:1/-1}
+#sgf .sgfl{min-width:0}
+#sgf .l{font-weight:600!important;font-size:.85rem!important;color:#475569!important;margin:12px 0 6px!important;display:block}
+#sgf .f{height:48px!important;border:1.5px solid #dfe6ef!important;border-radius:12px!important;background:#fff!important;padding:0 14px!important;font-size:1rem!important}
+#sgf .f:focus{border-color:var(--navy)!important;box-shadow:0 0 0 4px rgb(11 37 64/.08)}
+#sgf .sgh{margin:0 0 10px 34px;color:var(--mute);font-size:.88rem}
+#sgf .sgfind{display:flex;align-items:center;gap:8px;height:44px;border-radius:12px;background:#f2f5f9;padding:0 12px;margin:0 0 12px;color:#64748b}
+#sgf .sgfind .i{width:18px;height:18px;flex:none}
+#sgf .sgfind input{all:unset;flex:1;font-size:.95rem;color:var(--ink);min-width:0}
+#sgf .sgfind:focus-within{box-shadow:inset 0 0 0 1.5px var(--navy);background:#fff}
+#sgSvc{display:flex!important;flex-wrap:wrap;gap:8px!important;max-height:236px!important;overflow-y:auto;padding:2px!important;mask-image:none!important;-webkit-mask-image:none!important;border:1.5px solid #eef2f7;border-radius:14px;padding:10px!important}
+#sgSvc .sgc{padding:7px 12px!important;font-size:.88rem!important;border-width:1.5px!important;border-color:#e2e8f0!important;background:#fff!important}
+#sgSvc .sgc[hidden]{display:none!important}
+#sgSvc .sgc[aria-pressed=true]{background:var(--navy)!important;border-color:var(--navy)!important;color:#fff!important}
+#sgf .sgnone{margin:8px 2px 0;color:var(--mute);font-size:.88rem}
+#sgf .sgol{margin-top:16px!important}
+#sgf .sgft{flex:none;border-top:1px solid #eef2f7;padding:12px 26px 14px;background:#fff}
+#sgf .sgft .err{margin:0 0 8px}
+#sgf .sgft .err:empty{display:none}
+#sgf #sgB{margin:0!important;height:52px;font-size:1.02rem;border-radius:12px!important}
+#sgf .sgnote{margin:8px 0 0!important;text-align:center;font-size:.82rem}
+@media(max-width:560px){
+#sgn{width:100vw!important;max-width:100vw!important;max-height:94dvh!important;margin:auto 0 0!important;border-radius:22px 22px 0 0!important}
+#sgf{max-height:94dvh}
+#sgf .sghd{padding:18px 60px 16px 18px}
+#sgf .sgbd{padding:4px 18px 16px}
+#sgf .sgft{padding:10px 18px calc(12px + env(safe-area-inset-bottom))}
+#sgf .sgrow{grid-template-columns:1fr}
+#sgf .sgh{margin-left:0}
+#sgSvc{max-height:210px!important}
+}
+
+/* v53: buton „Vezi toate” la hover, secțiunea Servicii pe tot ecranul, căutare în formular */
+.btn.ln.moreb:hover,.svc .moreb:hover{background:#163a63!important;color:#fff!important;border-color:#163a63!important}
+@media(min-width:901px){#cats{min-height:calc(100vh - 64px);box-sizing:border-box}}
+#cats{scroll-margin-top:64px}
+#sgf .sgfind input{border:0!important;background:transparent!important;box-shadow:none!important;min-height:0!important;height:100%!important;padding:0!important;-webkit-appearance:none;appearance:none;outline:0}
+
+/* v54: subtitlurile de secțiune pe un rând pe calculator, echilibrate pe telefon */
+.w2h{max-width:860px!important}
+.w2h p{text-wrap:balance}
+@media(min-width:901px){.w2h p{white-space:nowrap}}
 </style>
 </head>
 <body>
@@ -1526,7 +1588,7 @@ header .lng button{min-width:40px!important;min-height:40px!important;color:#334
 <main id="app" aria-live="polite"></main>
 <div id="lb" hidden><button type="button" class="lbx" data-lbc aria-label="Închide">×</button><button type="button" class="lbn lbp" data-lbs="-1" aria-label="Înapoi">‹</button><img alt=""><button type="button" class="lbn" data-lbs="1" aria-label="Înainte">›</button><p></p></div>
 <footer id="foot"></footer>
-<dialog id="sgn"><form id="sgf" novalidate><button type="button" class="sgx" id="sgx" aria-label="Închide">×</button><h3 id="sgH"></h3><p class="sgp" id="sgP"></p><label class="l" for="sgName" id="sgLn"></label><input class="f" id="sgName" autocomplete="name"><label class="l" for="sgPhone" id="sgLp"></label><input class="f" id="sgPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="0__ ___ ___"><label class="l" for="sgMail" id="sgLm"></label><input class="f" id="sgMail" type="email" inputmode="email" autocomplete="email" placeholder="nume@exemplu.md"><p class="l" id="sgLs"></p><p class="sgh" id="sgLh"></p><div class="sgsv" id="sgSvc" role="group" aria-labelledby="sgLs"></div><label class="l sgol" for="sgOther" id="sgLo"></label><input class="f" id="sgOther" autocomplete="off"><label class="l" for="sgTown" id="sgLt"></label><input class="f" id="sgTown"><p class="err" id="sgErr" role="alert"></p><button class="btn wide" type="submit" id="sgB"></button><p class="mute sgnote" id="sgNote"></p></form></dialog>
+<dialog id="sgn"><form id="sgf" novalidate><div class="sghd"><button type="button" class="sgx" id="sgx" aria-label="Închide">×</button><h3 id="sgH"></h3><p class="sgp" id="sgP"></p></div><div class="sgbd"><p class="sgsec"><em>1</em><span id="sgS1"></span></p><div class="sgrow"><div class="sgfl sgfull"><label class="l" for="sgName" id="sgLn"></label><input class="f" id="sgName" autocomplete="name"></div><div class="sgfl"><label class="l" for="sgPhone" id="sgLp"></label><input class="f" id="sgPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="0__ ___ ___"></div><div class="sgfl"><label class="l" for="sgMail" id="sgLm"></label><input class="f" id="sgMail" type="email" inputmode="email" autocomplete="email" placeholder="nume@exemplu.md"></div><div class="sgfl sgfull"><label class="l" for="sgTown" id="sgLt"></label><input class="f" id="sgTown"></div></div><p class="sgsec"><em>2</em><span id="sgLs"></span><b class="sgcnt" id="sgCnt" aria-live="polite"></b></p><p class="sgh" id="sgLh"></p><label class="sgfind"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-3.5-3.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><input id="sgFind" type="search" autocomplete="off"></label><div class="sgsv" id="sgSvc" role="group" aria-labelledby="sgLs"></div><p class="sgnone" id="sgNone" hidden></p><label class="l sgol" for="sgOther" id="sgLo"></label><input class="f" id="sgOther" autocomplete="off"></div><div class="sgft"><p class="err" id="sgErr" role="alert"></p><button class="btn wide" type="submit" id="sgB"></button><p class="mute sgnote" id="sgNote"></p></div></form></dialog>
 <dialog id="dlg"><span class="dic" id="dlgIc"></span><h3 id="dlgH"></h3><p id="dlgTop"></p><p class="num" id="dlgNum"></p><p id="dlgSub" class="mute"></p><button class="btn nv wide" id="dlgOk" type="button">OK</button></dialog>
 <script>
 {
@@ -1594,7 +1656,7 @@ ver:'Verificat',bOn:'Disponibil azi',sortL:{rec:'Recomandați',rate:'Cea mai bun
 dlgCall:'Sună la acest număr:',dlgViber:'Scrie pe Viber la numărul:',dlgSub:'Spune că l-ai găsit pe Specialistul.md.',
 listN:n=>`${n} de meșteri verificați`,listP2:'Sună direct la meșterul care îți place sau la 2–3 meșteri și compară prețurile.',lfL:'Arată întâi meșterii din:',allMd:'Toată Moldova',
 offH:'Nu știi pe cine să alegi?',offP:'Trimite o singură cerere și primește oferte de la mai mulți meșteri.',offB:'Cer oferte de la toți',
-proH:'Mai multe lucrări,<br>fără să‑ți cauți clienți.',proP:'Cereri noi, direct pe telefon. Plătești o sumă fixă pe lună, fără comision, oricâte lucrări primești.',wkL:'Vezi lucrarea',sgH:'Înscrie-te',sgName:'Nume sau firmă',sgPhone:'Telefon',sgSvc:'Ce servicii faci',sgSvcH:'Alege toate meseriile tale.',sgPers:'Nume și prenume',sgPersPh:'ex. Ion Rusu',sgFirm:'Denumirea firmei',sgFirmPh:'ex. Construct Grup SRL',sgMail:'Email',sgErrMail:'Scrie un email corect.',sgOther:'Nu ți-ai găsit serviciul?',sgOtherPh:'Scrie aici ce mai faci',sgThen:'apoi',sgErrSv:'Alege cel puțin un serviciu.',sgTown:'Localitatea',sgTownPh:'ex. Chișinău, Ialoveni',sgB:'Trimite',sgFree:'Prima lună gratuită',sgErr:'Completează numele și un număr de telefon corect.',sgNote:'Te sunăm în câteva ore.',promoT:'Ofertă de lansare',promoH:'Prima lună gratuită',promoP:'Au mai rămas câteva locuri.',launch:'Platforma e nouă: prima lună e gratuită pentru toți meșterii care se înscriu acum.',
+proH:'Mai multe lucrări,<br>fără să‑ți cauți clienți.',proP:'Cereri noi, direct pe telefon. Plătești o sumă fixă pe lună, fără comision, oricâte lucrări primești.',wkL:'Vezi lucrarea',sgH:'Înscrie-te',sgName:'Nume sau firmă',sgPhone:'Telefon',sgSvc:'Ce servicii faci',sgSvcH:'Alege toate meseriile tale.',sgPers:'Nume și prenume',sgS1:'Date de contact',sgFindPh:'Caută meseria ta',sgCnt:n=>n?`${n} ${n===1?'aleasă':'alese'}`:'',sgNone:'Nu am găsit. Scrie-l mai jos.',sgPersPh:'ex. Ion Rusu',sgFirm:'Denumirea firmei',sgFirmPh:'ex. Construct Grup SRL',sgMail:'Email',sgErrMail:'Scrie un email corect.',sgOther:'Nu ți-ai găsit serviciul?',sgOtherPh:'Scrie aici ce mai faci',sgThen:'apoi',sgErrSv:'Alege cel puțin un serviciu.',sgTown:'Localitatea',sgTownPh:'ex. Chișinău, Ialoveni',sgB:'Trimite',sgFree:'Prima lună gratuită',sgErr:'Completează numele și un număr de telefon corect.',sgNote:'Te sunăm în câteva ore.',promoT:'Ofertă de lansare',promoH:'Prima lună gratuită',promoP:'Au mai rămas câteva locuri.',launch:'Platforma e nouă: prima lună e gratuită pentru toți meșterii care se înscriu acum.',
 plans:[['Meșter PRO','399 lei','pe lună',['Toate cererile pentru meseria ta','Zero comision din lucrări','Preț fix, oricât de mult lucrezi','Clienții te sună direct pe telefon']],['Firmă','799 lei','pe lună, TVA inclus',['Tot ce are Meșter PRO','Până la 5 tipuri de servicii','3 conturi pentru echipă','Galerie cu lucrări']],['Firmă Plus','1.399 lei','pe lună, TVA inclus',['Tot ce are Firmă','Primești întâi cererile mari','Promovare pe sezon','Om de legătură dedicat']]],
 popular:'Cel mai ales',planB:'Aleg acest plan',proSentH:'Gata, ești înscris!',proSent:'Te sunăm în câteva ore ca să verificăm actele și să-ți facem profilul. Prima lună e gratuită.',proSub:'Întrebări? 022 555 555 · info@specialistul.md'
 },
@@ -1636,7 +1698,7 @@ ver:'Проверен',bOn:'Свободен сегодня',sortL:{rec:'Рек�
 dlgCall:'Позвоните по этому номеру:',dlgViber:'Напишите в Viber на номер:',dlgSub:'Скажите, что нашли его на Specialistul.md.',
 listN:n=>`${n} проверенных мастеров`,listP2:'Позвоните мастеру, который вам понравился, или 2–3 мастерам и сравните цены.',lfL:'Сначала мастера из:',allMd:'Вся Молдова',
 offH:'Не знаете, кого выбрать?',offP:'Отправьте одну заявку и получите предложения от нескольких мастеров.',offB:'Получить предложения от всех',
-proH:'Больше заказов —<br>без поиска клиентов.',proP:'Новые заявки прямо на телефон. Фиксированная сумма в месяц, без комиссии, сколько бы заказов вы ни получили.',wkL:'Посмотреть работу',sgH:'Регистрация',sgName:'Имя или фирма',sgPhone:'Телефон',sgSvc:'Какие услуги вы делаете',sgSvcH:'Отметьте все ваши специальности.',sgPers:'Имя и фамилия',sgPersPh:'напр. Иван Русу',sgFirm:'Название компании',sgFirmPh:'напр. Construct Grup SRL',sgMail:'Email',sgErrMail:'Укажите правильный email.',sgOther:'Не нашли свою услугу?',sgOtherPh:'Напишите, что ещё вы делаете',sgThen:'затем',sgErrSv:'Выберите хотя бы одну услугу.',sgTown:'Населённый пункт',sgTownPh:'напр. Кишинёв, Яловены',sgB:'Отправить',sgFree:'Первый месяц бесплатно',sgErr:'Укажите имя и правильный номер телефона.',sgNote:'Мы позвоним в течение нескольких часов.',promoT:'Предложение при запуске',promoH:'Первый месяц бесплатно',promoP:'Осталось несколько мест.',launch:'Платформа новая: первый месяц бесплатно для всех мастеров, которые регистрируются сейчас.',
+proH:'Больше заказов —<br>без поиска клиентов.',proP:'Новые заявки прямо на телефон. Фиксированная сумма в месяц, без комиссии, сколько бы заказов вы ни получили.',wkL:'Посмотреть работу',sgH:'Регистрация',sgName:'Имя или фирма',sgPhone:'Телефон',sgSvc:'Какие услуги вы делаете',sgSvcH:'Отметьте все ваши специальности.',sgPers:'Имя и фамилия',sgS1:'Контактные данные',sgFindPh:'Найти специальность',sgCnt:n=>n?`выбрано: ${n}`:'',sgNone:'Не нашли. Напишите ниже.',sgPersPh:'напр. Иван Русу',sgFirm:'Название компании',sgFirmPh:'напр. Construct Grup SRL',sgMail:'Email',sgErrMail:'Укажите правильный email.',sgOther:'Не нашли свою услугу?',sgOtherPh:'Напишите, что ещё вы делаете',sgThen:'затем',sgErrSv:'Выберите хотя бы одну услугу.',sgTown:'Населённый пункт',sgTownPh:'напр. Кишинёв, Яловены',sgB:'Отправить',sgFree:'Первый месяц бесплатно',sgErr:'Укажите имя и правильный номер телефона.',sgNote:'Мы позвоним в течение нескольких часов.',promoT:'Предложение при запуске',promoH:'Первый месяц бесплатно',promoP:'Осталось несколько мест.',launch:'Платформа новая: первый месяц бесплатно для всех мастеров, которые регистрируются сейчас.',
 plans:[['Мастер PRO','399 лей','в месяц',['Все заявки по вашей профессии','Без комиссии с заказов','Фиксированная цена, сколько бы вы ни работали','Клиенты звонят вам напрямую']],['Фирма','799 лей','в месяц, с НДС',['Всё из Мастер PRO','До 5 видов услуг','3 аккаунта для команды','Галерея работ']],['Фирма Плюс','1 399 лей','в месяц, с НДС',['Первой получает крупные заявки','Сезонное продвижение','Личный менеджер']]],
 popular:'Самый популярный',planB:'Выбрать',proSentH:'Готово, вы записаны!',proSent:'Мы позвоним в течение нескольких часов, чтобы проверить документы и сделать профиль. Первый месяц бесплатно.',proSub:'Вопросы? 022 555 555 · info@specialistul.md'
 }};
@@ -2070,9 +2132,10 @@ const SGX=[['Tâmplărie și mobilă la comandă','Столярка и мебе�
 const openSgn=i=>{const g=x=>document.getElementById(x);const pl=t('plans')[i];sgn.dataset.plan=i;
 g('sgH').textContent=t('sgH')+' · '+pl[0];g('sgP').innerHTML=`<span class="sgfree">${I('gift')}${t('sgFree')}</span><span class="sgpr">${t('sgThen')} <b>${S.bill==='y'?t('plansY')[i][0]:pl[1]}</b> ${S.bill==='y'?t('plansY')[i][1]:pl[2]}</span>`;sgn.dataset.bill=S.bill==='y'?'y':'m';
 {const f=+i>0;g('sgLn').textContent=t(f?'sgFirm':'sgPers');const n=g('sgName');n.placeholder=t(f?'sgFirmPh':'sgPersPh');n.autocomplete=f?'organization':'name';}g('sgLp').textContent=t('sgPhone');g('sgLs').textContent=t('sgSvc');g('sgLt').textContent=t('sgTown');g('sgTown').placeholder=t('sgTownPh');
-g('sgLh').textContent=t('sgSvcH');g('sgSvc').innerHTML=cats.map(c=>`<button type="button" class="sgc" data-sv="${c.id}" aria-pressed="false">${I('check')}${esc(c[lang])}</button>`).join('')+SGX.map((x,k)=>`<button type="button" class="sgc" data-sv="x${k}" aria-pressed="false">${I('check')}${esc(x[lang==='ru'?1:0])}</button>`).join('');g('sgLm').textContent=t('sgMail');g('sgLo').textContent=t('sgOther');g('sgOther').placeholder=t('sgOtherPh');g('sgB').textContent=t('sgB');g('sgNote').textContent=t('sgNote');g('sgErr').textContent='';sgn.showModal();sgn.tabIndex=-1;sgn.focus()};
+g('sgLh').textContent=t('sgSvcH');g('sgSvc').innerHTML=cats.map(c=>`<button type="button" class="sgc" data-sv="${c.id}" aria-pressed="false">${I('check')}${esc(c[lang])}</button>`).join('')+SGX.map((x,k)=>`<button type="button" class="sgc" data-sv="x${k}" aria-pressed="false">${I('check')}${esc(x[lang==='ru'?1:0])}</button>`).join('');g('sgLm').textContent=t('sgMail');g('sgLo').textContent=t('sgOther');g('sgOther').placeholder=t('sgOtherPh');g('sgB').textContent=t('sgB');g('sgNote').textContent=t('sgNote');g('sgErr').textContent='';g('sgS1').textContent=t('sgS1');const fd=g('sgFind');fd.value='';fd.placeholder=t('sgFindPh');fd.setAttribute('aria-label',t('sgFindPh'));g('sgNone').textContent=t('sgNone');g('sgNone').hidden=true;g('sgCnt').textContent='';sgn.showModal();g('sgf').querySelector('.sgbd').scrollTop=0;sgn.tabIndex=-1;sgn.focus()};
 document.getElementById('sgx').addEventListener('click',()=>sgn.close());
-document.getElementById('sgSvc').addEventListener('click',e=>{const b=e.target.closest('.sgc');if(!b)return;b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')==='true'?'false':'true')});
+document.getElementById('sgSvc').addEventListener('click',e=>{const b=e.target.closest('.sgc');if(!b)return;b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')==='true'?'false':'true');document.getElementById('sgCnt').textContent=t('sgCnt')(document.querySelectorAll('#sgSvc .sgc[aria-pressed=true]').length)});
+document.getElementById('sgFind').addEventListener('input',e=>{const nz=x=>x.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');const q=nz(e.target.value.trim());let n=0;document.querySelectorAll('#sgSvc .sgc').forEach(b=>{const ok=!q||nz(b.textContent).includes(q);b.hidden=!ok;if(ok)n++});document.getElementById('sgNone').hidden=n>0});
 sgn.addEventListener('click',e=>{if(e.target===sgn)sgn.close()});
 document.getElementById('sgf').addEventListener('submit',e=>{e.preventDefault();const g=x=>document.getElementById(x);const nm=g('sgName').value.trim(),ph=g('sgPhone').value.replace(/\D/g,'');
 const sv=[...document.querySelectorAll('#sgSvc .sgc[aria-pressed=true]')].map(b=>b.dataset.sv);
