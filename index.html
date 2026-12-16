@@ -2005,7 +2005,7 @@ const err=m=>{const e=document.getElementById('err');if(e)e.textContent=m};
 const dlg=document.getElementById('dlg');
 const sgn=document.getElementById('sgn');
 const openSgn=i=>{const g=x=>document.getElementById(x);const pl=t('plans')[i];sgn.dataset.plan=i;
-g('sgH').textContent=t('sgH')+' · '+pl[0];g('sgP').innerHTML=`<span class="sgfree">${I('gift')}${t('sgFree')}</span><span class="sgpr">${t('sgThen')} <b>${pl[1]}</b> ${pl[2]}</span>`;
+g('sgH').textContent=t('sgH')+' · '+pl[0];g('sgP').innerHTML=`<span class="sgfree">${I('gift')}${t('sgFree')}</span><span class="sgpr">${t('sgThen')} <b>${S.bill==='y'?t('plansY')[i][0]:pl[1]}</b> ${S.bill==='y'?t('plansY')[i][1]:pl[2]}</span>`;sgn.dataset.bill=S.bill==='y'?'y':'m';
 g('sgLn').textContent=t('sgName');g('sgLp').textContent=t('sgPhone');g('sgLs').textContent=t('sgSvc');g('sgLt').textContent=t('sgTown');g('sgTown').placeholder=t('sgTownPh');
 g('sgLh').textContent=t('sgSvcH');g('sgSvc').innerHTML=cats.map(c=>`<button type="button" class="sgc" data-sv="${c.id}" aria-pressed="false">${I('check')}${esc(c[lang])}</button>`).join('');g('sgB').textContent=t('sgB');g('sgNote').textContent=t('sgNote');g('sgErr').textContent='';sgn.showModal();sgn.tabIndex=-1;sgn.focus()};
 document.getElementById('sgx').addEventListener('click',()=>sgn.close());
@@ -2015,7 +2015,7 @@ document.getElementById('sgf').addEventListener('submit',e=>{e.preventDefault();
 const sv=[...document.querySelectorAll('#sgSvc .sgc[aria-pressed=true]')].map(b=>b.dataset.sv);
 if(nm.length<2||ph.length<8){g('sgErr').textContent=t('sgErr');return}
 if(!sv.length){g('sgErr').textContent=t('sgErrSv');return}
-const d={tip:'inscriere',plan:t('plans')[+sgn.dataset.plan][0],nume:nm,telefon:ph,servicii:sv.map(id=>(cats.find(c=>c.id===id)||{})[lang]||id).join(', '),localitate:g('sgTown').value.trim(),limba:lang,data:new Date().toISOString()};
+const pi=+sgn.dataset.plan,an=sgn.dataset.bill==='y';const d={tip:'inscriere',plan:T.ro.plans[pi][0],plata:an?'Anual':'Lunar',pret:an?T.ro.plansY[pi][1].replace(/^.*: /,'')+' pe an':T.ro.plans[pi][1]+' pe lună',nume:nm,telefon:ph,servicii:sv.map(id=>(cats.find(c=>c.id===id)||{})[lang]||id).join(', '),localitate:g('sgTown').value.trim(),limba:lang,data:new Date().toISOString()};
 try{const L=JSON.parse(localStorage.getItem('smSign')||'[]');L.push(d);localStorage.setItem('smSign',JSON.stringify(L.slice(-20)))}catch(x){}
 if(SIGN_URL)fetch(SIGN_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:JSON.stringify(d),keepalive:true}).catch(()=>{});
 sgn.close();g('sgf').reset();show(t('proSent'),'',t('proSub'),t('proSentH'))});
