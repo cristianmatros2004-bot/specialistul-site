@@ -1442,6 +1442,13 @@ header{background:#f4f8fd!important;border-bottom-color:#e2eaf4!important}
 header #nPro.hbtn:hover{background:#ffd34f!important;border-color:#ffd34f!important}
 /* v40 */@media(max-width:900px){.hsearch{padding-top:40px!important;padding-bottom:120px!important}}
 @media(max-width:900px){@supports(height:100lvh){.hsearch .hcue{top:calc(100lvh - 64px - 136px)!important;bottom:auto!important}}}
+
+/* v41: focus rotunjit in cautare + economie accentuata */
+#sbox :is(input,select,button):focus-visible,#sbox .dd :focus-visible{outline:0!important;box-shadow:none!important}
+#sbox :is(input,select):focus{outline:0!important}
+#sbox .sfield:focus-within,#sbox>div:focus-within:not(:has(button[type=submit]:focus)){border-radius:12px}
+#sbox :is(label,div):has(>input:focus),#sbox :is(label,div):has(>select:focus){background:#eef4fb;border-radius:12px;box-shadow:inset 0 0 0 2px rgb(11 37 64/.15);transition:background .15s,box-shadow .15s}
+.psave{background:var(--yel)!important;color:var(--navy)!important;font-weight:800!important;border-radius:999px!important;padding:5px 12px!important}
 </style>
 </head>
 <body>
