@@ -1844,8 +1844,7 @@ about:{t:'Despre noi',b:`<p>Specialistul.md a pornit de la o problemă simplă: 
 contact:{t:'Contact',b:`<p>Îți răspundem de luni până vineri, de obicei în aceeași zi.</p>
 <div class="cbox"><a href="tel:${PHI}">${I('phone')}${PHONE}</a><a href="viber://chat?number=%2B37368685538">${I('chat')}Viber</a><a href="https://wa.me/37368685538" target="_blank" rel="noopener">${I('chat')}WhatsApp</a><a href="mailto:${MAIL}">${I('mail')}${MAIL}</a><a href="https://www.instagram.com/specialistul.md/" target="_blank" rel="noopener">${I('insta')}@specialistul.md pe Instagram</a></div>
 <h2>Pentru clienți</h2><p>Întrebări despre o cerere sau o problemă cu un meșter: scrie-ne pe email, cu serviciul, localitatea și numele meșterului.</p>
-<h2>Pentru meșteri și firme</h2><p>Vrei să te înscrii sau ai întrebări despre abonament? Vezi <button type="button" class="lnk" data-go="pro">pagina pentru meșteri</button> sau scrie-ne.</p>
-<h2>Date de identificare</h2><p>${FIRMA}</p>`}
+<h2>Pentru meșteri și firme</h2><p>Vrei să te înscrii sau ai întrebări despre abonament? Vezi <button type="button" class="lnk" data-go="pro">pagina pentru meșteri</button> sau scrie-ne.</p>`}
 };
 const psy=n=>n>=100&&n%50===0?n-1:n;
 const cardH=c=>`<button class="card" type="button" data-cat="${c.id}"><span class="ph"><img class="lz" src="img/s/${c.img}.webp" alt="" loading="lazy" decoding="async" width="440" height="330" style="object-position:${c.pos}"></span><span class="tx"><b>${c[lang]}</b><small>${t('mN')(c.n)}</small><span class="cpr">${t('from')} ${psy(c.from)} ${t('lei')}</span></span><span class="cgo">${I('chev')}</span></button>`;
