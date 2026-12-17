@@ -1629,3 +1629,8 @@ header #nPro.hbtn{align-items:center!important;justify-content:center!important;
 #foot .fsv a:hover{color:#fff;text-decoration:underline;text-underline-offset:3px}
 .seo-pre h2{font-size:1.05rem;margin:22px 0 8px}.seo-pre ul{padding-left:18px;line-height:1.7}
 .seo-links a{display:inline-block;margin:0 12px 6px 0;color:var(--navy)}.seo-bc{font-size:.85rem;color:var(--mute);margin:12px 0}.seo-bc a{color:var(--mute)}
+/* v74 banner cookie */
+#ckb{position:fixed;left:12px;right:12px;bottom:12px;z-index:90;max-width:600px;margin:0 auto;background:#fff;border:1px solid #e2e5e9;border-radius:14px;box-shadow:0 10px 34px rgba(11,37,64,.2);padding:14px 16px;font-size:.86rem;line-height:1.45;display:flex;gap:10px 14px;align-items:center;flex-wrap:wrap;color:var(--ink)}
+#ckb p{flex:1 1 280px;margin:0}#ckb .lnk{font-size:inherit}
+#ckb .ckbb{display:flex;gap:8px;flex:0 0 auto;margin-left:auto}#ckb .btn{min-height:40px;padding:0 16px;font-size:.88rem}
+@media(max-width:480px){#ckb .ckbb{width:100%}#ckb .btn{flex:1}}
