@@ -584,7 +584,7 @@ const em=g('sgMail').value.trim(),ot=g('sgOther').value.trim();if(!/^[^@\s]+@[^@
 const pi=+sgn.dataset.plan,an=sgn.dataset.bill==='y';const d={tip:'inscriere',plan:T.ro.plans[pi][0],plata:an?'Anual':'Lunar',pret:an?T.ro.plansY[pi][1].replace(/^.*: /,'')+' pe an':T.ro.plans[pi][1]+' pe lună',nume:nm,telefon:ph,email:em,servicii:ot,alt_serviciu:'',localitate:g('sgTown').value.trim(),limba:lang,data:new Date().toISOString()};
 try{const L=JSON.parse(localStorage.getItem('smSign')||'[]');L.push(d);localStorage.setItem('smSign',JSON.stringify(L.slice(-20)))}catch(x){}
 if(SIGN_URL)fetch(SIGN_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:JSON.stringify(d),keepalive:true}).catch(()=>{});
-ev('sign_up',{abonament:String(d.abonament||'')});sgClose();g('sgf').reset();show(t('proSent'),'',t('proSub'),t('proSentH'))});
+ev('sign_up',{plan:d.plan,plata:d.plata});sgClose();g('sgf').reset();show(t('proSent'),'',t('proSub'),t('proSentH'))});
 const show=(top,num,sub,h)=>{const g=x=>document.getElementById(x);g('dlgTop').textContent=top;g('dlgNum').textContent=num||'';g('dlgNum').hidden=!num;g('dlgSub').textContent=sub===undefined?t('dlgSub'):sub;g('dlgH').textContent=h||'';g('dlgH').hidden=!h;g('dlgIc').innerHTML=h?I('check'):'';g('dlgIc').hidden=!h;dlg.showModal()};
 const save=()=>{const g=id=>document.getElementById(id);if(g('town')&&g('town').value)S.town=g('town').value;if(g('whatTxt'))S.whatTxt=g('whatTxt').value.trim();if(g('phone'))S.phone=g('phone').value.trim();if(g('name'))S.name=g('name').value.trim()};
 const match=q=>{q=norm(q.trim());if(!q)return cats;return cats.filter(c=>norm(c.ro+' '+c.ru+' '+c.k).split(/\s+/).some(w=>w.startsWith(q)||q.split(/\s+/).some(x=>x.length>2&&w.startsWith(x))))};
