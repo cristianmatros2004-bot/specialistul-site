@@ -1153,6 +1153,8 @@ header .mpanel [data-go=pro]{border:0!important;background:none!important;paddin
 .w2l li:hover{transform:translateY(-3px);box-shadow:0 18px 36px -24px rgb(11 37 64/.45)}
 .w2i{width:50px;height:50px;border-radius:14px;display:grid;place-items:center;background:var(--navy);color:var(--yel);margin-bottom:16px}
 .w2i .i{width:24px;height:24px}
+.okb{background:#eef3fb!important;border-color:#d5e0ef!important}.okb .c{background:var(--navy)!important;color:var(--yel)!important}
+.trap{position:absolute!important;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .pper{font-size:1rem;font-weight:600;color:var(--mute);margin-left:8px;letter-spacing:0}
 /* bife albastre, fără verde */
 #plans .plan li .i,#plans .plan.rec li .i{color:var(--navy)!important}

@@ -59,7 +59,7 @@ phHint:'Numărul îl văd doar meșterii care îți trimit o ofertă.',nameL:'Nu
 ftrust:'Gratuit și fără cont. Numărul îl văd doar meșterii care îți trimit o ofertă.',errPick:'Te rugăm, alege un răspuns.',errPhone:'Numărul pare greșit. Exemplu: 069 123 456',errLoc:'Alege localitatea din listă.',
 sumH:'Verifică cererea',sumP:'Dacă totul este corect, apasă „Trimit cererea”.',
 sCat:'Serviciul',sWhat:'Lucrarea',sWhere:'Unde',sWhen:'Când',sPhone:'Telefon',
-doneH:'Cererea a fost trimisă',doneP:'Meșterii potriviți au primit cererea și îți trimit prețul lor. Compară ofertele și alege-o pe cea mai bună.',doneP2:'Meșterii care au primit cererea',newReq:'Fac altă cerere',
+doneH:'Cererea a fost trimisă',doneP:'Am primit cererea ta. O dăm meșterilor potriviți, iar ei te sună cu prețul lor. Tu alegi oferta cea mai bună.',sending:'Se trimite…',sendErr:'Nu s-a trimis. Verifică internetul și încearcă din nou.',doneP2:'Meșterii care au primit cererea',newReq:'Fac altă cerere',
 ver:'Verificat',bOn:'Disponibil azi',sortL:{rec:'Recomandați',rate:'Cea mai bună notă',jobs:'Cele mai multe lucrări'},bFast:'Răspunde rapid',wkSee:n=>`Vezi ${n} lucrări`,qs:['A venit în aceeași zi. Recomand!','Prețul exact cum a zis.','Serios și foarte curat.','Rapid și fără bătăi de cap.','Punctual și politicos.'],qn:['Ana','Victor','Elena','Sergiu','Maria','Andrei','Natalia'],rev:'păreri',jobs:'lucrări',callB:'Sun',viber:'Viber',
 dlgCall:'Sună la acest număr:',dlgViber:'Scrie pe Viber la numărul:',dlgSub:'Spune că l-ai găsit pe Specialistul.md.',
 listN:n=>`${n} ${n%100===0||n%100>19?"de ":""}meșteri verificați`,listP2:'Sună direct la meșterul care îți place sau la 2–3 meșteri și compară prețurile.',lfL:'Arată întâi meșterii din:',allMd:'Toată Moldova',ckT:'Folosim cookie-uri de statistică (Google Analytics) ca să vedem cum e folosit site-ul. Doar dacă ești de acord.',ckA:'Accept',ckN:'Refuz',ckM:'Detalii',ckS:'Setări cookie',lcity:'Și în alte orașe:',fSvcH:'Servicii',
@@ -101,7 +101,7 @@ phHint:'Номер видят только мастера, которые при
 ftrust:'Бесплатно и без аккаунта. Номер видят только мастера, которые присылают предложение.',errPick:'Пожалуйста, выберите ответ.',errPhone:'Номер похож на неверный. Пример: 069 123 456',errLoc:'Выберите населённый пункт из списка.',
 sumH:'Проверьте заявку',sumP:'Если всё верно, нажмите «Отправить заявку».',
 sCat:'Услуга',sWhat:'Работа',sWhere:'Где',sWhen:'Когда',sPhone:'Телефон',
-doneH:'Заявка отправлена',doneP:'Подходящие мастера получили заявку и пришлют свою цену. Сравните предложения и выберите лучшее.',doneP2:'Мастера, получившие заявку',newReq:'Новая заявка',
+doneH:'Заявка отправлена',doneP:'Мы получили вашу заявку. Передадим её подходящим мастерам, и они позвонят вам со своей ценой. Вы выберете лучшее предложение.',sending:'Отправляем…',sendErr:'Не удалось отправить. Проверьте интернет и попробуйте ещё раз.',doneP2:'Мастера, получившие заявку',newReq:'Новая заявка',
 ver:'Проверен',bOn:'Свободен сегодня',sortL:{rec:'Рекомендуемые',rate:'Лучший рейтинг',jobs:'Больше всего работ'},bFast:'Отвечает быстро',wkSee:n=>`Смотреть ${n} работы`,qs:['Приехал в тот же день!','Цена как и договорились.','Серьёзный и аккуратный.','Быстро и без хлопот.','Пунктуальный и вежливый.'],qn:['Анна','Виктор','Елена','Сергей','Мария','Андрей','Наталья'],rev:'отзывов',jobs:'работ',callB:'Позвонить',viber:'Viber',
 dlgCall:'Позвоните по этому номеру:',dlgViber:'Напишите в Viber на номер:',dlgSub:'Скажите, что нашли его на Specialistul.md.',
 listN:n=>`${n} проверенных мастеров`,listP2:'Позвоните мастеру, который вам понравился, или 2–3 мастерам и сравните цены.',lfL:'Сначала мастера из:',allMd:'Вся Молдова',ckT:'Мы используем cookie для статистики (Google Analytics), чтобы понимать, как используется сайт. Только с вашего согласия.',ckA:'Принять',ckN:'Отказаться',ckM:'Подробнее',ckS:'Настройки cookie',lcity:'В других городах:',fSvcH:'Услуги',
@@ -451,6 +451,18 @@ const LOG_URL='https://script.google.com/macros/s/AKfycbzbAO7TUgZV56q9CLOYqooyWq
 /* inscrierile mesterilor: se trimit la adresa asta (de completat cand alegem unde le colectam) */
 const SIGN_URL='https://script.google.com/macros/s/AKfycbzbAO7TUgZV56q9CLOYqooyWqZShJTSMjkivBWif_9oO63G_hdJOzixHxPxOCmxv-wOYw/exec';
 /* cautare cu AI (Cloudflare Worker). Gol = doar cautarea locala */
+const TRAP='<label class="trap" aria-hidden="true">Nu completa<input name="sm_nota" type="text" tabindex="-1" autocomplete="off"></label>';
+/* trimite și întoarce true doar dacă tabelul a confirmat salvarea ({"ok":true}); reîncercarea nu dublează rândul */
+const postOK=async d=>{const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),25000);
+  try{const r=await fetch(SIGN_URL,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify(d),signal:ac.signal});return r.ok&&(await r.json()).ok===true}catch(e){return false}finally{clearTimeout(tm)}};
+const trapV=el=>{const i=el&&el.querySelector('input[name=sm_nota]');return i?i.value:''};
+let REQ=false;
+const sendReq=async b=>{if(REQ)return;for(const n of ['q2','q3','q4','sum']){const m=valid(n);if(m)return err(m)}
+  const c=cat(),L=c.q.ro,x=S.whatTxt||'';REQ=true;err('');b.disabled=true;b.textContent=t('sending');
+  const ok=await postOK({tip:'cerere',serviciu:S.ask?'Alt serviciu':c.ro,lucrare:S.ask?x:S.what===L.length?'Altele'+(x?': '+x:''):L[S.what],localitate:S.town,cand:T.ro.whenO[S.when],telefon:S.phone,nume:S.name||'',limba:lang,capcana:trapV(app)});
+  REQ=false;if(S.v!=='sum')return;
+  if(ok){S.edit=false;return go('done')}
+  if(b.isConnected){b.disabled=false;b.textContent=t('send')}err(t('sendErr'))};
 const AI_URL='https://specialistul-cautare.specialistul-md.workers.dev';
 const aiFetch=async q=>{if(!AI_URL)return null;const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),5000);
   try{const r=await fetch(AI_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({q}),signal:ac.signal});if(!r.ok)return null;const d=await r.json();if(!Array.isArray(d.ids))return null;return{r:d.ids.map(id=>({id})),sure:d.ids.length===1,ai:true}}catch(e){return null}finally{clearTimeout(tm)}};
@@ -509,9 +521,8 @@ q4:()=>step(4,'q3',`<h1>${t('q4')}</h1>
 <label class="l" for="name">${t('nameL')}</label><input class="f" id="name" autocomplete="given-name" value="${esc(S.name||'')}">`,'sum'),
 sum:()=>{const c=cat();const r=[[t('sCat'),S.ask?t('askTop'):c[lang],'home'],[t('sWhat'),S.ask?S.whatTxt:S.what===c.q[lang].length?t('otherO')+(S.whatTxt?': '+S.whatTxt:''):c.q[lang][S.what],'q1'],[t('sWhere'),S.town,'q2'],[t('sWhen'),t('whenO')[S.when],'q3'],[t('sPhone'),S.phone+(S.name?' · '+S.name:''),'q4']];
 return `<div class="wrap page">${back('q4')}<h1 style="margin-top:10px">${t('sumH')}</h1><p class="mute">${t('sumP')}</p>
-<dl class="sum">${r.map(x=>`<div><dt>${x[0]}</dt><dd>${esc(x[1])}</dd><button class="linkb" type="button" data-edit="${x[2]}">${t('edit')}</button></div>`).join('')}</dl><button class="btn wide" type="button" data-go="done">${t('send')}</button></div>`},
+<dl class="sum">${r.map(x=>`<div><dt>${x[0]}</dt><dd>${esc(x[1])}</dd><button class="linkb" type="button" data-edit="${x[2]}">${t('edit')}</button></div>`).join('')}</dl>${TRAP}<p class="err" id="err" role="alert"></p><button class="btn wide" type="button" data-sendreq="1">${t('send')}</button></div>`},
 done:()=>`<div class="wrap page"><div class="okb"><span class="c">${I('check')}</span><div><h1>${t('doneH')}</h1><p>${t('doneP')}</p></div></div>
-<h2>${t('doneP2')}</h2><div class="pros">${catPros().slice(0,5).map(proRow).join('')}</div>
 <div class="nav" style="margin-top:26px"><button class="btn ln" type="button" data-go="home">${t('newReq')}</button></div></div>`,
 list:()=>`<div class="wrap page wide">${back('home')}<h1 style="margin-top:10px" id="lh1">${esc(listH1())}</h1><p class="lintro" id="lintro">${listIntro()}</p><p class="mute"><b style="color:var(--ink)">${t('listN')(cat().n)}</b></p>
 <label class="lf"><span>${t('lfL')}</span><select id="lfilt"><option value="">${t('allMd')}</option>${townOpts(S.town).replace(/ selected/,S.town?' selected':'')}</select></label>
@@ -592,9 +603,9 @@ const sv=[...document.querySelectorAll('#sgSvc .sgc[aria-pressed=true]')].map(b=
 if(nm.length<2||ph.length<8){g('sgErr').textContent=t('sgErr');return}
 const em=g('sgMail').value.trim(),ot=g('sgOther').value.trim();if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){g('sgErr').textContent=t('sgErrMail');return}
 const pi=+sgn.dataset.plan,an=sgn.dataset.bill==='y';const d={tip:'inscriere',plan:T.ro.plans[pi][0],plata:an?'Anual':'Lunar',pret:an?T.ro.plansY[pi][1].replace(/^.*: /,'')+' pe an':T.ro.plans[pi][1]+' pe lună',nume:nm,telefon:ph,email:em,servicii:ot,alt_serviciu:'',localitate:g('sgTown').value.trim(),limba:lang,data:new Date().toISOString()};
-try{const L=JSON.parse(localStorage.getItem('smSign')||'[]');L.push(d);localStorage.setItem('smSign',JSON.stringify(L.slice(-20)))}catch(x){}
-if(SIGN_URL)fetch(SIGN_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:JSON.stringify(d),keepalive:true}).catch(()=>{});
-ev('sign_up',{plan:d.plan,plata:d.plata});sgClose();g('sgf').reset();show(t('proSent'),'',t('proSub'),t('proSentH'))});
+const bt=g('sgB');if(bt.disabled)return;d.capcana=trapV(sgn);g('sgErr').textContent='';bt.disabled=true;bt.textContent=t('sending');
+postOK(d).then(ok=>{bt.disabled=false;bt.textContent=t('sgB');if(!ok){g('sgErr').textContent=t('sendErr');return}
+try{localStorage.removeItem('smSign')}catch(x){}ev('sign_up',{plan:d.plan,plata:d.plata});if(sgn.open)sgClose();g('sgf').reset();show(t('proSent'),'',t('proSub'),t('proSentH'))})});
 const show=(top,num,sub,h)=>{const g=x=>document.getElementById(x);g('dlgTop').textContent=top;g('dlgNum').textContent=num||'';g('dlgNum').hidden=!num;g('dlgSub').textContent=sub===undefined?t('dlgSub'):sub;g('dlgH').textContent=h||'';g('dlgH').hidden=!h;g('dlgIc').innerHTML=h?I('check'):'';g('dlgIc').hidden=!h;dlg.showModal()};
 const save=()=>{const g=id=>document.getElementById(id);if(g('town')&&g('town').value)S.town=g('town').value;if(g('whatTxt'))S.whatTxt=g('whatTxt').value.trim();if(g('phone'))S.phone=g('phone').value.trim();if(g('name'))S.name=g('name').value.trim()};
 const match=q=>{q=norm(q.trim());if(!q)return cats;return cats.filter(c=>norm(c.ro+' '+c.ru+' '+c.k).split(/\s+/).some(w=>w.startsWith(q)||q.split(/\s+/).some(x=>x.length>2&&w.startsWith(x))))};
@@ -655,7 +666,8 @@ document.addEventListener('click',e=>{
   if(d.ask){S.ask=true;S.whatTxt='';S.cat='other';S.what=cats.find(c=>c.id==='other').q[lang].length;return go('q1')}
 if(d.cat)return openCat(d.cat,!!b.closest('.ai'));
   if(d.edit){S.edit=true;return d.edit==='home'?go('home','cats'):go(d.edit)}
-  if(d.go){if(d.go==='done')S.edit=false;if(d.go==='home'&&S.v==='done'){S={town:S.town}}return go(d.go)}
+  if(d.sendreq)return sendReq(b);
+  if(d.go){if(d.go==='home'&&S.v==='done'){S={town:S.town}}return go(d.go)}
   if(d.pick){save();S[d.pick]=+d.val;err('');app.querySelectorAll(`[data-pick="${d.pick}"]`).forEach(x=>x.setAttribute('aria-pressed',x===b));const ob=document.getElementById('whatTxt');if(ob&&d.pick==='what'){ob.hidden=+d.val!==cat().q[lang].length;if(!ob.hidden)ob.focus()}return}
   if(d.next){save();const m=valid(d.next);if(m)return err(m);return go(S.edit?'sum':d.next)}
   if(d.call)return show(t('dlgCall'),d.call);
