@@ -185,7 +185,7 @@ about:{t:'Despre noi',b:`<p>Specialistul.md a pornit de la o problemă simplă: 
 <h2>Cum lucrăm</h2><ul><li><b>Pentru clienți e gratuit.</b> Alegi serviciul, vezi meșterii și suni direct.</li><li><b>Verificăm meșterii</b> înainte să apară pe site: actele și exemple de lucrări.</li><li><b>Fără comision din lucrare.</b> Meșterii plătesc un abonament lunar, iar prețul îl stabilesc direct cu clientul.</li></ul>
 <p>Ai o idee sau o problemă? <button type="button" class="lnk" data-doc="contact">Scrie-ne</button>.</p>`},
 contact:{t:'Contact',b:`<p>Îți răspundem de luni până vineri, de obicei în aceeași zi.</p>
-<div class="cbox"><a href="tel:${PHI}">${I('phone')}${PHONE}</a><a href="viber://chat?number=%2B37368685538">${I('chat')}Viber</a><a href="https://wa.me/37368685538" target="_blank" rel="noopener">${I('chat')}WhatsApp</a><a href="mailto:${MAIL}">${I('mail')}${MAIL}</a><a href="https://www.instagram.com/specialistul.md/" target="_blank" rel="noopener">${I('insta')}@specialistul.md pe Instagram</a></div>
+<div class="cbox"><a href="viber://chat?number=%2B37368685538">${I('chat')}Viber</a><a href="https://wa.me/37368685538" target="_blank" rel="noopener">${I('chat')}WhatsApp</a><a href="mailto:${MAIL}">${I('mail')}${MAIL}</a><a href="https://www.instagram.com/specialistul.md/" target="_blank" rel="noopener">${I('insta')}@specialistul.md pe Instagram</a></div>
 <h2>Pentru clienți</h2><p>Întrebări despre o cerere sau o problemă cu un meșter: scrie-ne pe email, cu serviciul, localitatea și numele meșterului.</p>
 <h2>Pentru meșteri și firme</h2><p>Vrei să te înscrii sau ai întrebări despre abonament? Vezi <button type="button" class="lnk" data-go="pro">pagina pentru meșteri</button> sau scrie-ne.</p>`}
 };
@@ -195,7 +195,7 @@ about:{t:'О нас',b:`<p>Specialistul.md появился из простой 
 <h2>Как мы работаем</h2><ul><li><b>Для клиентов бесплатно.</b> Выберите услугу, посмотрите мастеров и звоните напрямую.</li><li><b>Проверяем мастеров</b> до появления на сайте: документы и примеры работ.</li><li><b>Без комиссии с заказа.</b> Мастера платят ежемесячную подписку, а цену договариваются напрямую с клиентом.</li></ul>
 <p>Есть идея или проблема? <button type="button" class="lnk" data-doc="contact">Напишите нам</button>.</p>`},
 contact:{t:'Контакты',b:`<p>Отвечаем с понедельника по пятницу, обычно в тот же день.</p>
-<div class="cbox"><a href="tel:${PHI}">${I('phone')}${PHONE}</a><a href="viber://chat?number=%2B37368685538">${I('chat')}Viber</a><a href="https://wa.me/37368685538" target="_blank" rel="noopener">${I('chat')}WhatsApp</a><a href="mailto:${MAIL}">${I('mail')}${MAIL}</a><a href="https://www.instagram.com/specialistul.md/" target="_blank" rel="noopener">${I('insta')}@specialistul.md в Instagram</a></div>
+<div class="cbox"><a href="viber://chat?number=%2B37368685538">${I('chat')}Viber</a><a href="https://wa.me/37368685538" target="_blank" rel="noopener">${I('chat')}WhatsApp</a><a href="mailto:${MAIL}">${I('mail')}${MAIL}</a><a href="https://www.instagram.com/specialistul.md/" target="_blank" rel="noopener">${I('insta')}@specialistul.md в Instagram</a></div>
 <h2>Клиентам</h2><p>Вопрос по заявке или проблема с мастером: напишите нам на email, укажите услугу, населённый пункт и имя мастера.</p>
 <h2>Мастерам и фирмам</h2><p>Хотите зарегистрироваться или есть вопросы о подписке? Откройте <button type="button" class="lnk" data-go="pro">страницу для мастеров</button> или напишите нам.</p>`}
 };
