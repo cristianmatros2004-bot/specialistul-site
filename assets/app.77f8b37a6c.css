@@ -1665,4 +1665,4 @@ header #nPro.hbtn{align-items:center!important;justify-content:center!important;
 @media(max-width:350px){:lang(ru) .heb{white-space:normal}}
 @media(min-width:901px) and (max-width:1320px){.fs2>span{flex:0 0 100%}.fs2{justify-content:flex-start!important}}
 @media(max-width:375px){header .logo>span:last-child{font-size:.86rem!important}}
-@media(max-width:350px){header .wrap{gap:5px!important}header #nPro{padding-inline:8px!important;font-size:.72rem!important}header .logo>span:last-child{font-size:.74rem!important}header .logo .mk{width:26px!important;height:26px!important}header .logo{gap:4px!important}header .hnav{gap:4px!important}}
+@media(max-width:350px){header .wrap{gap:5px!important}header #nPro{padding-inline:6px!important;font-size:.68rem!important}header .logo>span:last-child{font-size:.72rem!important}header .logo .mk{width:26px!important;height:26px!important}header .logo{gap:4px!important}header .hnav{gap:4px!important}}
